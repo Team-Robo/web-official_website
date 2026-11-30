@@ -16,7 +16,7 @@ If the MongoDB password contains special characters, URL-encode them in `DATABAS
 
 ## Deploying on Vercel
 
-The API runs on Vercel as its own project, from the same GitHub repo as the website. Vercel detects `server.js` as an Express app. `vercel.json` only sets the region: `sin1` (Singapore), close to the visitors and to the MongoDB Atlas cluster. If the cluster is somewhere else (Atlas → Database → the cluster's region), pick the [Vercel region](https://vercel.com/docs/regions) closest to it instead, since every request that isn't cached queries MongoDB.
+The API runs on Vercel as its own project, from the same GitHub repo as the website. Vercel detects `server.js` as an Express app. `vercel.json` only sets the region: `hkg1` (Hong Kong), next to the MongoDB Atlas cluster (AWS ap-east-1, Hong Kong) and close to the visitors in Singapore. If the cluster is somewhere else (Atlas → Database → the cluster's region), pick the [Vercel region](https://vercel.com/docs/regions) closest to it instead, since every request that isn't cached queries MongoDB.
 
 The public `GET /api/team-members` responses are cached (`middlewares/cache.middleware.js`): by Vercel's CDN for 5 minutes, then refreshed in the background, and by browsers for 1 minute. Changes made through the admin API therefore show up on the site within about 5 minutes.
 
