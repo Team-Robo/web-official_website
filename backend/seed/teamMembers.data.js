@@ -1,9 +1,9 @@
-// AY26/27 roster, from "Members Information.pdf", updated from "robo information.pdf" (LinkedIn links, photos)
+// The rosters per academic year:
+//   AY26/27 Sem 1  from "Members Information.pdf", updated from "robo information.pdf" (LinkedIn links, photos)
+//   AY25/26        from "AY2526 Members Information.pdf"
 
-const YEAR = 'AY26/27';
-
-// Everyone once, with their links. `github` is a GitHub username; `photo` is a file in the Photo folder next to
-// backend/ (no photo = the default avatar). LinkedIn links missing https:// in the PDF have it added here.
+// Everyone once (across all years), with their links; someone in several years shares the entry and photo.
+// `github` is a GitHub username; `photo` is a file in the Photo folder next to backend/ (no photo = the default avatar). LinkedIn links missing https:// in the PDF have it added here.
 const people = {
   'Ong Dun Yan': { github: 'dunyanong', linkedin: 'https://www.linkedin.com/in/dunyan', photo: 'OngDunYan.png' },
   'Hu Ming Jie': { github: 'humjie', linkedin: 'https://www.linkedin.com/in/humingjie', photo: 'Hu Ming Jie.jpeg' },
@@ -40,11 +40,13 @@ const people = {
   'Asst. Prof. Yoonchang Sung': {
     linkedin: 'https://www.linkedin.com/in/yoonchangsung',
     website: 'https://yoonchangsung.com/',
+    researchGroup: 'https://algrobogroup.github.io/',
     photo: 'Asst Prof Yoonchang Sung.jpeg',
   },
   'Asst. Prof. Ziwei Wang': {
     linkedin: 'https://www.linkedin.com/in/ziwei-wang-752a43325',
     website: 'https://ziweiwangthu.github.io/',
+    researchGroup: 'https://pine-lab-ntu.github.io/',
     photo: 'Asst Prof Ziwei Wang.jpeg',
   },
   'Frentzen Ziheng Seow': {
@@ -53,66 +55,90 @@ const people = {
     photo: 'Frentzen Seow Ziheng.jpeg',
   },
   'Dhanoosh Pooranakumaran': { linkedin: 'https://www.linkedin.com/in/dhanoosh-pooranakumaran', photo: 'Dhanoosh Pooranakumaran.jpeg' },
+  // AY25/26 only
+  'Chan Jin You': { linkedin: 'https://www.linkedin.com/in/jychan0527/', photo: 'Chan Jin You.png' },
+  'Jason Wai Hao Yee': {
+    linkedin: 'https://www.linkedin.com/in/jasony85/',
+    website: 'https://www.researchgate.net/scientific-contributions/Jason-Wai-Hao-Yee-2325232438',
+    photo: 'Jason Wai Hao Yee.png',
+  },
+  'Chang Wenda': { linkedin: 'https://www.linkedin.com/in/changwenda/', photo: 'Chang Wenda.png' },
 };
 
-// [name, role] per department. The API shows each department's leaders (leads and co-leads) first, then members,
+// Per year, [name, role] per department. The API shows each department's leaders (leads and co-leads) first, then members,
 // grouped by division (utils/memberOrder.util.js); otherwise the cards keep the order given here.
-// Leads = the team lead, deputy and every lead and co-lead, who also appear in their own department.
-const departments = {
-  leads: [
-    ['Ong Dun Yan', 'Team Lead, Software Lead'],
-    ['Hu Ming Jie', 'Deputy Lead'],
-    ['Aqid Rafiuddin Bin Zainuddin', 'Hardware Lead'],
-    ['Koh Jing Yang', 'Hardware Co-Lead'],
-    ['Jeana Wong Wen Xiu', 'Business Development Lead'],
-    ['Ting-Ju Chen', 'Software Perception Co-Lead'],
-    ['Nguyen Hong Son', 'Software SLAM & Navigation Co-Lead'],
-    ['Tan Jin Hern', 'Software Manipulation Co-Lead'],
-  ],
-  software: [
-    ['Ong Dun Yan', 'Software Lead'],
-    ['Ting-Ju Chen', 'Software Perception Co-Lead'],
-    ['Nguyen Hong Son', 'Software SLAM & Navigation Co-Lead'],
-    ['Tan Jin Hern', 'Software Manipulation Co-Lead'],
-    ['Nguyen Dang Khiem', 'Software Perception Member'],
-    ['Rasyidan Naja Asardi', 'Software Perception Member'],
-    ['Zhou Zihan', 'Software Perception Member'],
-    ['Koh Jing Yang', 'Software SLAM & Navigation Member'],
-    ['Yu Cheng Yee', 'Software SLAM & Navigation Member'],
-    ['Wang Yuyuan', 'Software SLAM & Navigation Member'],
-    ['Yinuo Qu', 'Software Manipulation Member'],
-    ['Tang Pei Wen', 'Software Manipulation Member'],
-    ['Wei Yinghua', 'Software Manipulation Member'],
-    ['Wong Jing En', 'Software Manipulation Member'],
-    ['Pham Quang Minh', 'Software Manipulation Member'],
-  ],
-  hardware: [
-    ['Aqid Rafiuddin Bin Zainuddin', 'Hardware Lead'],
-    ['Koh Jing Yang', 'Hardware Co-Lead'],
-    ['Pham Hoang Quan', 'Hardware Electrical Member'],
-    ['Lin Xin Ying (Sherry)', 'Hardware Electrical Member'],
-    ['Muhammad Hasnaat Islam', 'Hardware Electrical Member'],
-    ['Singh Nevan', 'Hardware Electrical Member'],
-    ['Aaron Ong Wei Ren', 'Hardware Electrical Member'],
-    ['Sean Loh Juin En', 'Hardware Mechanical Member'],
-    ['Mak Wei Sheng', 'Hardware Mechanical Member'],
-    ['Ricky Darmawan', 'Hardware Mechanical Member'],
-    ['Ambrose Chan Wye Yang', 'Hardware Mechanical Member'],
-    ['Tan Wei Hang', 'Hardware Mechanical Member'],
-  ],
-  business: [
-    ['Jeana Wong Wen Xiu', 'Business Development Lead'],
-    ['Tan Wei Zhi Ignatius', 'Business Development Member'],
-    ['Bridget Wu Min Qi', 'Business Development Member'],
-  ],
-  finance: [['Jahnvi Santhosh Kumar', 'Financial Controller Member']],
-  branding: [['Nguyen Thanh Duy', 'Branding, Marketing & Web Development Member']],
-  advisors: [
-    ['Asst. Prof. Yoonchang Sung', 'Faculty Advisor'],
-    ['Asst. Prof. Ziwei Wang', 'Faculty Advisor'],
-    ['Frentzen Ziheng Seow', 'Student Advisor'],
-    ['Dhanoosh Pooranakumaran', 'Student Advisor'],
-  ],
+// AY26/27 Sem 1: Leads = the team lead, deputy and every lead and co-lead, who also appear in their own department.
+// Earlier years have just three tabs: leads, members and advisors (the leads are not repeated under members).
+const rosters = {
+  'AY26/27 Sem 1': {
+    leads: [
+      ['Ong Dun Yan', 'Team Lead, Software Lead'],
+      ['Hu Ming Jie', 'Deputy Lead'],
+      ['Aqid Rafiuddin Bin Zainuddin', 'Hardware Lead'],
+      ['Koh Jing Yang', 'Hardware Co-Lead'],
+      ['Jeana Wong Wen Xiu', 'Business Development Lead'],
+      ['Ting-Ju Chen', 'Software Perception Co-Lead'],
+      ['Nguyen Hong Son', 'Software SLAM & Navigation Co-Lead'],
+      ['Tan Jin Hern', 'Software Manipulation Co-Lead'],
+    ],
+    software: [
+      ['Ong Dun Yan', 'Software Lead'],
+      ['Ting-Ju Chen', 'Software Perception Co-Lead'],
+      ['Nguyen Hong Son', 'Software SLAM & Navigation Co-Lead'],
+      ['Tan Jin Hern', 'Software Manipulation Co-Lead'],
+      ['Nguyen Dang Khiem', 'Software Perception Member'],
+      ['Rasyidan Naja Asardi', 'Software Perception Member'],
+      ['Zhou Zihan', 'Software Perception Member'],
+      ['Koh Jing Yang', 'Software SLAM & Navigation Member'],
+      ['Yu Cheng Yee', 'Software SLAM & Navigation Member'],
+      ['Wang Yuyuan', 'Software SLAM & Navigation Member'],
+      ['Yinuo Qu', 'Software Manipulation Member'],
+      ['Tang Pei Wen', 'Software Manipulation Member'],
+      ['Wei Yinghua', 'Software Manipulation Member'],
+      ['Wong Jing En', 'Software Manipulation Member'],
+      ['Pham Quang Minh', 'Software Manipulation Member'],
+    ],
+    hardware: [
+      ['Aqid Rafiuddin Bin Zainuddin', 'Hardware Lead'],
+      ['Koh Jing Yang', 'Hardware Co-Lead'],
+      ['Pham Hoang Quan', 'Hardware Electrical Member'],
+      ['Lin Xin Ying (Sherry)', 'Hardware Electrical Member'],
+      ['Muhammad Hasnaat Islam', 'Hardware Electrical Member'],
+      ['Singh Nevan', 'Hardware Electrical Member'],
+      ['Aaron Ong Wei Ren', 'Hardware Electrical Member'],
+      ['Sean Loh Juin En', 'Hardware Mechanical Member'],
+      ['Mak Wei Sheng', 'Hardware Mechanical Member'],
+      ['Ricky Darmawan', 'Hardware Mechanical Member'],
+      ['Ambrose Chan Wye Yang', 'Hardware Mechanical Member'],
+      ['Tan Wei Hang', 'Hardware Mechanical Member'],
+    ],
+    business: [
+      ['Jeana Wong Wen Xiu', 'Business Development Lead'],
+      ['Tan Wei Zhi Ignatius', 'Business Development Member'],
+      ['Bridget Wu Min Qi', 'Business Development Member'],
+    ],
+    finance: [['Jahnvi Santhosh Kumar', 'Financial Controller Member']],
+    branding: [['Nguyen Thanh Duy', 'Branding, Marketing & Web Development Member']],
+    advisors: [
+      ['Asst. Prof. Yoonchang Sung', 'Faculty Advisor'],
+      ['Asst. Prof. Ziwei Wang', 'Faculty Advisor'],
+      ['Frentzen Ziheng Seow', 'Student Advisor'],
+      ['Dhanoosh Pooranakumaran', 'Student Advisor'],
+    ],
+  },
+  'AY25/26': {
+    leads: [
+      ['Ong Dun Yan', 'Team Lead'],
+      ['Chan Jin You', 'Deputy Lead'],
+    ],
+    members: [
+      ['Jason Wai Hao Yee', 'Member'],
+      ['Chang Wenda', 'Member'],
+      ['Nguyen Dang Khiem', 'Member'],
+      ['Yinuo Qu', 'Member'],
+    ],
+    advisors: [['Asst. Prof. Yoonchang Sung', 'Faculty Advisor']],
+  },
 };
 
-module.exports = { YEAR, people, departments };
+module.exports = { people, rosters };

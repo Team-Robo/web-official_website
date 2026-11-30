@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { contactLinks, newsPosts } from '../../data/site'
+import { instagramUrl } from '../../data/links'
+import { newsPosts } from '../../data/site'
 import { byFileName } from '../../utils/assets'
 
 // Every photo in src/assets/news/, named by position: post-1 = first (newest) card, post-2 = second, …
 const newsImages = byFileName(import.meta.glob<string>('../../assets/news/*.webp', { eager: true, import: 'default' }))
 
-const instagramUrl = contactLinks.find((link) => link.icon === 'instagram')!.href
 const PAGE_SIZE = 6
 
 export default function NewsGrid() {

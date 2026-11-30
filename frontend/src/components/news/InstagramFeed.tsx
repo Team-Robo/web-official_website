@@ -1,11 +1,10 @@
 import { useEffect, useRef } from 'react'
-import { contactLinks } from '../../data/site'
+import { instagramUrl } from '../../data/links'
 
 // Elfsight Instagram feed ("Untitled Instagram Feed" in the Elfsight dashboard). The feed's look and which posts it
 // shows are set in Elfsight, not here. To use another feed, change the app id below.
 const ELFSIGHT_SCRIPT = 'https://elfsightcdn.com/platform.js'
-const ELFSIGHT_APP_ID = '9dece75c-6e3c-487e-b9c6-5c357c695d09'
-const instagramUrl = contactLinks.find((link) => link.icon === 'instagram')?.href ?? 'https://www.instagram.com/robo_at_eee/'
+const ELFSIGHT_APP_ID = '19190ee5-941d-42ba-a7c8-f868a75db4da'
 
 export default function InstagramFeed() {
   const hostRef = useRef<HTMLDivElement>(null)

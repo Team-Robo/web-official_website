@@ -6,7 +6,7 @@ import { getJson } from '../utils/api'
 // built from `year`.
 export type TeamMember = {
   _id: string
-  year: string // academic year, e.g. 'AY26/27'
+  year: string // academic year, optionally with the semester, e.g. 'AY26/27 Sem 1'
   department: string // `id` from teamDepartments in site.ts (advisors included)
   name: string
   role: string
@@ -15,6 +15,7 @@ export type TeamMember = {
   github?: string
   linkedin?: string
   website?: string
+  researchGroup?: string // an advisor's research group website
 }
 
 export type TeamMembersState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; members: TeamMember[] }

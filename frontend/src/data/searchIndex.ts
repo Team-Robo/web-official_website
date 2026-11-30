@@ -6,6 +6,7 @@ import {
   navLinks,
   newsPosts,
   platforms,
+  publications,
   sponsors,
   type NavLink,
 } from './site'
@@ -31,6 +32,10 @@ const pageDetails: Record<string, { description: string; keywords: string[] }> =
   '/technology': {
     description: 'Our robots, hardware and open-source code',
     keywords: ['tech', 'robots', 'robot deployments', 'platforms', 'hardware', 'software', 'specs', 'cad', 'open source', 'github', 'code', 'repositories', 'ros', 'ros 2', ...platforms.map((p) => p.name), ...platforms.flatMap((p) => p.specs)],
+  },
+  '/publications': {
+    description: 'Papers about our BARN Challenge work',
+    keywords: ['publications', 'papers', 'research', 'articles', 'paper', 'report', 'ieee robotics & automation magazine', 'barn', ...publications.map((p) => p.title)],
   },
   '/team': {
     description: 'Active members and advisors',

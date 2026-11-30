@@ -36,11 +36,11 @@ export default function Header({ currentPath = '/' }: HeaderProps) {
         <a href="/" className="flex items-center gap-[12px]">
           {/* Logo artwork cropped from its black square — on the black header it shows at full size */}
           <img src={logoMark} alt="Robo@EEE logo" className="h-[44px] w-auto sm:h-[56px]" />
-          <span className="display-heading text-[16px] text-white">TEAM ROBO</span>
+          <span className="display-heading text-[16px] whitespace-nowrap text-white lg:hidden xl:inline">TEAM ROBO</span>
         </a>
 
-        {/* 8 links only fit from lg; below that the hamburger menu is used */}
-        <nav aria-label="Main" className="hidden items-center gap-[20px] lg:flex xl:gap-[32px]">
+        {/* 9 links only fit from lg (with the TEAM ROBO wordmark hidden until xl); below lg the hamburger menu is used */}
+        <nav aria-label="Main" className="hidden items-center gap-[16px] lg:mx-[24px] lg:flex xl:gap-[24px]">
           {navLinks.map((link) =>
             link.children ? (
               // Dropdown opens on hover or keyboard focus; the link itself still goes to the section page
@@ -72,7 +72,7 @@ export default function Header({ currentPath = '/' }: HeaderProps) {
         <div className="flex items-center gap-[16px]">
           {/* Icon that opens into a search box; its full width is reserved so the links never shift.
               Phones get a full search box inside the menu instead (see below) */}
-          <SearchBox collapsible className="hidden w-[240px] sm:flex lg:w-[160px] xl:w-[220px]" />
+          <SearchBox collapsible className="hidden w-[240px] sm:flex lg:w-[160px] min-[1440px]:w-[220px]" />
 
           <button
             type="button"

@@ -1,6 +1,6 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import defaultAvatar from '../../assets/team/default-avatar.webp'
-import { teamDepartments } from '../../data/site'
+import { academicYears, departmentsForYear } from '../../data/site'
 import type { TeamMember, TeamMembersState } from '../../data/teamMembers'
 import { getOptimizedImageSrcSet, getOptimizedImageUrl, type ImageCrop } from '../../utils/cloudinary'
 import MemberLinks from './MemberLinks'
@@ -15,25 +15,27 @@ const photoOf = (member: TeamMember) => (member.photo ? getOptimizedImageUrl(mem
 
 export default function Members({ team }: { team: TeamMembersState }) {
   const members = team.status === 'ready' ? team.members : []
-  // Academic years found in the data, newest first ('AY26/27' before 'AY25/26')
-  const years = [...new Set(members.map((member) => member.year))].sort().reverse()
+  // The listed academic years plus any others found in the data, newest first ('AY26/27 Sem 1' before 'AY25/26')
+  const years = [...new Set([...academicYears.map((y) => y.name), ...members.map((member) => member.year)])].sort().reverse()
 
   const [selectedYear, setSelectedYear] = useState<string>()
-  const [departmentId, setDepartmentId] = useState(teamDepartments[0].id)
+  const [departmentId, setDepartmentId] = useState<string>()
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   // The newest year until another one is picked
   const year = selectedYear ?? years[0]
-  const department = teamDepartments.find((d) => d.id === departmentId) ?? teamDepartments[0]
+  // That year's tabs; the picked tab stays open when switching years if the other year has it, else the first tab
+  const departments = departmentsForYear(year)
+  const department = departments.find((d) => d.id === departmentId) ?? departments[0]
   const people = members.filter((member) => member.year === year && member.department === department.id)
 
   // ←/→ (and Home/End) move between department tabs, as expected for a tab list
   const onTabKeyDown = (event: KeyboardEvent, index: number) => {
-    const last = teamDepartments.length - 1
+    const last = departments.length - 1
     const next = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }[event.key]
     if (next === undefined) return
     event.preventDefault()
-    setDepartmentId(teamDepartments[next].id)
+    setDepartmentId(departments[next].id)
     tabRefs.current[next]?.focus()
   }
 
@@ -42,8 +44,15 @@ export default function Members({ team }: { team: TeamMembersState }) {
       <h2 className="display-heading text-h2">Active Members</h2>
 
       <div className="mt-[32px] grid gap-[20px] md:mt-[48px] lg:grid-cols-[160px_minmax(0,1fr)] lg:gap-[48px]">
-        {/* Academic years: a vertical list on desktop, a row of chips on smaller screens */}
-        <nav aria-label="Academic year">
+        {/* Academic years: a vertical list beside a track whose thumb slides to the selected year on desktop,
+            a row of chips on smaller screens */}
+        <nav aria-label="Academic year" className="year-nav">
+          <span className="year-nav__track" aria-hidden="true">
+            <span
+              className="year-nav__thumb"
+              style={{ '--year-index': Math.max(years.indexOf(year), 0), '--year-count': years.length } as CSSProperties}
+            />
+          </span>
           <ul className="year-list">
             {years.map((y) => (
               <li key={y}>
@@ -57,7 +66,7 @@ export default function Members({ team }: { team: TeamMembersState }) {
 
         <div className="min-w-0">
           <div role="tablist" aria-label="Departments" className="department-tabs">
-            {teamDepartments.map((d, index) => (
+            {departments.map((d, index) => (
               <button
                 key={d.id}
                 ref={(el) => {
@@ -113,7 +122,11 @@ export default function Members({ team }: { team: TeamMembersState }) {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-[32px] text-sm text-muted">No members listed for this department yet.</p>
+                <p className="mt-[32px] text-sm text-muted">
+                  {members.some((member) => member.year === year)
+                    ? 'No members listed for this department yet.'
+                    : `The ${year} members haven't been added yet.`}
+                </p>
               ))}
           </div>
         </div>

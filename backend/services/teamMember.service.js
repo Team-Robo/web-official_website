@@ -37,7 +37,7 @@ const saveWithPhoto = async (member, file) => {
 // Department ids in Team page tab order, from the model's enum
 const DEPARTMENT_ORDER = TeamMember.schema.path('department').enumValues;
 
-// Optional filters from the query string, e.g. ?year=AY26/27&department=software
+// Optional filters from the query string, e.g. ?year=AY26/27%20Sem%201&department=software
 const list = async ({ year, department } = {}) => {
   const filter = {};
   if (typeof year === 'string') filter.year = year;

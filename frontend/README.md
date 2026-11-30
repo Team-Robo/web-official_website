@@ -191,19 +191,23 @@ Things to watch for:
 
 ## Editing content
 
+Links used in several places live in `src/data/links.ts`: the team email, Instagram, LinkedIn, the GitHub organisation (`githubRepo('name')` for one of its repositories), the software release portal, and the BARN Challenge organisers' pages per year (`barnResultsUrl(2026)`, `barnPaperUrl(2026)`, `barnChallengeUrl(2026)`). Change a link there and every page using it follows. Links that appear only once (a person's LinkedIn, a sponsor's website) stay next to their content in `site.ts`.
+
 Most page text lives in `src/data/site.ts`:
 
 - `navLinks` — header page links (`children` = a hover dropdown under the link); `footerLinks` — the first four, shown in the footer
 - `competitionEvents` — the header's Competitions dropdown: `name`, `href` (its page URL, a route is created automatically) and `comingSoon` (shows a placeholder page until the page is written)
 - Header search: page descriptions and extra keywords live in `src/data/searchIndex.ts`. Every page linked from the header is searchable, dropdown pages included (e.g. each competition), so new pages are found automatically once they're in `navLinks`; in development, the browser console warns about any page that isn't. If the query matches a page name, only page names are shown ("home" → Home, "i" → ICRA BARN 2026/2027). Otherwise, with 3+ letters, content keywords are searched (robots, news titles, … are pulled from `site.ts` automatically; member names aren't, since they come from the backend). Matching is by word start, so "ace" doesn't match "placements"
 - `contactLinks` — footer social icons (`icon`, `label` for the tooltip, `href`)
-- `benchmarks` — competition results
+- `barnHistory` — BARN Challenge results per year, shown as the achievement cards (`benchmarks`) on Home and Competitions
+- `publications` — Publications page, newest first
+- `softwarePortal` — the software release portal's intro text (Technology and RoboCup@Home pages)
 - `platforms` — robot platform cards (Home) and robot deployments (Technology, incl. `label` and `specs`)
-- `teamDepartments` — Team page department tabs (Leads, Software, Hardware, …): name + one-line description, in tab order. The people are in the database (see "Team members")
+- `teamDepartments` — Team page department tabs (Leads, Software, Hardware, …, Members, Advisors): name + one-line description. `academicYears` — the year column and which tabs each year has (earlier years: Leads, Members, Advisors). The people are in the database (see "Team members")
 - `applyUrl`, `faqs` — Join Us page
 - `newsPosts` — News page, newest first (photos: `post-N` by position); optional `href` for Read More (defaults to Instagram)
-- `corePartners` (the "Collaborations" cards; logos: `partner-N` by position, `mark` shows if there's no logo; optional `href` makes the logo and name links), `sponsors` (logos: `sponsor-N` by position; optional `href` makes the card a link), `sponsorshipEmail` — Sponsors page
-- `barnResults`, `robocupFocus` — results row under each Competitions track (`highlight: true` colours a value teal)
+- `corePartners` (the "Collaborations" cards; logos: `partner-N` by position, `mark` shows if there's no logo; optional `href` makes the logo and name links), `sponsors` (logos: `sponsor-N` by position; optional `href` makes the card a link) — Sponsors page (the buttons email the team, `teamEmail` in `links.ts`)
+- `robocupFocus` — results row under each Competitions track (`highlight: true` colours a value teal)
 - `milestones` — Competitions roadmap
 
 To add a new social icon, add an entry to `contactLinks` and draw its SVG in `SocialIcon.tsx`.
@@ -212,8 +216,8 @@ To add a new social icon, add an entry to `contactLinks` and draw its SVG in `So
 
 The Team page's advisors and members come from the backend (`GET /api/team-members`, MongoDB), with photos on Cloudinary. They are added and edited through the backend, not in this project: see `../backend/README.md`. The current roster is in `../backend/seed/teamMembers.data.js`.
 
-- Each person has one entry per department per academic year. Department leads have one in `leads` and one in their own department. Advisors use the department `advisors` and appear in the first tab, "Advisors".
-- The year list is built from the years in the data, newest first, so adding `AY27/28` members adds that year automatically.
+- Each person has one entry per department per academic year. Department leads have one in `leads` and one in their own department. Advisors use the department `advisors` and appear in the last tab, "Advisors". Earlier years use just `leads`, `members` and `advisors`.
+- The year column lists `academicYears` (in `site.ts`) plus any other year found in the data, newest first. A year's `name` must match the members' `year` exactly (e.g. `AY26/27 Sem 1`).
 - No photo → default avatar. The GitHub, LinkedIn and website icons only show for the links a person has (`MemberLinks.tsx`).
 - Photos are cropped around the face and sized per screen by Cloudinary (`getOptimizedImageUrl()` in `utils/cloudinary.ts`), so any photo shape works.
 - The roster loads early: every page fetches it once the page has loaded and the browser is idle, or straight away when someone points at a Team link (`prefetchTeamMembers()` in `data/teamMembers.ts`). The API lets browsers reuse it for a minute, so the Team page usually gets it from the browser cache and its photos start loading at once. `index.html` also preconnects to Cloudinary, and `vite.config.ts` adds a preconnect to the API.
@@ -244,8 +248,7 @@ All photos are **demo images** for now. Each page has its own folder in `src/ass
 | | `track-1-right-top.webp` | Track 01, small photo top right |
 | | `track-1-right-bottom.webp` | Track 01, small photo bottom right |
 | | `track-2-banner.webp` | Track 02 (RoboCup@Home), full-width photo |
-| `technology/` | `deployment-1.webp` … `deployment-3.webp` | Robot Deployments pictures: 1 = Jackal, 2 = Galaxea R1, 3 = In-House. None is used at the moment: the 3D viewers show `*-poster.webp` renders instead (matched by robot name in `Deployments.tsx`) |
-| | `gallery-banner.webp` | Prototype Gallery, wide image |
+| `technology/` | `gallery-banner.webp` | Prototype Gallery, wide image |
 | | `gallery-1.webp` … `gallery-3.webp` | Prototype Gallery, small images left to right |
 | `team/` | `default-avatar.webp` | Member and advisor cards without a photo: the team's blank profile template (real photos are on Cloudinary, see "Team members") |
 | `news/` | `post-1.webp` … `post-6.webp` | News cards in reading order, same order as `newsPosts` in `site.ts` |

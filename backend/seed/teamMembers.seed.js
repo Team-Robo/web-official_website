@@ -1,7 +1,8 @@
-// Loads the roster in teamMembers.data.js into MongoDB and uploads each person's photo to Cloudinary.
-//   yarn seed           adds the roster; stops if that year already has members
-//   yarn seed --reset   first deletes that year's members (and their photos), then adds the roster again
-// --reset also wipes any changes made to that year through the API since the last seed.
+// Loads the rosters in teamMembers.data.js (one per academic year) into MongoDB and uploads photos to Cloudinary.
+//   yarn seed                    adds every year that has no members yet; years already there are left as they are
+//   yarn seed --reset "AY25/26"  replaces that year's members with its roster (wipes changes made to it through the API)
+// A person's photo is uploaded once: anyone who already has a photo in the database (from any year) keeps using it,
+// so the same person in several years shares one image. To change a photo later, upload it through the API.
 
 const fs = require('fs');
 const path = require('path');
@@ -12,7 +13,7 @@ const connectDB = require('../config/database.config');
 const TeamMember = require('../models/teamMember.model');
 const { deletePhotoIfUnused } = require('../services/teamMember.service');
 const { uploadToCloudinary, deleteFromCloudinary } = require('../helper/upload.helper');
-const { YEAR, people, departments } = require('./teamMembers.data');
+const { people, rosters } = require('./teamMembers.data');
 
 const PHOTO_DIR = path.join(__dirname, '../../Photo');
 const PHOTO_FOLDER = 'robo-eee/team';
@@ -20,8 +21,10 @@ const PHOTO_FOLDER = 'robo-eee/team';
 // Catch typos before anything is written: every listed name needs an entry in `people`, every photo a file
 const checkData = () => {
   const problems = [];
-  for (const [department, rows] of Object.entries(departments)) {
-    for (const [name] of rows) if (!people[name]) problems.push(`${department}: "${name}" is not in people`);
+  for (const [year, departments] of Object.entries(rosters)) {
+    for (const [department, rows] of Object.entries(departments)) {
+      for (const [name] of rows) if (!people[name]) problems.push(`${year} ${department}: "${name}" is not in people`);
+    }
   }
   for (const [name, { photo }] of Object.entries(people)) {
     if (photo && !fs.existsSync(path.join(PHOTO_DIR, photo))) problems.push(`${name}: photo not found: ${photo}`);
@@ -29,60 +32,85 @@ const checkData = () => {
   if (problems.length > 0) throw new Error(`Fix teamMembers.data.js first:\n  ${problems.join('\n  ')}`);
 };
 
-const deleteYear = async () => {
-  const existing = await TeamMember.find({ year: YEAR });
-  await TeamMember.deleteMany({ year: YEAR });
-  for (const publicId of new Set(existing.map((member) => member.photoPublicId))) await deletePhotoIfUnused(publicId);
-  console.log(`Deleted ${existing.length} existing ${YEAR} members`);
+// Which years to write: `--reset <year>` replaces that one, otherwise every year not in the database yet
+const pickYears = async () => {
+  const resetAt = process.argv.indexOf('--reset');
+  if (resetAt !== -1) {
+    const year = process.argv[resetAt + 1];
+    if (!rosters[year]) throw new Error(`Usage: yarn seed --reset "<year>", one of: ${Object.keys(rosters).join(', ')}`);
+    return [year];
+  }
+  const years = [];
+  for (const year of Object.keys(rosters)) {
+    const count = await TeamMember.countDocuments({ year });
+    if (count > 0) console.log(`${year} already has ${count} members, skipped (yarn seed --reset "${year}" replaces them)`);
+    else years.push(year);
+  }
+  return years;
 };
 
-// One upload per person, shared by all of their department documents
-const uploadPhotos = async () => {
+// A photo for everyone in these years who has one: the one already in the database if there is one, otherwise the
+// file uploaded now. `uploaded` lists the new uploads, to undo them if saving fails.
+const collectPhotos = async (names) => {
   const photos = {};
-  for (const [name, { photo }] of Object.entries(people)) {
-    if (!photo) continue;
-    const uploaded = await uploadToCloudinary(fs.readFileSync(path.join(PHOTO_DIR, photo)), PHOTO_FOLDER);
-    photos[name] = { photo: uploaded.secure_url, photoPublicId: uploaded.public_id };
-    console.log(`  uploaded ${photo}`);
+  const uploaded = [];
+  for (const name of names) {
+    const existing = await TeamMember.findOne({ name, photo: { $nin: [null, ''] } }).sort({ createdAt: -1 });
+    if (existing) {
+      photos[name] = { photo: existing.photo, photoPublicId: existing.photoPublicId };
+      continue;
+    }
+    const file = people[name].photo;
+    if (!file) continue;
+    const result = await uploadToCloudinary(fs.readFileSync(path.join(PHOTO_DIR, file)), PHOTO_FOLDER);
+    photos[name] = { photo: result.secure_url, photoPublicId: result.public_id };
+    uploaded.push(result.public_id);
+    console.log(`  uploaded ${file}`);
   }
-  return photos;
+  return { photos, uploaded };
+};
+
+const seedYear = async (year) => {
+  const departments = rosters[year];
+  const names = [...new Set(Object.values(departments).flatMap((rows) => rows.map(([name]) => name)))];
+  console.log(`${year}: preparing photos...`);
+  const { photos, uploaded } = await collectPhotos(names);
+
+  const docs = Object.entries(departments).flatMap(([department, rows]) =>
+    rows.map(([name, role]) => {
+      const { github, linkedin, website, researchGroup } = people[name];
+      return { year, department, name, role, github: github && `https://github.com/${github}`, linkedin, website, researchGroup, ...photos[name] };
+    }),
+  );
+
+  // Swap the old members for the new ones in one go, so the live Team page is only empty for a moment; old photos
+  // are deleted afterwards, and only if nobody uses them any more
+  const old = await TeamMember.find({ year });
+  await TeamMember.deleteMany({ year });
+  try {
+    // Inserted in array order, which is the order the cards appear in
+    await TeamMember.insertMany(docs);
+  } catch (error) {
+    for (const publicId of uploaded) await deleteFromCloudinary(publicId);
+    throw error;
+  }
+  for (const publicId of new Set(old.map((member) => member.photoPublicId))) await deletePhotoIfUnused(publicId);
+
+  const withoutPhoto = names.filter((name) => !photos[name]);
+  if (old.length > 0) console.log(`  deleted ${old.length} existing members`);
+  console.log(`  added ${docs.length} documents for ${names.length} people; no photo (default avatar): ${withoutPhoto.join(', ') || 'none'}`);
 };
 
 const seed = async () => {
   checkData();
   await connectDB();
+  const years = await pickYears();
+  for (const year of years) await seedYear(year);
+  if (years.length === 0) console.log('Nothing to add.');
 
-  const existingCount = await TeamMember.countDocuments({ year: YEAR });
-  if (existingCount > 0 && !process.argv.includes('--reset')) {
-    throw new Error(`${YEAR} already has ${existingCount} members. Run "yarn seed --reset" to replace them.`);
-  }
-  // Upload first, then swap the old members for the new ones in one go, so the live Team page is only empty for
-  // a moment, not for the whole upload
-  console.log('Uploading photos to Cloudinary...');
-  const photos = await uploadPhotos();
-  if (existingCount > 0) await deleteYear();
-
-  const docs = Object.entries(departments).flatMap(([department, rows]) =>
-    rows.map(([name, role]) => {
-      const { github, linkedin, website } = people[name];
-      return { year: YEAR, department, name, role, github: github && `https://github.com/${github}`, linkedin, website, ...photos[name] };
-    }),
-  );
-
-  try {
-    // Inserted in array order, which is the order the cards appear in
-    await TeamMember.insertMany(docs);
-  } catch (error) {
-    for (const { photoPublicId } of Object.values(photos)) await deleteFromCloudinary(photoPublicId);
-    throw error;
-  }
-
-  const withoutPhoto = Object.keys(people).filter((name) => !photos[name]);
   const usedFiles = new Set(Object.values(people).map((person) => person.photo));
   const unusedFiles = fs.readdirSync(PHOTO_DIR).filter((file) => !usedFiles.has(file));
-  console.log(`Added ${docs.length} documents for ${Object.keys(people).length} people (${YEAR})`);
-  console.log(`No photo (default avatar): ${withoutPhoto.length}`);
-  if (unusedFiles.length > 0) console.log(`Photos in the folder that belong to nobody in the roster: ${unusedFiles.join(', ')}`);
+  if (unusedFiles.length > 0) console.log(`Photos in the folder that belong to nobody in the rosters: ${unusedFiles.join(', ')}`);
 };
 
 seed()

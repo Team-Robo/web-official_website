@@ -11,6 +11,7 @@ import CompetitionsPage from './pages/CompetitionsPage'
 import HomePage from './pages/HomePage'
 import JoinPage from './pages/JoinPage'
 import NewsPage from './pages/NewsPage'
+import PublicationsPage from './pages/PublicationsPage'
 import SponsorsPage from './pages/SponsorsPage'
 import TeamPage from './pages/TeamPage'
 import { prefetchTeamMembers } from './data/teamMembers'
@@ -25,6 +26,7 @@ const routes: Record<string, Route> = {
   '/about': { page: AboutPage, title: 'About · Team Robo@EEE' },
   '/competitions': { page: CompetitionsPage, title: 'Competitions · Team Robo@EEE' },
   '/technology': { page: TechnologyPage, title: 'Technology · Team Robo@EEE' },
+  '/publications': { page: PublicationsPage, title: 'Publications · Team Robo@EEE' },
   '/team': { page: TeamPage, title: 'Team · Team Robo@EEE' },
   '/sponsors': { page: SponsorsPage, title: 'Sponsors · Team Robo@EEE' },
   '/join': { page: JoinPage, title: 'Join Us · Team Robo@EEE' },

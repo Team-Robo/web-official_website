@@ -1,8 +1,8 @@
 const mongoose = require('mongoose');
 
-// Department ids: the tabs on the Team page, in order (teamDepartments in frontend/src/data/site.ts),
-// starting with advisors
-const DEPARTMENTS = ['advisors', 'leads', 'software', 'hardware', 'business', 'finance', 'branding'];
+// Department ids: the tabs on the Team page (teamDepartments in frontend/src/data/site.ts), starting with advisors.
+// Earlier years only use leads, members and advisors.
+const DEPARTMENTS = ['advisors', 'leads', 'software', 'hardware', 'business', 'finance', 'branding', 'members'];
 
 const url = [/^https?:\/\//, '{PATH} must start with http:// or https://'];
 
@@ -10,7 +10,7 @@ const url = [/^https?:\/\//, '{PATH} must start with http:// or https://'];
 // Department heads get one document in 'leads' and one in their own department.
 const teamMemberSchema = new mongoose.Schema(
   {
-    year: { type: String, required: true, trim: true, match: [/^AY\d{2}\/\d{2}$/, 'year must look like AY26/27'] },
+    year: { type: String, required: true, trim: true, match: [/^AY\d{2}\/\d{2}( Sem [12])?$/, 'year must look like AY26/27 or AY26/27 Sem 1'] },
     department: { type: String, required: true, enum: DEPARTMENTS },
     name: { type: String, required: true, trim: true },
     role: { type: String, required: true, trim: true },
@@ -19,6 +19,7 @@ const teamMemberSchema = new mongoose.Schema(
     github: { type: String, trim: true, match: url }, // empty = no GitHub icon on the card
     linkedin: { type: String, trim: true, match: url }, // empty = no LinkedIn icon on the card
     website: { type: String, trim: true, match: url }, // personal website, optional
+    researchGroup: { type: String, trim: true, match: url }, // research group's website (advisors), optional
   },
   { timestamps: true },
 );

@@ -1,9 +1,9 @@
-import { sponsorshipEmail } from '../../data/site'
+import { mailTeam } from '../../data/links'
 
 // No sponsorship deck PDF exists yet, so "Download Deck" opens an email asking for it.
 // Once a PDF is available, put it in public/ and point the second button at it (e.g. href="/sponsor-deck.pdf").
-const partnerHref = `mailto:${sponsorshipEmail}?subject=${encodeURIComponent('Partnership with Team Robo')}`
-const deckHref = `mailto:${sponsorshipEmail}?subject=${encodeURIComponent('Sponsorship deck request')}`
+const partnerHref = mailTeam('Partnership with Team Robo')
+const deckHref = mailTeam('Sponsorship deck request')
 
 export default function PartnerCta() {
   return (

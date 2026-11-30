@@ -1,29 +1,169 @@
+import barn2024TeamPhoto from '../assets/competitions/icra-barn-2024-team.webp'
+import barn2026TeamPhoto from '../assets/competitions/icra-barn-2026-team.webp'
+import robocupTeamPhoto from '../assets/competitions/robocup-home-team.webp'
+import {
+  barnChallengeUrl,
+  barnPaperUrl,
+  barnResultsUrl,
+  githubOrgUrl,
+  githubRepo,
+  instagramHandle,
+  instagramUrl,
+  linkedinUrl,
+  mailTeam,
+  softwarePortalUrl,
+  teamEmail,
+} from './links'
+
 // `children` = dropdown under the link in the header
 export type NavLink = { label: string; href: string; children?: NavLink[] }
 
+// "Team and Contact" on an event page: one card per group (Principal Investigator, Team Leader, Contact Person), each
+// listing its people with their role, email (a mailto link) and profile links (shown as icons)
+export type EventPerson = { name: string; role?: string; email?: string; github?: string; linkedin?: string; website?: string; researchGroup?: string }
+export type EventContactGroup = { title: string; people: EventPerson[] }
+
 // One page per competition, listed in the header's "Competitions" dropdown (newest first).
-// `comingSoon` shows a placeholder page until the page is written.
-// `paper` adds a Team Description Paper download button: `label`, and `url` = the PDF, e.g. put it in
-// frontend/public/papers/ and set url: '/papers/robocup-home-2027-tdp.pdf'. Leave `url` empty until the PDF exists
-// (the button shows, disabled, as "PDF coming soon").
-// `videoUrl` embeds a YouTube video: the "embed" link from YouTube's Share → Embed (https://www.youtube.com/embed/…).
+// `comingSoon` shows a placeholder page until the page is written. Otherwise each field adds a section, in this
+// order (leave a field out to hide its section):
+//   `details`       one line under the title (league · dates · place)
+//   `overview`      paragraphs under the title
+//   `teamPhoto`     a photo of the team, beside the title and text (`width`/`height`: the file's size in pixels)
+//   `robots`        "Meet Our Robot": robots by their name in `platforms`, with buttons to switch between them (3D
+//                   model…); `description` replaces the Technology page's description on this page only
+//   `video`         a YouTube video: `url` = the "embed" link from YouTube's Share → Embed (https://www.youtube.com/embed/…)
+//   `paper`         the Team Description Paper: `url` = the PDF, e.g. put it in frontend/public/papers/ and set
+//                   url: '/papers/robocup-home-2027-tdp.pdf'. Without `url` the button shows, disabled, as "PDF coming soon"
+//   `softwarePortal` true shows the link to the software release portal (softwarePortal, further down)
+//   `results`       a link to the official results (organisers' leaderboard), with a line of text, under the title
+//   `code`          the team's software release for that year on GitHub, a button next to the results
+//   `report`        the organisers' paper on that year's competition: a "Read the Paper" section
+//   `contacts`      "Team and Contact": principal investigators, team leader, contact people, plus a link to the Team page
 export type CompetitionEvent = {
   name: string
   href: string
   comingSoon?: boolean
-  paper?: { label: string; url?: string }
-  videoUrl?: string
+  details?: string
+  overview?: string[]
+  teamPhoto?: { src: string; alt: string; width: number; height: number }
+  robots?: { name: string; description?: string }[]
+  video?: { url: string; description: string }
+  paper?: { label: string; description: string; url?: string }
+  softwarePortal?: boolean
+  results?: { url: string; text: string }
+  code?: string
+  report?: { url: string; description: string }
+  contacts?: EventContactGroup[]
 }
 
+// Shared text of the IEEE ICRA BARN Challenge pages
+const RESULTS_TEXT = 'The full results of the simulation qualifier and the physical finals can be viewed on the official BARN Challenge website.'
+const PAPER_TEXT =
+  'This paper covers the simulation qualifier and physical finals, including the results, the top teams’ navigation approaches, and lessons from the competition. Our team contributed to it.'
+
 export const competitionEvents: CompetitionEvent[] = [
-  { name: 'ICRA BARN 2026', href: '/competitions/icra-barn-2026', comingSoon: true },
+  {
+    name: 'ICRA BARN 2024',
+    href: '/competitions/icra-barn-2024',
+    teamPhoto: {
+      src: barn2024TeamPhoto,
+      alt: 'Three team members at the ICRA 2024 welcome wall in Pacifico Yokohama, Japan',
+      width: 1462,
+      height: 816,
+    },
+    details: '2nd Place · Physical finals at ICRA 2024 · Yokohama, Japan',
+    results: { url: barnResultsUrl(2024), text: RESULTS_TEXT },
+    code: githubRepo('mlda-barn-2024'),
+    report: { url: barnPaperUrl(2024), description: PAPER_TEXT },
+  },
+  {
+    name: 'ICRA BARN 2025',
+    href: '/competitions/icra-barn-2025',
+    details: 'Finalist (10th in Simulation) · ICRA 2025 · Atlanta, USA',
+    results: { url: barnResultsUrl(2025), text: RESULTS_TEXT },
+    code: githubRepo('mlda-barn-2025'),
+  },
+  {
+    name: 'ICRA BARN 2026',
+    href: '/competitions/icra-barn-2026',
+    teamPhoto: {
+      src: barn2026TeamPhoto,
+      alt: 'Team Robo on stage at the ICRA 2026 competitions award ceremony in Vienna, under the slide announcing third place in the 5th BARN Challenge',
+      width: 2102,
+      height: 1576,
+    },
+    details: '3rd Place · Physical finals at ICRA 2026 · Vienna, Austria',
+    results: { url: barnResultsUrl(2026), text: RESULTS_TEXT },
+    code: githubRepo('the_barn_challenge_robo'),
+    report: { url: barnPaperUrl(2026), description: PAPER_TEXT },
+  },
   { name: 'ICRA BARN 2027', href: '/competitions/icra-barn-2027', comingSoon: true },
   {
     name: 'RoboCup@Home 2027',
     href: '/competitions/robocup-home-2027',
-    paper: { label: 'Team Description Paper 2027' },
-    // Placeholder until the qualification video is up
-    videoUrl: 'https://www.youtube.com/embed/zJ1PYqVOYVA?si=Nnz5w4l-EHkUUOnt',
+    details: 'Open Platform League · 15–21 June 2027 · Nuremberg, Germany',
+    overview: [
+      'We’re getting ready for our RoboCup debut! Since 2024, we’ve been sending robots through tight obstacle courses at the ICRA BARN Challenge, where we placed third in the 2026 physical finals. Now we’re taking that experience into a different setting: the home.',
+      'We chose RoboCup@Home because we want to build a robot that can help with everyday tasks. Can it keep up with a guest who turns away? Pick up a mug half-hidden behind a box? Find a spot for something new in a crowded cupboard? Those are the moments we’re building for.',
+    ],
+    teamPhoto: {
+      src: robocupTeamPhoto,
+      alt: 'Team Robo@EEE members standing with the Galaxea R1 robot in the lab',
+      width: 1744,
+      height: 1126,
+    },
+    robots: [
+      {
+        name: 'In-House Built Robot',
+        description: 'We build our own robot with a four-wheel mecanum base, a lifting torso, and two OpenArm manipulators.',
+      },
+      {
+        name: 'Galaxea R1',
+        description:
+          'We develop on the Galaxea R1, a dual-arm robot with an omnidirectional base, head and wrist depth cameras, 360° LiDAR, and an onboard NVIDIA Jetson AGX Orin.',
+      },
+    ],
+    video: {
+      // Placeholder until the qualification video is up
+      url: 'https://www.youtube.com/embed/zJ1PYqVOYVA?si=Nnz5w4l-EHkUUOnt',
+      description: 'See our robot in action as it carries out a household task.',
+    },
+    paper: {
+      label: 'Team Description Paper 2027',
+      description:
+        'Read about our robot’s design, how its hardware and software work together, and the research behind our RoboCup@Home entry.',
+    },
+    softwarePortal: true,
+    contacts: [
+      {
+        title: 'Principal Investigator',
+        people: [
+          {
+            name: 'Asst. Prof. Yoonchang Sung',
+            linkedin: 'https://www.linkedin.com/in/yoonchangsung',
+            website: 'https://yoonchangsung.com/',
+            researchGroup: 'https://algrobogroup.github.io/',
+          },
+          {
+            name: 'Asst. Prof. Ziwei Wang',
+            linkedin: 'https://www.linkedin.com/in/ziwei-wang-752a43325',
+            website: 'https://ziweiwangthu.github.io/',
+            researchGroup: 'https://pine-lab-ntu.github.io/',
+          },
+        ],
+      },
+      {
+        title: 'Team Leader',
+        people: [{ name: 'Ong Dun Yan', github: 'https://github.com/dunyanong', linkedin: 'https://www.linkedin.com/in/dunyan' }],
+      },
+      {
+        title: 'Contact Person',
+        people: [
+          { name: 'Ong Dun Yan', role: 'Team Lead', email: 'ONGD0017@e.ntu.edu.sg' },
+          { name: 'Hu Ming Jie', role: 'Deputy Team Lead', email: 'MHU005@e.ntu.edu.sg' },
+        ],
+      },
+    ],
   },
 ]
 
@@ -36,6 +176,7 @@ export const navLinks: NavLink[] = [
     children: competitionEvents.map((event) => ({ label: event.name, href: event.href })),
   },
   { label: 'Technology', href: '/technology' },
+  { label: 'Publications', href: '/publications' },
   { label: 'Team', href: '/team' },
   { label: 'Sponsors', href: '/sponsors' },
   { label: 'Join Us', href: '/join' },
@@ -45,24 +186,22 @@ export const navLinks: NavLink[] = [
 // The footer keeps the original four page links
 export const footerLinks: NavLink[] = navLinks.slice(0, 4)
 
-export type SocialIcon = 'email' | 'instagram' | 'linkedin' | 'github' | 'website'
+export type SocialIcon = 'email' | 'instagram' | 'linkedin' | 'github' | 'website' | 'group'
 
 export type ContactLink = NavLink & { icon: SocialIcon }
 
-export const githubOrgUrl = 'https://github.com/Team-Robo'
-
-export const teamLinkedinUrl = 'https://www.linkedin.com/company/robo-at-eee/posts/?feedView=all'
-
 // `label` is used as the icon's accessible name and hover tooltip
 export const contactLinks: ContactLink[] = [
-  { icon: 'email', label: 'Email: teamrobontu@gmail.com', href: 'mailto:teamrobontu@gmail.com' },
-  { icon: 'instagram', label: 'Instagram: @robo_at_eee', href: 'https://www.instagram.com/robo_at_eee/' },
-  { icon: 'linkedin', label: 'LinkedIn: Robo@EEE', href: teamLinkedinUrl },
+  { icon: 'email', label: `Email: ${teamEmail}`, href: `mailto:${teamEmail}` },
+  { icon: 'instagram', label: `Instagram: ${instagramHandle}`, href: instagramUrl },
+  { icon: 'linkedin', label: 'LinkedIn: Robo@EEE', href: linkedinUrl },
   { icon: 'github', label: 'GitHub: Team-Robo', href: githubOrgUrl },
 ]
 
 // IEEE ICRA BARN Challenge results, one entry per year: the only place to edit them. Shown as cards (`benchmarks`,
 // components/AchievementCards.tsx) on both the Home page's Achievements and the Competitions page's BARN track.
+// Each card links to that year's page under Competitions (/competitions/icra-barn-<year>, in competitionEvents),
+// which has the official results and, for 2024 and 2026, the organisers' paper.
 type BarnResult = { year: number; medal: string; result: string; team: string }
 
 const barnHistory: BarnResult[] = [
@@ -76,20 +215,14 @@ const barnHistory: BarnResult[] = [
 
 const barnNote = (entry: BarnResult) => `as ${entry.team}`
 
-// The organisers' pages (George Mason University): each year's leaderboard, and their report on that year's results
-const barnLeaderboard = (year: number) =>
-  `https://people.cs.gmu.edu/~xiao/Research/BARN_Challenge/BARN_Challenge${String(year).slice(2)}.html#leaderboard`
-const barnReport = (year: number) => `https://people.cs.gmu.edu/~xiao/papers/barn${String(year).slice(2)}_report.pdf`
-
-export type Benchmark = { medal: string; result: string; event: string; team: string; href: string; report: string }
+export type Benchmark = { medal: string; result: string; event: string; team: string; href: string }
 
 export const benchmarks: Benchmark[] = barnHistory.map((entry) => ({
   medal: entry.medal,
   result: entry.result,
   event: `ICRA BARN ${entry.year}`,
   team: barnNote(entry),
-  href: barnLeaderboard(entry.year),
-  report: barnReport(entry.year),
+  href: `/competitions/icra-barn-${entry.year}`,
 }))
 
 // `description` is shown on the Home page cards and the Technology page; `label`, `specs` (one line per entry) and the
@@ -226,8 +359,8 @@ export const milestones: Milestone[] = [
   },
 ]
 
-// Team page — Active Members. Department tabs across the top, in this order (advisors last); the first tab opens
-// by default. The people themselves come from the backend: see data/teamMembers.ts.
+// Team page — Active Members. Department tabs across the top; the first tab opens by default. Which tabs a year has is
+// set in `academicYears` below. The people themselves come from the backend: see data/teamMembers.ts.
 export type TeamDepartment = { id: string; name: string; description: string }
 
 export const teamDepartments: TeamDepartment[] = [
@@ -237,8 +370,30 @@ export const teamDepartments: TeamDepartment[] = [
   { id: 'business', name: 'Business Development', description: 'Building relationships with the sponsors and partners who keep the team competing.' },
   { id: 'finance', name: 'Financial Controller', description: "Managing the team's budget, purchases and sponsorship funds." },
   { id: 'branding', name: 'Branding, Marketing & Website', description: 'Shaping the Team Robo brand across social media, events and this website.' },
+  { id: 'members', name: 'Members', description: 'The members who built, tested and competed with our robots that year.' },
   { id: 'advisors', name: 'Advisors', description: 'Faculty and student advisors guiding the team with research expertise and experience.' },
 ]
+
+// The department tabs by year (ids from teamDepartments, in tab order): the current teams, or just Leads, Members and
+// Advisors for earlier years
+const departmentTabs = ['leads', 'software', 'hardware', 'business', 'finance', 'branding', 'advisors']
+const earlierYearTabs = ['leads', 'members', 'advisors']
+
+// Team page — the year column: every year listed here is shown, even before its members are added to the backend.
+// `name` must match the members' `year` exactly. A year found only in the member data is added with `departmentTabs`.
+export type AcademicYear = { name: string; departments: string[] }
+
+export const academicYears: AcademicYear[] = [
+  { name: 'AY26/27 Sem 1', departments: departmentTabs },
+  { name: 'AY25/26', departments: earlierYearTabs },
+  { name: 'AY24/25', departments: earlierYearTabs },
+  { name: 'AY23/24', departments: earlierYearTabs },
+]
+
+export const departmentsForYear = (year: string | undefined) => {
+  const ids = academicYears.find((y) => y.name === year)?.departments ?? departmentTabs
+  return ids.map((id) => teamDepartments.find((d) => d.id === id)).filter((d): d is TeamDepartment => d !== undefined)
+}
 
 // Sponsors page, "Collaborations". Logos come from src/assets/sponsors/ by position (partner-1 = first card, …);
 // `mark` is the short wordmark shown in the logo tile when a partner has no logo file; `href` makes the logo and
@@ -271,10 +426,8 @@ export const sponsors: Sponsor[] = [
   { name: 'NTU College of Engineering', href: 'https://www.ntu.edu.sg/engineering' },
 ]
 
-export const sponsorshipEmail = 'teamrobontu@gmail.com'
-
 // Where "Apply to Team Robo Now" goes — swap in the application form URL (e.g. a Google/Microsoft Form) when ready
-export const applyUrl = `mailto:teamrobontu@gmail.com?subject=${encodeURIComponent('Application to Team Robo')}`
+export const applyUrl = mailTeam('Application to Team Robo')
 
 // Join Us page — FAQ for first-time visitors. Answers that mention roles or eligibility
 // should be checked by the team whenever recruitment details change.
@@ -312,11 +465,11 @@ export const faqs: Faq[] = [
     question: 'What roles are available?',
     answer: 'We are currently recruiting for the following non-technical and operations roles:',
     list: ['Business Development Member', 'Branding & Marketing Lead', 'Branding & Marketing Member', 'Secretary'],
-    note: 'Interested in any of these positions—or looking to contribute to our technical divisions or another role? Reach out to us at teamrobontu@gmail.com.',
+    note: `Interested in any of these positions—or looking to contribute to our technical divisions or another role? Reach out to us at ${teamEmail}.`,
   },
   {
     question: 'I have more questions. How can I reach you?',
-    answer: 'Email us at teamrobontu@gmail.com. We are happy to chat before you apply!',
+    answer: `Email us at ${teamEmail}. We are happy to chat before you apply!`,
   },
 ]
 
@@ -370,9 +523,60 @@ export const newsPosts: NewsPost[] = [
 ]
 
 // Technology page, "Open Source": a link to the team's software release portal, which lists and documents all the
-// public repositories (built from github.com/Team-Robo/robocuphome_release). The intro follows the portal's own.
+// public repositories (built from github.com/Team-Robo/web-software_release).
 export const softwarePortal = {
-  url: 'https://team-robo.github.io/robocuphome_release/',
+  url: softwarePortalUrl,
   intro:
-    'Our modular ROS 2 Humble service-robot stack (speech, perception, grasping, manipulation, semantic mapping and operator tools), alongside our ROS 1 Noetic BARN Challenge navigation repositories.',
+    'Explore the software we develop at Robo@EEE. Browse our releases, find setup instructions and documentation, and try the software in your own robotics projects.',
 }
+
+// Publications page, newest first (grouped by year on the page). `authors` in the paper's order, all shown alike.
+// `summary` says what the paper covers about our work, from its own text.
+// `links` are the buttons under each entry (PDF, DOI, challenge page, code…).
+export type Publication = {
+  year: number
+  title: string
+  authors: string[]
+  venue: string
+  summary: string
+  links: { label: string; href: string }[]
+}
+
+export const publications: Publication[] = [
+  {
+    year: 2026,
+    title: 'Autonomous Ground Navigation in Highly Constrained Spaces: Lessons Learned from the Fifth BARN Challenge at ICRA 2026',
+    authors: [
+      'Xuesu Xiao', 'Zifan Xu', 'Saad Abdul Ghani', 'Daeun Song', 'Alexandyr Card', 'Nhat Le', 'Peter Stone',
+      'Yunting Ji', 'Zihao Mao', 'Wenchao Zhang', 'Xiangyi Meng', 'Shenglin Li', 'Hahjin Lee', 'Jiyoung Park',
+      'Young J. Kim', 'Dun Yan Ong', 'Jin You Chan', 'Jason Wai Hao Yee', 'Wenda Chang', 'Khiem Nguyen', 'Yinuo Qu',
+      'Yoonchang Sung',
+    ],
+    venue: 'BARN Challenge at ICRA 2026 · Submitted to IEEE RAM',
+    summary:
+      'Placed 3rd in the physical finals as Team Robo. The report presents our real-time Nonlinear Model Predictive Control (NMPC) framework for universal obstacle avoidance.',
+    links: [
+      { label: 'PDF', href: barnPaperUrl(2026) },
+      { label: 'Challenge', href: barnChallengeUrl(2026) },
+      { label: 'Code', href: githubRepo('core-the_barn_challenge_mlda') },
+    ],
+  },
+  {
+    year: 2024,
+    title: 'Autonomous Ground Navigation in Highly Constrained Spaces: Lessons Learned From the Third BARN Challenge at ICRA 2024',
+    authors: [
+      'Xuesu Xiao', 'Zifan Xu', 'Aniket Datar', 'Garrett Warnell', 'Peter Stone', 'Joshua Julian Damanik', 'Jaewon Jung',
+      'Chala Adane Deresa', 'Than Duc Huy', 'Chen Jinyu', 'Chen Yichen', 'Joshua Adrian Cahyono', 'Jingda Wu',
+      'Longfei Mo', 'Mingyang Lv', 'Bowen Lan', 'Qingyang Meng', 'Weizhi Tao', 'Li Cheng',
+    ],
+    venue: 'IEEE Robotics & Automation Magazine, vol. 31, no. 3, pp. 197–204, Sept. 2024',
+    summary:
+      'Placed 2nd in the physical finals as MLDA_EEE. The article describes our classical approach: model predictive control (MPC) with mode-switching logic for different scenarios.',
+    links: [
+      { label: 'PDF', href: barnPaperUrl(2024) },
+      { label: 'DOI', href: 'https://doi.org/10.1109/MRA.2024.3427891' },
+      { label: 'Challenge', href: barnChallengeUrl(2024) },
+      { label: 'Code', href: githubRepo('mlda-barn-2024') },
+    ],
+  },
+]
