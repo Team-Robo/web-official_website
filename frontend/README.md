@@ -195,7 +195,7 @@ Links used in several places live in `src/data/links.ts`: the team email, Instag
 
 Most page text lives in `src/data/site.ts`:
 
-- `navLinks` — header page links (`children` = a hover dropdown under the link); `footerLinks` — the page links in the footer (Home, Team, Competitions, Technology)
+- `navLinks` — header page links (`children` = a hover dropdown under the link: About under Team, the events under Competitions, Publications under Technology; the parent stays highlighted on those pages); `footerLinks` — the page links in the footer (Home, Team, Competitions, Technology)
 - `competitionEvents` — the header's Competitions dropdown: `name`, `href` (its page URL, a route is created automatically) and `comingSoon` (shows a placeholder page until the page is written)
 - Header search: page descriptions and extra keywords live in `src/data/searchIndex.ts`. Every page linked from the header is searchable, dropdown pages included (e.g. each competition), so new pages are found automatically once they're in `navLinks`; in development, the browser console warns about any page that isn't. If the query matches a page name, only page names are shown ("home" → Home, "i" → ICRA BARN 2026/2027). Otherwise, with 3+ letters, content keywords are searched (robots, news titles, … are pulled from `site.ts` automatically; member names aren't, since they come from the backend). Matching is by word start, so "ace" doesn't match "placements"
 - `contactLinks` — footer social icons (`icon`, `label` for the tooltip, `href`)

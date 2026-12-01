@@ -177,17 +177,15 @@ export const competitionEvents: CompetitionEvent[] = [
 
 export const navLinks: NavLink[] = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
+  { label: 'Team', href: '/team', children: [{ label: 'About', href: '/about' }] },
   {
     label: 'Competitions',
     href: '/competitions',
     children: competitionEvents.map((event) => ({ label: event.name, href: event.href })),
   },
-  { label: 'Technology', href: '/technology' },
-  { label: 'Publications', href: '/publications' },
-  { label: 'Team', href: '/team' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Technology', href: '/technology', children: [{ label: 'Publications', href: '/publications' }] },
   { label: 'Sponsors', href: '/sponsors' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Join Us', href: '/join' },
 ]
 
