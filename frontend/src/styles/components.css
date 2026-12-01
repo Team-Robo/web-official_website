@@ -816,6 +816,29 @@ main > :nth-child(even of section:not(.section-plain)) {
   opacity: 1;
 }
 
+/* 360° pictures where WebGL is missing (RobotSpin): placed exactly like the poster, and turned by dragging. pan-y
+   keeps vertical swipes for scrolling the page on phones. */
+.robot-viewer__spin {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  translate: -50% 0;
+  background-repeat: no-repeat;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.robot-viewer__spin:active {
+  cursor: grabbing;
+}
+
+.robot-viewer__spin:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: -2px;
+}
+
 /* OrbitControls sets touch-action: none, which would trap the page on phones. pan-y hands vertical swipes back
    to the browser (the page scrolls) and keeps horizontal drags for rotating the robot. */
 .robot-viewer__canvas canvas {
@@ -825,26 +848,6 @@ main > :nth-child(even of section:not(.section-plain)) {
 
 .robot-viewer__canvas canvas:active {
   cursor: grabbing;
-}
-
-/* Technology — "3D model: …" credit under a robot's specs, small and quiet */
-.model-credit {
-  margin-top: 20px;
-  font-family: var(--font-code);
-  font-size: var(--fs-xs);
-  line-height: 1.6;
-  color: var(--color-muted);
-}
-
-.model-credit a {
-  text-decoration: underline;
-  text-decoration-color: var(--color-line-strong);
-  text-underline-offset: 3px;
-  transition: color 0.15s ease;
-}
-
-.model-credit a:hover {
-  color: var(--color-primary-dark);
 }
 
 /* Publications — one card per paper, with small outlined link buttons (PDF, DOI, Challenge, Code) */

@@ -25,6 +25,10 @@ const START_ELEVATION = 0.12
 // Edges sharper than this stay sharp (crisp CAD look); smoother ones are shaded smooth
 const CREASE_ANGLE = Math.PI / 6
 
+// Event on the .robot-viewer element that puts the camera back at the starting view, turned by `detail` radians
+// around the robot. Used by tools/render-posters.mjs to render the 360° frames for browsers without WebGL.
+export const TURN_EVENT = 'robot-viewer:turn'
+
 type LoadedRobot = { robot: THREE.Group; height: number; width: number }
 
 // The .glb is already posed, coloured and standing on y = 0 (tools/build-r1-assets.mjs). It has no normals, to
@@ -123,7 +127,7 @@ function addEnvironment({ gl, scene }: RootState) {
 
 function Scene({ model, onReady, onError }: RobotViewerCanvasProps) {
   const [loaded, setLoaded] = useState<LoadedRobot>()
-  const { camera, size, invalidate } = useThree()
+  const { camera, size, invalidate, gl, controls } = useThree()
   // Latest callbacks, without restarting the load when the parent passes new functions
   const callbacks = useRef({ onReady, onError })
   useEffect(() => {
@@ -157,19 +161,28 @@ function Scene({ model, onReady, onError }: RobotViewerCanvasProps) {
     return { distance, target }
   }, [loaded, size.width, size.height])
 
+  // The starting view, turned `turn` radians around the robot
   useEffect(() => {
     if (!view) return
     const { distance, target } = view
-    const azimuth = model.view?.azimuth ?? START_AZIMUTH
-    const elevation = model.view?.elevation ?? START_ELEVATION
-    camera.position.set(
-      target.x + distance * Math.cos(elevation) * Math.cos(azimuth),
-      target.y + distance * Math.sin(elevation),
-      target.z + distance * Math.cos(elevation) * Math.sin(azimuth),
-    )
-    camera.lookAt(target)
-    invalidate()
-  }, [view, camera, invalidate, model.view])
+    const place = (turn: number) => {
+      const azimuth = (model.view?.azimuth ?? START_AZIMUTH) + turn
+      const elevation = model.view?.elevation ?? START_ELEVATION
+      camera.position.set(
+        target.x + distance * Math.cos(elevation) * Math.cos(azimuth),
+        target.y + distance * Math.sin(elevation),
+        target.z + distance * Math.cos(elevation) * Math.sin(azimuth),
+      )
+      camera.lookAt(target)
+      ;(controls as { update?: () => void } | null)?.update?.()
+      invalidate()
+    }
+    place(0)
+    const host = gl.domElement.closest('.robot-viewer')
+    const onTurn = (event: Event) => place((event as CustomEvent<number>).detail)
+    host?.addEventListener(TURN_EVENT, onTurn)
+    return () => host?.removeEventListener(TURN_EVENT, onTurn)
+  }, [view, camera, invalidate, model.view, gl, controls])
 
   if (!loaded || !view) return null
 

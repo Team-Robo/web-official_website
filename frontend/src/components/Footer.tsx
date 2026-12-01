@@ -57,7 +57,7 @@ export default function Footer() {
           <div className="flex flex-wrap justify-center gap-x-[32px] gap-y-[8px] font-code text-eyebrow text-footer-muted lg:flex-col lg:items-end lg:justify-self-end lg:text-right">
             <p className="flex items-center gap-[8px]">
               <span className="status-dot" aria-hidden="true" />
-              NTU EEE Undergraduate Office
+              Nanyang Technological University
             </p>
             <p>Designed for high-performance autonomy</p>
           </div>

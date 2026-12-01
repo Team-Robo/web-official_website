@@ -4,12 +4,14 @@
 //
 // As soon as the page opens, the 3D code (RobotViewerCanvas, three.js, its own chunk) and the model file start
 // downloading side by side; the 3D canvas itself is only created when the viewer is about to scroll into view.
-// Until it's ready, and whenever WebGL is missing or loading fails, the poster shows instead, so the box is never
-// empty. The poster is a render of the model from the starting view, so the switch to 3D is barely visible.
+// Until it's ready the poster shows instead, so the box is never empty. The poster is a render of the model from the
+// starting view, so the switch to 3D is barely visible. Where WebGL is missing (some browsers and computers turn it
+// off) or loading fails, the 360° pictures take over (RobotSpin): dragging turns the robot there too, just without zoom.
 
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { RobotModel } from '../../data/robots'
 import { fetchModel } from './modelCache'
+import RobotSpin from './RobotSpin'
 
 const loadCanvas = () => import('./RobotViewerCanvas')
 const RobotViewerCanvas = lazy(loadCanvas)
@@ -17,6 +19,8 @@ const RobotViewerCanvas = lazy(loadCanvas)
 type RobotViewerProps = {
   model: RobotModel
   fallbackImage: { src: string; alt: string }
+  // The 360° pictures (robotVisuals.ts), shown instead of the 3D model when it can't be
+  spin?: string
 }
 
 class ErrorBoundary extends Component<{ onError: (error: unknown) => void; children: ReactNode }, { failed: boolean }> {
@@ -41,11 +45,12 @@ function hasWebGL() {
   }
 }
 
-export default function RobotViewer({ model, fallbackImage }: RobotViewerProps) {
+export default function RobotViewer({ model, fallbackImage, spin }: RobotViewerProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   // near: about to scroll into view (time to create the 3D canvas)
   const [near, setNear] = useState(false)
   const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>(() => (hasWebGL() ? 'loading' : 'failed'))
+  const [spinReady, setSpinReady] = useState(false)
 
   // Start both downloads right away (not when the viewer scrolls near), so the model is ready sooner. Errors are
   // left to the canvas, which reports them through onError.
@@ -78,9 +83,12 @@ export default function RobotViewer({ model, fallbackImage }: RobotViewerProps) 
       <img
         src={fallbackImage.src}
         alt={fallbackImage.alt}
-        className={`robot-viewer__poster ${status === 'ready' ? 'robot-viewer__poster--hidden' : ''}`}
-        aria-hidden={status === 'ready'}
+        className={`robot-viewer__poster ${status === 'ready' || spinReady ? 'robot-viewer__poster--hidden' : ''}`}
+        aria-hidden={status === 'ready' || spinReady}
       />
+
+      {/* No 3D here: the same robot as pictures from all around, turned by dragging (only loaded in that case) */}
+      {status === 'failed' && spin && <RobotSpin src={spin} alt={fallbackImage.alt} onReady={() => setSpinReady(true)} />}
 
       {near && status !== 'failed' && (
         <ErrorBoundary onError={fail}>

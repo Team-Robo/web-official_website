@@ -6,7 +6,13 @@ import Milestones from '../components/competitions/Milestones'
 import AchievementCards from '../components/AchievementCards'
 import Track from '../components/competitions/Track'
 import PageHero from '../components/PageHero'
+import { competitionEvents } from '../data/site'
 // robocupFocus is kept for the commented-out RoboCup results row below
+
+// Each track's title links to an event page: the latest BARN year that has taken place (not "coming soon"), and the
+// current RoboCup@Home event
+const barnEvent = competitionEvents.filter((event) => event.name.startsWith('ICRA BARN') && !event.comingSoon).at(-1)
+const robocupEvent = competitionEvents.find((event) => event.name.startsWith('RoboCup@Home'))
 
 export default function CompetitionsPage() {
   return (
@@ -28,6 +34,7 @@ export default function CompetitionsPage() {
       <Track
         number="01"
         title="IEEE ICRA BARN Challenge"
+        href={barnEvent?.href}
         description={
           <>
             High-speed autonomous navigation in unmapped, cluttered environments. Standardized{' '}
@@ -57,6 +64,7 @@ export default function CompetitionsPage() {
       <Track
         number="02"
         title="RoboCup@Home"
+        href={robocupEvent?.href}
         description="The largest international service robotics league. Teams are evaluated in realistic domestic environments across four complex challenges - Human Robot Interaction, Pick and Place, General Purpose Service Robot, and Doing Laundry Challenges."
         figure="2027"
         figureLabel="Target Qualification"

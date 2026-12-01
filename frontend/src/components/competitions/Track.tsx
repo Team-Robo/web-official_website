@@ -4,6 +4,8 @@ import type { TrackStat } from '../../data/site'
 type TrackProps = {
   number: string
   title: string
+  /** The track's own page: the title becomes a link to it */
+  href?: string
   description: ReactNode
   /** Big figure on the right of the heading ("3rd", "2027") and its caption */
   figure: string
@@ -16,7 +18,7 @@ type TrackProps = {
 }
 
 // One competition track: heading + figure, photo block, and a row of results underneath
-export default function Track({ number, title, description, figure, figureLabel, media, stats, results }: TrackProps) {
+export default function Track({ number, title, href, description, figure, figureLabel, media, stats, results }: TrackProps) {
   return (
     <section>
       <div className="page-container py-[64px] md:py-[96px]">
@@ -24,7 +26,18 @@ export default function Track({ number, title, description, figure, figureLabel,
         <div className="flex flex-col gap-[24px] lg:flex-row lg:items-end lg:justify-between lg:gap-[48px]">
           <div className="max-w-[520px]">
             <p className="eyebrow eyebrow--accent">Track {number}</p>
-            <h2 className="display-heading mt-[12px] text-h2 leading-[1.15]">{title}</h2>
+            <h2 className="display-heading mt-[12px] text-h2 leading-[1.15]">
+              {href ? (
+                <a href={href} className="group transition-colors hover:text-primary-dark">
+                  {title}{' '}
+                  <span aria-hidden="true" className="inline-block text-primary-dark transition-transform group-hover:translate-x-[4px]">
+                    →
+                  </span>
+                </a>
+              ) : (
+                title
+              )}
+            </h2>
             <p className="mt-[16px] text-sm leading-relaxed text-muted">{description}</p>
           </div>
 

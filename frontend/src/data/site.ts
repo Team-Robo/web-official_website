@@ -18,7 +18,7 @@ import {
 // `children` = dropdown under the link in the header
 export type NavLink = { label: string; href: string; children?: NavLink[] }
 
-// "Team and Contact" on an event page: one card per group (Principal Investigator, Team Leader, Contact Person), each
+// "Team and Contact" on an event page: one card per group (Principal Investigator, Team Leaders and Contact), each
 // listing its people with their role, email (a mailto link) and profile links (shown as icons)
 export type EventPerson = { name: string; role?: string; email?: string; github?: string; linkedin?: string; website?: string; researchGroup?: string }
 export type EventContactGroup = { title: string; people: EventPerson[] }
@@ -114,19 +114,19 @@ export const competitionEvents: CompetitionEvent[] = [
     },
     robots: [
       {
-        name: 'In-House Built Robot',
-        description: 'We build our own robot with a four-wheel mecanum base, a lifting torso, and two OpenArm manipulators.',
-      },
-      {
         name: 'Galaxea R1',
         description:
           'We develop on the Galaxea R1, a dual-arm robot with an omnidirectional base, head and wrist depth cameras, 360° LiDAR, and an onboard NVIDIA Jetson AGX Orin.',
+      },
+      {
+        name: 'In-House Built Robot',
+        description: 'We build our own robot with a four-wheel mecanum base, a lifting torso, and two OpenArm manipulators.',
       },
     ],
     video: {
       // Placeholder until the qualification video is up
       url: 'https://www.youtube.com/embed/zJ1PYqVOYVA?si=Nnz5w4l-EHkUUOnt',
-      description: 'See our robot in action as it carries out a household task.',
+      description: 'RoboCup@Home 2027 Qualification Video',
     },
     paper: {
       label: 'Team Description Paper 2027',
@@ -153,14 +153,22 @@ export const competitionEvents: CompetitionEvent[] = [
         ],
       },
       {
-        title: 'Team Leader',
-        people: [{ name: 'Ong Dun Yan', github: 'https://github.com/dunyanong', linkedin: 'https://www.linkedin.com/in/dunyan' }],
-      },
-      {
-        title: 'Contact Person',
+        title: 'Team Leaders and Contact',
         people: [
-          { name: 'Ong Dun Yan', role: 'Team Lead', email: 'ONGD0017@e.ntu.edu.sg' },
-          { name: 'Hu Ming Jie', role: 'Deputy Team Lead', email: 'MHU005@e.ntu.edu.sg' },
+          {
+            name: 'Ong Dun Yan',
+            role: 'Team Lead',
+            email: 'ONGD0017@e.ntu.edu.sg',
+            github: 'https://github.com/dunyanong',
+            linkedin: 'https://www.linkedin.com/in/dunyan',
+          },
+          {
+            name: 'Hu Ming Jie',
+            role: 'Deputy Team Lead',
+            email: 'MHU005@e.ntu.edu.sg',
+            github: 'https://github.com/humjie',
+            linkedin: 'https://www.linkedin.com/in/humingjie',
+          },
         ],
       },
     ],
@@ -178,13 +186,18 @@ export const navLinks: NavLink[] = [
   { label: 'Technology', href: '/technology' },
   { label: 'Publications', href: '/publications' },
   { label: 'Team', href: '/team' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Sponsors', href: '/sponsors' },
   { label: 'Join Us', href: '/join' },
-  { label: 'Blog', href: '/blog' },
 ]
 
-// The footer keeps the original four page links
-export const footerLinks: NavLink[] = navLinks.slice(0, 4)
+// The footer's page links (no dropdowns there)
+export const footerLinks: NavLink[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Team', href: '/team' },
+  { label: 'Competitions', href: '/competitions' },
+  { label: 'Technology', href: '/technology' },
+]
 
 export type SocialIcon = 'email' | 'instagram' | 'linkedin' | 'github' | 'website' | 'group'
 
@@ -233,10 +246,34 @@ export type Platform = { track: string; name: string; description: string; label
 export const platforms: Platform[] = [
   {
     track: 'RoboCup',
+    name: 'Galaxea R1',
+    description:
+      'A dual-arm mobile robot used as a baseline for integrating perception, manipulation, navigation and human–robot interaction for RoboCup@Home.',
+    label: 'RoboCup@Home Robot 1',
+    specs: ['Livox Mid-360 · Holonomic Base', 'Stereo Depth · 6-DoF Assistive Arm'],
+    // From Galaxea's R1 robot description (URDF): 3 steerable wheel modules, 4 torso joints, two 6-DoF arms with
+    // grippers, a ZED stereo camera in the head and a RealSense camera on each wrist
+    highlights: [
+      {
+        title: 'Drives in any direction',
+        text: 'Three wheels that each steer on their own let it slide sideways, cut diagonally or spin on the spot.',
+      },
+      {
+        title: 'A torso that bends and twists',
+        text: 'Four torso joints let it lean, crouch and turn its upper body up to 175° each way, reaching low and high without moving its base.',
+      },
+      {
+        title: 'Two arms, three sets of eyes',
+        text: 'Two 6-DoF arms with grippers, a stereo camera in the head and a depth camera on each wrist, so it sees exactly what its hands are doing.',
+      },
+    ],
+  },
+  {
+    track: 'RoboCup',
     name: 'In-House Built Robot',
     description:
       'An in-house mobile manipulator being developed for RoboCup@Home, with a modular design supporting integration, maintenance and iterative testing.',
-    label: 'RoboCup@Home Custom',
+    label: 'RoboCup@Home Robot 2',
     // Matches the CAD assembly (robo_main.STEP, Nov 2026): two OpenArm arms on a linear lifter, a lidar, a ZED 2i,
     // two RealSense D455 (front plate and arm lifter) and a 48 V 35 Ah battery
     specs: ['Jetson AGX Orin · Mecanum Drive', 'Dual 7-DoF OpenArm · Linear Lifter', '2D Lidar · ZED 2i · 2× RealSense D455', '48 V 35 Ah Battery'],
@@ -254,30 +291,6 @@ export const platforms: Platform[] = [
       {
         title: 'Built by us, layer by layer',
         text: 'An aluminium-extrusion frame holding three electronics shelves, circuit boards designed by the team and a 48 V 35 Ah battery (about 1.7 kWh).',
-      },
-    ],
-  },
-  {
-    track: 'RoboCup',
-    name: 'Galaxea R1',
-    description:
-      'A dual-arm mobile robot used as a baseline for integrating perception, manipulation, navigation and human–robot interaction for RoboCup@Home.',
-    label: 'RoboCup@Home Baseline',
-    specs: ['Livox Mid-360 · Holonomic Base', 'Stereo Depth · 6-DoF Assistive Arm'],
-    // From Galaxea's R1 robot description (URDF): 3 steerable wheel modules, 4 torso joints, two 6-DoF arms with
-    // grippers, a ZED stereo camera in the head and a RealSense camera on each wrist
-    highlights: [
-      {
-        title: 'Drives in any direction',
-        text: 'Three wheels that each steer on their own let it slide sideways, cut diagonally or spin on the spot.',
-      },
-      {
-        title: 'A torso that bends and twists',
-        text: 'Four torso joints let it lean, crouch and turn its upper body up to 175° each way, reaching low and high without moving its base.',
-      },
-      {
-        title: 'Two arms, three sets of eyes',
-        text: 'Two 6-DoF arms with grippers, a stereo camera in the head and a depth camera on each wrist, so it sees exactly what its hands are doing.',
       },
     ],
   },

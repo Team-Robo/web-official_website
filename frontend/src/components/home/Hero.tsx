@@ -5,9 +5,7 @@ export default function Hero() {
   return (
     <section className="page-container grid items-center gap-[48px] pt-[64px] pb-[80px] md:pt-[96px] md:pb-[112px] lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-[48px] xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-[64px] min-[1440px]:grid-cols-[minmax(0,1fr)_520px] min-[1440px]:gap-[80px]">
       <div className="min-w-0">
-        <p className="eyebrow eyebrow--accent">EEE Competition Robotics Initiative</p>
-
-        <h1 className="display-heading mt-[24px] text-hero uppercase break-words">
+        <h1 className="display-heading text-hero uppercase break-words">
           Team
           <br />
           Robo@EEE

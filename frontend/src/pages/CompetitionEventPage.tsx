@@ -102,7 +102,7 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
           <RobotTabs robots={robots} />
           <div className="flex flex-col items-center gap-[20px] pb-[64px] text-center md:pb-[96px]">
             <p className="max-w-[640px] leading-relaxed text-body md:text-lead">
-              Visit our Technology page to meet our RoboCup@Home robot and explore its hardware specification.
+              Explore more about our robot here
             </p>
             <a href="/technology" className="btn btn--primary">
               Technology page <span aria-hidden="true">→</span>

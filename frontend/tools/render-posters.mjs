@@ -8,6 +8,11 @@
 // and for each viewer hides everything but its 3D canvas and
 // screenshots it at 1.5× (the viewer's maximum pixel ratio), at the desktop size.
 // Output: src/assets/technology/<model>-poster.webp, e.g. r1-poster.webp for /models/r1/r1.glb.
+//
+// It also renders the 360° view for browsers without WebGL: SPIN_FRAMES pictures all the way around the robot
+// (turning the camera like a drag does), at 1×, put together in one image, SPIN_COLUMNS frames per row:
+// src/assets/technology/<model>-spin.webp. RobotViewer shows it when 3D can't be shown, and dragging steps
+// through the frames. SPIN_FRAMES and SPIN_COLUMNS must match SPIN in src/data/robotVisuals.ts.
 
 import { spawn } from 'node:child_process'
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -21,6 +26,8 @@ const PREVIEW_PORT = 4179
 const DEBUG_PORT = 9339
 // Desktop layout
 const VIEWPORT = { width: 1280, height: 900, deviceScaleFactor: 1.5 }
+const SPIN_FRAMES = 24
+const SPIN_COLUMNS = 6
 
 const chromePaths = [
   process.env.CHROME,
@@ -132,6 +139,47 @@ async function main() {
       writeFileSync(out, Buffer.from(data, 'base64'))
       const size = `${Math.round(rect.width * VIEWPORT.deviceScaleFactor)}×${Math.round(rect.height * VIEWPORT.deviceScaleFactor)}`
       console.log(`Wrote ${out} (${size}, ${(Buffer.from(data, 'base64').length / 1024).toFixed(0)} KB)`)
+    }
+
+    // 360° frames at 1×, then put together in the page (a canvas, saved as WebP with transparency)
+    await page.send('Emulation.setDeviceMetricsOverride', { ...VIEWPORT, deviceScaleFactor: 1, mobile: false })
+    await sleep(800)
+    for (const model of models) {
+      const viewer = `document.querySelector('.robot-viewer[data-model="${model}"]')`
+      const rect = await page.evaluate(`(() => {
+        document.querySelectorAll('.robot-viewer--capture').forEach((el) => el.classList.remove('robot-viewer--capture'))
+        const viewer = ${viewer}
+        viewer.classList.add('robot-viewer--capture')
+        viewer.scrollIntoView({ block: 'center' })
+        const r = viewer.querySelector('.robot-viewer__canvas').getBoundingClientRect()
+        return { x: r.left + scrollX, y: r.top + scrollY, width: Math.round(r.width), height: Math.round(r.height) }
+      })()`)
+      const frames = []
+      for (let k = 0; k < SPIN_FRAMES; k++) {
+        await page.evaluate(`${viewer}.dispatchEvent(new CustomEvent('robot-viewer:turn', { detail: ${(2 * Math.PI * k) / SPIN_FRAMES} }))`)
+        await sleep(400)
+        const { data } = await page.send('Page.captureScreenshot', { format: 'png', clip: { ...rect, scale: 1 }, captureBeyondViewport: false })
+        frames.push(data)
+      }
+      await page.evaluate(`${viewer}.dispatchEvent(new CustomEvent('robot-viewer:turn', { detail: 0 }))`)
+      const sheet = await page.evaluate(`(async () => {
+        const frames = ${JSON.stringify(frames)}
+        const w = ${rect.width}, h = ${rect.height}, columns = ${SPIN_COLUMNS}
+        const canvas = document.createElement('canvas')
+        canvas.width = w * columns
+        canvas.height = h * Math.ceil(frames.length / columns)
+        const context = canvas.getContext('2d')
+        for (const [k, data] of frames.entries()) {
+          const image = new Image()
+          image.src = 'data:image/png;base64,' + data
+          await image.decode()
+          context.drawImage(image, (k % columns) * w, Math.floor(k / columns) * h, w, h)
+        }
+        return canvas.toDataURL('image/webp', 0.82).split(',')[1]
+      })()`)
+      const out = join(OUT_DIR, `${basename(model, '.glb')}-spin.webp`)
+      writeFileSync(out, Buffer.from(sheet, 'base64'))
+      console.log(`Wrote ${out} (${SPIN_FRAMES} frames of ${rect.width}×${rect.height}, ${(Buffer.from(sheet, 'base64').length / 1024).toFixed(0)} KB)`)
     }
   } finally {
     page?.close()

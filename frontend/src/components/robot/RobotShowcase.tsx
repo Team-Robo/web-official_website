@@ -24,7 +24,7 @@ export default function RobotShowcase({ platform, flipped = false, headingLevel 
         <div className={flipped ? 'order-2 lg:order-first' : 'order-2'} data-aos={flipped ? 'fade-right' : 'fade-left'}>
           {visual.model ? (
             <div className={`showcase-model ${visual.stage === 'wide' ? 'showcase-model--wide' : ''} ${compact ? 'showcase-model--compact' : ''}`}>
-              <RobotViewer model={visual.model} fallbackImage={visual} />
+              <RobotViewer model={visual.model} fallbackImage={visual} spin={visual.spin} />
             </div>
           ) : (
             <div className="showcase-photo">
@@ -59,20 +59,6 @@ export default function RobotShowcase({ platform, flipped = false, headingLevel 
                 </li>
               ))}
           </ul>
-        )}
-        {/* Where a 3D model made by someone else comes from (RobotModel.credits) */}
-        {visual?.model?.credits && (
-          <p className="model-credit">
-            3D model:{' '}
-            {visual.model.credits.map((credit, creditIndex) => (
-              <span key={credit.href}>
-                {creditIndex > 0 && ' · '}
-                <a href={credit.href} target="_blank" rel="noreferrer">
-                  {credit.label}
-                </a>
-              </span>
-            ))}
-          </p>
         )}
       </div>
     </article>
