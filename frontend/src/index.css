@@ -42,6 +42,29 @@
     color-scheme: dark; /* dark scrollbars and form controls */
   }
 
+  /* Very wide screens (a 4K monitor without display scaling, or a zoomed-out browser) would show the 1440px-wide
+     layout as a small strip in the middle with tiny text, so the whole page is scaled up there. Each step keeps at
+     least ~1760px of layout width, so the desktop layout itself never changes. Normal 1080p–1440p screens are untouched.
+     --page-zoom lets the few things measured in screen units undo it (App.tsx's screen height, the 3D canvas). */
+  @media (min-width: 2200px) {
+    html {
+      zoom: 1.25;
+      --page-zoom: 1.25;
+    }
+  }
+  @media (min-width: 2800px) {
+    html {
+      zoom: 1.5;
+      --page-zoom: 1.5;
+    }
+  }
+  @media (min-width: 3600px) {
+    html {
+      zoom: 2;
+      --page-zoom: 2;
+    }
+  }
+
   ::selection {
     background: var(--color-logo-cyan);
     color: var(--color-logo-black);

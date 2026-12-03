@@ -1,3 +1,4 @@
+import teamPhoto from '../assets/home/hero.webp'
 import ApplyCta from '../components/join/ApplyCta'
 import Faq from '../components/join/Faq'
 import PageHero from '../components/PageHero'
@@ -10,6 +11,7 @@ export default function JoinPage() {
         title="Join Team Robo"
         description="Passionate about robotics, autonomous software, mechanical design, embedded hardware, or team operations and sponsorships? Join Team Robo to build, scale, and deploy intelligent robots on the global stage."
         descriptionClassName="max-w-[680px]"
+        image={{ src: teamPhoto, alt: 'Team Robo members posing together in the lab' }}
       >
         <ApplyCta />
       </PageHero>

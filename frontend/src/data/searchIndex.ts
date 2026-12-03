@@ -18,20 +18,28 @@ export type SearchPage = NavLink & { description: string; keywords: string[] }
 // backend, which is only called on the Team page.
 const pageDetails: Record<string, { description: string; keywords: string[] }> = {
   '/': {
-    description: 'Overview, achievements and robot platforms',
-    keywords: ['home', 'team robo', 'robo@eee', 'ace', 'assemble compete execute', 'achievements', 'latest results', ...benchmarks.map((b) => b.event)],
-  },
-  '/about': {
-    description: 'Our origin story and mission',
-    keywords: ['about us', 'origin', 'mission', 'history', 'story', 'founded 2024', 'mlda@eee', 'mlda robo', 'eee undergraduate office', 'strategic transition'],
+    description: 'About us, our achievements and our approach',
+    keywords: [
+      'home', 'team robo', 'robo@eee', 'ace', 'assemble compete execute', 'our approach', 'achievements', 'latest results',
+      'about', 'about us', 'origin', 'mission', 'history', 'story', 'founded 2024', 'mlda@eee', 'mlda robo', 'strategic transition',
+      ...benchmarks.map((b) => b.event),
+    ],
   },
   '/competitions': {
     description: 'ICRA BARN, RoboCup@Home and our roadmap',
     keywords: ['competition', 'icra', 'ieee', 'barn', 'barn challenge', 'robocup@home', 'robocup', 'results', 'awards', 'milestones', 'roadmap', 'vienna', ...milestones.map((m) => m.title)],
   },
   '/technology': {
-    description: 'Our robots, hardware and open-source code',
-    keywords: ['tech', 'robots', 'robot deployments', 'platforms', 'hardware', 'software', 'specs', 'cad', 'open source', 'github', 'code', 'repositories', 'ros', 'ros 2', ...platforms.map((p) => p.name), ...platforms.flatMap((p) => p.specs)],
+    description: 'Our hardware and software at a glance',
+    keywords: ['tech', 'engineering', 'pipeline', 'hardware', 'software'],
+  },
+  '/technology/hardware': {
+    description: 'Our robots in 3D, with their specs',
+    keywords: ['robots', 'robot deployments', 'platforms', 'hardware', 'specs', 'cad', '3d', 'model', 'sensors', ...platforms.map((p) => p.name), ...platforms.flatMap((p) => p.specs)],
+  },
+  '/technology/software': {
+    description: 'Our open-source code and the software release portal',
+    keywords: ['software', 'open source', 'github', 'code', 'repositories', 'releases', 'release portal', 'documentation', 'ros', 'ros 2'],
   },
   '/publications': {
     description: 'Papers about our BARN Challenge work',

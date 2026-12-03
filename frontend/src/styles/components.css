@@ -483,6 +483,255 @@ main > :nth-child(even of section:not(.section-plain)) {
   object-fit: cover;
 }
 
+/* Home — video hero (VideoHero.tsx): the clip fills the section, toned down to the site's dark, cool palette, with a
+   viewfinder frame and mission readouts on top. Layers, back to front: video, shade, grid, loop-point veil, content. */
+.video-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-height: clamp(600px, calc(100svh - 64px), 920px);
+  background: var(--color-logo-black);
+}
+
+.video-hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 40%;
+  /* The footage is bright and colourful; pull it towards the page's dark greys with a cool cast */
+  filter: saturate(0.6) brightness(0.8) contrast(1.06) hue-rotate(-8deg);
+}
+
+.video-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.82) 0%, rgb(0 0 0 / 0.55) 38%, rgb(0 0 0 / 0.05) 70%, rgb(0 0 0 / 0.2) 100%),
+    linear-gradient(180deg, rgb(0 0 0 / 0.35) 0%, transparent 22%, transparent 75%, var(--color-page) 100%),
+    linear-gradient(0deg, rgb(0 245 255 / 0.06), rgb(0 245 255 / 0.06));
+}
+
+.video-hero__grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgb(0 245 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 245 255 / 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 80% at 60% 45%, #000 20%, transparent 75%);
+}
+
+.video-hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.video-hero__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-block: 88px;
+}
+
+.video-hero__content {
+  position: relative;
+  max-width: 640px;
+}
+
+/* Frame and readouts sit inside the content width, so they line up with the header and the sections below */
+.video-hero__hud {
+  position: absolute;
+  inset: 24px var(--container-gutter);
+  pointer-events: none;
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-body);
+}
+
+@media (min-width: 768px) {
+  .video-hero__hud {
+    inset-inline: var(--container-gutter-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .video-hero__hud {
+    inset-inline: calc(var(--container-gutter-lg) - 24px);
+  }
+}
+
+.video-hero__corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 0 solid var(--color-primary);
+  opacity: 0.8;
+}
+.video-hero__corner--tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+.video-hero__corner--tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+.video-hero__corner--bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.video-hero__corner--br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.video-hero__readout {
+  position: absolute;
+  inset-inline: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.video-hero__readout--top { top: 12px; }
+.video-hero__readout--bottom { bottom: 12px; }
+
+.video-hero__live {
+  color: #ff4d4d;
+  animation: video-hero-blink 1.6s steps(2, jump-none) infinite;
+}
+
+.video-hero__rule {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  margin: 0 10px 0.3em;
+  vertical-align: middle;
+  background: var(--color-muted);
+}
+
+.video-hero__missions,
+.video-hero__clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.video-hero__clock {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.video-hero__bars {
+  display: inline-flex;
+  gap: 3px;
+}
+.video-hero__bars > span {
+  width: 14px;
+  height: 6px;
+  background: rgb(255 255 255 / 0.18);
+  transition: background 0.3s ease;
+}
+.video-hero__bars > span.is-done {
+  background: var(--color-primary);
+}
+
+.video-hero__progress {
+  width: 96px;
+  height: 2px;
+  background: rgb(255 255 255 / 0.18);
+  overflow: hidden;
+}
+.video-hero__progress > span {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.video-hero__task {
+  color: var(--color-ink);
+  animation: video-hero-type 0.5s ease-out;
+}
+
+/* Small screens: keep the task name and the clock, drop the rest */
+@media (max-width: 639px) {
+  .video-hero__readout--top > :first-child,
+  .video-hero__detail,
+  .video-hero__progress {
+    display: none;
+  }
+  .video-hero__readout--top {
+    justify-content: flex-end;
+  }
+}
+
+@keyframes video-hero-blink {
+  50% { opacity: 0.25; }
+}
+
+/* A new task "types in": revealed left to right */
+@keyframes video-hero-type {
+  from { clip-path: inset(0 100% 0 0); opacity: 0.4; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-hero__live,
+  .video-hero__task {
+    animation: none;
+  }
+}
+
+/* Technology overview: a card linking to each page of the section */
+.tech-card {
+  display: block;
+  padding: 32px;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-surface-soft);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tech-card:hover,
+.tech-card:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 20px 50px -30px rgb(0 245 255 / 0.45);
+  transform: translateY(-2px);
+}
+
+.tech-card__arrow {
+  display: inline-block;
+  color: var(--color-primary);
+  transition: transform 0.2s ease;
+}
+
+.tech-card:hover .tech-card__arrow {
+  transform: translateX(4px);
+}
+
+.tech-card__tag {
+  padding: 4px 12px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  color: var(--color-body);
+}
+
+/* Software page: a repository's name, as code */
+.repo-chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-family: var(--font-code);
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
+}
+
 /* Benchmarks: vertical dividers between columns on desktop, horizontal on mobile */
 /* Home — achievement links: the event name opens that year's competition page */
 .benchmark__link {
@@ -783,6 +1032,13 @@ main > :nth-child(even of section:not(.section-plain)) {
   inset: 0;
   overflow: hidden;
   background: radial-gradient(ellipse 45% 50% at 50% 50%, rgb(255 255 255 / 0.06), transparent 70%);
+}
+
+/* The 3D canvas sizes itself from a measurement that the page zoom on very wide screens (index.css) multiplies, which
+   would make it overflow its box; keep it at the box's size (same shape, so the robot isn't stretched) */
+.robot-viewer canvas {
+  width: 100% !important;
+  height: 100% !important;
 }
 
 /* Poster/fallback: a render of the 3D model from its starting view, made at the viewer's desktop size

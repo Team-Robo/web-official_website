@@ -1,6 +1,7 @@
 export default function Origin() {
   return (
-    <section>
+    // id="about": /about leads here (App.tsx); scroll-mt keeps the heading clear of the sticky header
+    <section id="about" className="scroll-mt-[80px]">
       <div className="page-container grid items-start gap-[40px] py-[64px] md:py-[96px] lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-[64px] xl:gap-[80px]">
         <div>
           <h2 className="font-display text-sm font-bold uppercase text-primary-dark">About Us</h2>

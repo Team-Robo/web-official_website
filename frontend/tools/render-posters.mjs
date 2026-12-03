@@ -4,7 +4,7 @@
 //
 // Run after `yarn build`, whenever a model or the viewer's look changes (tools/build-*-assets.mjs, RobotViewerCanvas):
 //   yarn render:posters
-// It starts `vite preview` and a headless Chrome (CHROME env var, or the usual install path), opens /technology,
+// It starts `vite preview` and a headless Chrome (CHROME env var, or the usual install path), opens /technology/hardware,
 // and for each viewer hides everything but its 3D canvas and
 // screenshots it at 1.5× (the viewer's maximum pixel ratio), at the desktop size.
 // Output: src/assets/technology/<model>-poster.webp, e.g. r1-poster.webp for /models/r1/r1.glb.
@@ -95,7 +95,7 @@ async function main() {
   const browser = spawn(chrome, ['--headless=new', `--remote-debugging-port=${DEBUG_PORT}`, `--user-data-dir=${profile}`, '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' })
   let page
   try {
-    const url = `http://localhost:${PREVIEW_PORT}/technology`
+    const url = `http://localhost:${PREVIEW_PORT}/technology/hardware`
     await waitFor(async () => (await fetch(url)).ok, 'vite preview')
     page = await connect()
     await page.send('Emulation.setDeviceMetricsOverride', { ...VIEWPORT, mobile: false })

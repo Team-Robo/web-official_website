@@ -1,7 +1,7 @@
 # Team Robo@EEE — Website
 
 Front-end for the Team Robo@EEE website (NTU School of Electrical and Electronic Engineering).
-It contains all eight pages — **Home**, **About**, **Competitions**, **Technology**, **Team**, **Sponsors**, **Join Us** and **Blog** — built from the team's Figma design.
+It contains the pages **Home** (with About Us; `/about` leads there), **Competitions** (plus a page per competition), **Technology** (an overview, plus **Hardware** and **Software** pages), **Publications**, **Team**, **Sponsors**, **Join Us** and **Blog**, built from the team's Figma design.
 
 ## Getting started
 
@@ -34,7 +34,7 @@ There is no router library. `App.tsx` keeps a small `routes` map (path → page 
 
 To add a page: create `src/pages/XxxPage.tsx` and add an entry to `routes` in `App.tsx`.
 
-> When deploying, the host must serve `index.html` for every path (SPA fallback), otherwise `/about` returns 404. The Vite dev and preview servers already do this.
+> When deploying, the host must serve `index.html` for every path (SPA fallback), otherwise `/team` returns 404. The Vite dev and preview servers already do this.
 
 ## Project structure
 
@@ -60,7 +60,7 @@ Robo@EEE-web/
     │   ├── api.ts          # getJson() — GET request to the backend API
     │   └── cloudinary.ts   # getOptimizedImageUrl() / getOptimizedImageSrcSet() — Cloudinary delivery settings
     ├── pages/              # One file per route; each just stacks that page's sections
-    │   ├── HomePage.tsx · AboutPage.tsx · CompetitionsPage.tsx · TechnologyPage.tsx
+    │   ├── HomePage.tsx · CompetitionsPage.tsx · TechnologyPage.tsx · TechnologyHardwarePage.tsx · TechnologySoftwarePage.tsx
     │   ├── TeamPage.tsx · SponsorsPage.tsx · JoinPage.tsx · NewsPage.tsx
     │   └── CompetitionEventPage.tsx  # One page per competition in the header dropdown ("coming soon" for now)
     ├── components/
@@ -70,7 +70,7 @@ Robo@EEE-web/
     │   ├── PageHero.tsx    # Eyebrow + title (+ description) block at the top of inner pages
     │   ├── SocialIcon.tsx  # Inline SVG icons (email, Instagram, LinkedIn, GitHub, website)
     │   ├── home/           # Hero, Announcement, Benchmarks, Platforms
-    │   ├── about/          # Origin
+    │   ├── about/          # About Us and Our Approach, on the Home page
     │   ├── competitions/   # Track (one competition track), Milestones
     │   ├── technology/     # Deployments, Gallery
     │   ├── team/           # Members (year list + department tabs, advisors included + member cards)
@@ -173,7 +173,7 @@ Scroll-reveal animations use [AOS](https://michalsnik.github.io/aos/), set up in
 Keep it balanced: **animate the visual blocks, not the text.**
 
 - Cards fade up one by one: `data-aos="fade-up"` with a small stagger, e.g. `data-aos-delay={index * 150}` (or `(index % 3) * 100` in 3-column grids, so each row starts again).
-- Photos beside text slide in from their side: `fade-left` / `fade-right` (home hero photo, About info card, Technology deployment photos).
+- Photos beside text slide in from their side: `fade-left` / `fade-right` (home hero photo, About Us info card, Technology deployment photos).
 - Big standalone photos fade up (Competitions track photos, Prototype Gallery).
 - Headings, paragraphs, page titles, the call-to-action sections, the announcement, the FAQ list, milestone rows, the Team members panel, the header and the footer don't animate.
 
@@ -195,14 +195,14 @@ Links used in several places live in `src/data/links.ts`: the team email, Instag
 
 Most page text lives in `src/data/site.ts`:
 
-- `navLinks` — header page links (`children` = a hover dropdown under the link: About under Team, the events under Competitions, Publications under Technology; the parent stays highlighted on those pages); `footerLinks` — the page links in the footer (Home, Team, Competitions, Technology)
+- `navLinks` — header page links (`children` = a hover dropdown under the link: the events under Competitions, Hardware, Software and Publications under Technology; the parent stays highlighted on those pages); `footerLinks` — the page links in the footer (Home, Team, Competitions, Technology)
 - `competitionEvents` — the header's Competitions dropdown: `name`, `href` (its page URL, a route is created automatically) and `comingSoon` (shows a placeholder page until the page is written)
 - Header search: page descriptions and extra keywords live in `src/data/searchIndex.ts`. Every page linked from the header is searchable, dropdown pages included (e.g. each competition), so new pages are found automatically once they're in `navLinks`; in development, the browser console warns about any page that isn't. If the query matches a page name, only page names are shown ("home" → Home, "i" → ICRA BARN 2026/2027). Otherwise, with 3+ letters, content keywords are searched (robots, news titles, … are pulled from `site.ts` automatically; member names aren't, since they come from the backend). Matching is by word start, so "ace" doesn't match "placements"
 - `contactLinks` — footer social icons (`icon`, `label` for the tooltip, `href`)
 - `barnHistory` — BARN Challenge results per year, shown as the achievement cards (`benchmarks`) on Home and Competitions
 - `publications` — Publications page, newest first
-- `softwarePortal` — the software release portal's intro text (Technology and RoboCup@Home pages)
-- `platforms` — robot platform cards (Home) and robot deployments (Technology, incl. `label` and `specs`)
+- `softwarePortal` — the software release portal's intro text (Technology → Software and RoboCup@Home pages)
+- `platforms` — robot platform cards (Home) and robot deployments (Technology → Hardware, incl. `label` and `specs`)
 - `teamDepartments` — Team page department tabs (Leads, Software, Hardware, …, Members, Advisors): name + one-line description. `academicYears` — the year column and which tabs each year has (earlier years: Leads, Members, Advisors). The people are in the database (see "Team members")
 - `applyUrl`, `faqs` — Join Us page
 - `newsPosts` — News page, newest first (photos: `post-N` by position); optional `href` for Read More (defaults to Instagram)
@@ -225,13 +225,13 @@ The Team page's advisors and members come from the backend (`GET /api/team-membe
 
 ## 3D robot viewers (in-house robot, Galaxea R1, Clearpath Jackal)
 
-On the Technology page, all three robot rows show interactive 3D models (drag to rotate, scroll or pinch to zoom) instead of photos: `components/robot/RobotViewer.tsx`, reusable for other robots via `data/robots.ts` (model file, starting view, credit).
+On the Technology → Hardware page (`/technology/hardware`), all three robot rows show interactive 3D models (drag to rotate, scroll or pinch to zoom) instead of photos: `components/robot/RobotViewer.tsx`, reusable for other robots via `data/robots.ts` (model file, starting view, credit).
 
 - **One model file per robot**, already posed, coloured and standing on the floor, built by a script in `tools/` (shared part: `tools/robot-model.mjs`). The pose and the colour of each part are set in those scripts.
   - `public/models/r1/r1.glb` (~0.45 MB, ~148k triangles) from Galaxea's URDF + STL files: put the source in `tools/r1-source/` (git-ignored; see the comment at the top of `tools/build-r1-assets.mjs`) and run `yarn build:r1`.
   - `public/models/jackal/jackal.glb` (~0.2 MB, ~73k triangles) from Clearpath's STEP model ([Jackal integration page](https://docs.clearpathrobotics.com/docs_robots/outdoor_robots/jackal/integration_jackal/), "Download STEP Model Of The Robot"), with the team's Hokuyo UST-10LX lidar on the front accessory mount (mesh and mount position from Clearpath's BSD-licensed [jackal_description](https://github.com/jackal/jackal/tree/noetic-devel/jackal_description)). Save both files in `tools/jackal-source/` (git-ignored; links at the top of `tools/build-jackal-assets.mjs`) and run `yarn build:jackal` (about a minute; uses `occt-import-js`, a dev dependency, to read STEP).
   - `public/models/inhouse/inhouse.glb` (~0.5 MB, ~172k triangles) from the team's own SolidWorks assembly, `robo_main.STEP` (~470 MB, git-ignored; at the repo root or in `tools/inhouse-source/`). That file is too big for `occt-import-js`, so `tools/step-to-parts.py` converts it first with native OpenCascade (Python: `python -m pip install cadquery-ocp`, about 7 minutes, cached in `tools/inhouse-source/robo_main.parts.*` until the STEP file changes; without the STEP file, `yarn build:inhouse` reuses that cache). Then run `yarn build:inhouse` (set `PYTHON` if needed). The electronics shelves inside the body (L1–L3) and the fans are left out; colours follow the SolidWorks parts (`*.SLDPRT`, read once from their appearance records: black HDPE panels, `#94b3c4` printed covers, white logo); parts left at SolidWorks' default colour get their real material. Both are set in `LOOKS` in `tools/build-inhouse-assets.mjs`.
-- **Loads early**: as soon as the Technology page opens, the 3D code (three.js, React Three Fiber and drei, a separate JS chunk, `RobotViewerCanvas.tsx`) and the model files download side by side (`components/robot/modelCache.ts`). Normals aren't stored in the files (that would make them ~2.5× bigger); the viewer computes creased normals on load in a few milliseconds.
+- **Loads early**: as soon as the Hardware page opens, the 3D code (three.js, React Three Fiber and drei, a separate JS chunk, `RobotViewerCanvas.tsx`) and the model files download side by side (`components/robot/modelCache.ts`). Normals aren't stored in the files (that would make them ~2.5× bigger); the viewer computes creased normals on load in a few milliseconds.
 - **Posters**: `assets/technology/inhouse-poster.webp`, `r1-poster.webp` and `jackal-poster.webp` are renders of the 3D models from the viewer's starting view, on a transparent background. They show while the models load, so the switch to 3D is barely visible, and stay if WebGL is missing or loading fails. After changing a model or the viewer's look: `yarn build`, `yarn render:posters` (`tools/render-posters.mjs`, needs Chrome; also renders the 360° views), then build again.
 - **Without WebGL** (some browsers and computers have it turned off, e.g. Chrome on Linux with graphics acceleration off or a blocked graphics driver), the viewer shows a 360° view instead: `assets/technology/*-spin.webp`, 24 pictures all around the model in one image, rendered by `yarn render:posters` with the posters. Dragging (or ←/→) turns the robot through them (`components/robot/RobotSpin.tsx`); there's no zoom. It's only downloaded in that case.
 - **three.js is pinned to 0.182.0**: newer versions print a `THREE.Clock` deprecation warning from React Three Fiber 9.8.

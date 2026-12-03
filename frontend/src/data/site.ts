@@ -12,6 +12,7 @@ import {
   linkedinUrl,
   mailTeam,
   softwarePortalUrl,
+  softwareRepositoriesUrl,
   teamEmail,
 } from './links'
 
@@ -177,13 +178,21 @@ export const competitionEvents: CompetitionEvent[] = [
 
 export const navLinks: NavLink[] = [
   { label: 'Home', href: '/' },
-  { label: 'Team', href: '/team', children: [{ label: 'About', href: '/about' }] },
+  { label: 'Team', href: '/team' },
   {
     label: 'Competitions',
     href: '/competitions',
     children: competitionEvents.map((event) => ({ label: event.name, href: event.href })),
   },
-  { label: 'Technology', href: '/technology', children: [{ label: 'Publications', href: '/publications' }] },
+  {
+    label: 'Technology',
+    href: '/technology',
+    children: [
+      { label: 'Hardware', href: '/technology/hardware' },
+      { label: 'Software', href: '/technology/software' },
+      { label: 'Publications', href: '/publications' },
+    ],
+  },
   { label: 'Sponsors', href: '/sponsors' },
   { label: 'Blog', href: '/blog' },
   { label: 'Join Us', href: '/join' },
@@ -533,12 +542,23 @@ export const newsPosts: NewsPost[] = [
   },
 ]
 
-// Technology page, "Open Source": a link to the team's software release portal, which lists and documents all the
+// Technology → Software page: a link to the team's software release portal, which lists and documents all the
 // public repositories (built from github.com/Team-Robo/web-software_release).
 export const softwarePortal = {
   url: softwarePortalUrl,
+  repositoriesUrl: softwareRepositoriesUrl,
   intro:
     'Explore the software we develop at Robo@EEE. Browse our releases, find setup instructions and documentation, and try the software in your own robotics projects.',
+  // A few repositories from the portal's list, shown as cards on the Software page (one per area); "View all
+  // repositories" leads to the full list. `repo` is the repository's name in github.com/Team-Robo.
+  featured: [
+    { area: 'Audio', title: 'Speech recognition', repo: 'public-audio-speech_input', description: 'Transcribes microphone audio offline with Whisper and voice activity detection.' },
+    { area: 'Person perception', title: 'Face recognition', repo: 'public-perc-person_face', description: 'Enrols and recognises faces on demand using a local database.' },
+    { area: 'Scene & object perception', title: 'YOLO segmentation', repo: 'public-perc-yolo_segmenter', description: 'Segments and tracks object instances using a C++ CUDA pipeline.' },
+    { area: 'Manipulation', title: 'Grasping workspace', repo: 'public-core-grasp', description: 'Combines segmentation, point clouds and ranked grasp generation.' },
+    { area: 'Navigation & mapping', title: 'FAR Planner', repo: 'public-nav-far-planner', description: 'Plans global paths with a dynamic visibility graph.' },
+    { area: 'Developer tools', title: 'Robot dashboard', repo: 'public-ui-robot_dashboard', description: 'Provides web controls and ROS 2 graph, topic and behaviour-tree introspection.' },
+  ],
 }
 
 // Publications page, newest first (grouped by year on the page). `authors` in the paper's order, all shown alike.

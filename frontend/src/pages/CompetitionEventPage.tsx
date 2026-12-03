@@ -98,14 +98,14 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
       {robots.length > 0 && (
         <section className="page-container pt-[64px] md:pt-[96px]">
           <h2 className="display-heading text-h2">Meet Our Robots</h2>
-          {/* Buttons to switch robot, then the chosen one, then a link to the Technology page */}
+          {/* Buttons to switch robot, then the chosen one, then a link to the Technology → Hardware page */}
           <RobotTabs robots={robots} />
           <div className="flex flex-col items-center gap-[20px] pb-[64px] text-center md:pb-[96px]">
             <p className="max-w-[640px] leading-relaxed text-body md:text-lead">
               Explore more about our robot here
             </p>
-            <a href="/technology" className="btn btn--primary">
-              Technology page <span aria-hidden="true">→</span>
+            <a href="/technology/hardware" className="btn btn--primary">
+              Our Robots <span aria-hidden="true">→</span>
             </a>
           </div>
         </section>

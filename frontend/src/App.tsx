@@ -5,7 +5,6 @@ import Footer from './components/Footer'
 import Header from './components/Header'
 import { searchablePaths } from './data/searchIndex'
 import { competitionEvents } from './data/site'
-import AboutPage from './pages/AboutPage'
 import CompetitionEventPage from './pages/CompetitionEventPage'
 import CompetitionsPage from './pages/CompetitionsPage'
 import HomePage from './pages/HomePage'
@@ -15,7 +14,9 @@ import PublicationsPage from './pages/PublicationsPage'
 import SponsorsPage from './pages/SponsorsPage'
 import TeamPage from './pages/TeamPage'
 import { prefetchTeamMembers } from './data/teamMembers'
+import TechnologyHardwarePage from './pages/TechnologyHardwarePage'
 import TechnologyPage from './pages/TechnologyPage'
+import TechnologySoftwarePage from './pages/TechnologySoftwarePage'
 
 type Route = { page: ComponentType; title: string }
 
@@ -23,9 +24,10 @@ type Route = { page: ComponentType; title: string }
 // and the page is picked from the URL once on startup.
 const routes: Record<string, Route> = {
   '/': { page: HomePage, title: 'Team Robo@EEE' },
-  '/about': { page: AboutPage, title: 'About · Team Robo@EEE' },
   '/competitions': { page: CompetitionsPage, title: 'Competitions · Team Robo@EEE' },
   '/technology': { page: TechnologyPage, title: 'Technology · Team Robo@EEE' },
+  '/technology/hardware': { page: TechnologyHardwarePage, title: 'Hardware · Team Robo@EEE' },
+  '/technology/software': { page: TechnologySoftwarePage, title: 'Software · Team Robo@EEE' },
   '/publications': { page: PublicationsPage, title: 'Publications · Team Robo@EEE' },
   '/team': { page: TeamPage, title: 'Team · Team Robo@EEE' },
   '/sponsors': { page: SponsorsPage, title: 'Sponsors · Team Robo@EEE' },
@@ -47,13 +49,18 @@ if (import.meta.env.DEV) {
   if (missing.length > 0) console.warn(`Pages missing from the header search: ${missing.join(', ')}`)
 }
 
-// Old addresses of renamed pages, so existing links and bookmarks still work
-const renamedPaths: Record<string, string> = { '/news': '/blog' }
+// Old addresses of renamed or merged pages, so existing links and bookmarks still work. A target can point at a part
+// of a page: the About page is now the About Us part of the Home page.
+const renamedPaths: Record<string, string> = { '/news': '/blog', '/about': '/#about' }
 
-// Ignore a trailing slash so /about/ matches /about
+// Ignore a trailing slash so /team/ matches /team
 const requestedPath = window.location.pathname.replace(/(.)\/+$/, '$1')
-const currentPath = renamedPaths[requestedPath] ?? requestedPath
-if (currentPath !== requestedPath) window.history.replaceState(null, '', currentPath + window.location.search + window.location.hash)
+const [renamedPath, renamedHash] = (renamedPaths[requestedPath] ?? requestedPath).split('#')
+const currentPath = renamedPath
+if (renamedPaths[requestedPath]) {
+  const hash = renamedHash ? `#${renamedHash}` : window.location.hash
+  window.history.replaceState(null, '', currentPath + window.location.search + hash)
+}
 const route = routes[currentPath] ?? routes['/']
 
 function App() {
@@ -73,6 +80,13 @@ function App() {
     document.title = route.title
   }, [])
 
+  // A link to a part of a page (/#about): the page is drawn after the browser looked for that part, so go there now
+  useEffect(() => {
+    const hash = window.location.hash
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+    target?.scrollIntoView()
+  }, [])
+
   // The Team page's roster comes from the API: start loading it early (see data/teamMembers.ts)
   useEffect(() => {
     prefetchTeamMembers()
@@ -81,15 +95,17 @@ function App() {
   const Page = route.page
 
   return (
-    <>
+    // At least one screen tall, with <main> taking the spare height, so on a short page the footer still sits at the
+    // bottom of the screen instead of leaving an empty band below it (divided by the page zoom set in index.css)
+    <div className="flex min-h-[calc(100dvh/var(--page-zoom,1))] flex-col">
       <Header currentPath={currentPath} />
       {/* overflow-x-clip trims the grey section backgrounds where they run past the screen edges (see components.css),
           without breaking the sticky header */}
-      <main className="overflow-x-clip">
+      <main className="flex-1 overflow-x-clip">
         <Page />
       </main>
       <Footer />
-    </>
+    </div>
   )
 }
 

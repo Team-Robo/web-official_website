@@ -18,7 +18,7 @@ export default function Header({ currentPath = '/' }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   // A section stays highlighted on its sub-pages too (Competitions on /competitions/icra-barn-2026) and on the pages
-  // in its dropdown (Team on /about, Technology on /publications)
+  // in its dropdown (Technology on /publications)
   const isCurrent = (href: string) => href === currentPath || (href !== '/' && currentPath.startsWith(`${href}/`))
   const isCurrentSection = (link: NavLink) => isCurrent(link.href) || Boolean(link.children?.some((child) => isCurrent(child.href)))
 
