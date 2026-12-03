@@ -3,3 +3,7 @@
 # frontend/ and backend/ have their own .gitignore files; these are a safety net
 node_modules/
 .env
+
+# Raw videos dropped in the repo root (the site uses its own copies under frontend/src/assets)
+/*.mp4
+/*.mov
