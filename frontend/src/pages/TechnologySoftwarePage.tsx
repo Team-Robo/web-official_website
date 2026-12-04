@@ -22,8 +22,7 @@ export default function TechnologySoftwarePage() {
         <div className="page-container py-[64px] md:py-[96px]">
           <h2 className="display-heading text-h2">Featured Repositories</h2>
           <p className="mt-[16px] max-w-[640px] leading-relaxed text-body">
-            A few of the packages behind our robots, from hearing and seeing people to grasping objects and planning
-            paths.
+            Software from our RoboCup@Home and ICRA BARN Challenge projects.
           </p>
 
           <ul className="mt-[40px] grid gap-[20px] md:grid-cols-2 lg:grid-cols-3">

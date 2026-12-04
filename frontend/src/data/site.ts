@@ -549,15 +549,44 @@ export const softwarePortal = {
   repositoriesUrl: softwareRepositoriesUrl,
   intro:
     'Explore the software we develop at Robo@EEE. Browse our releases, find setup instructions and documentation, and try the software in your own robotics projects.',
-  // A few repositories from the portal's list, shown as cards on the Software page (one per area); "View all
-  // repositories" leads to the full list. `repo` is the repository's name in github.com/Team-Robo.
+  // The Software page links each featured card to its repository in github.com/Team-Robo.
   featured: [
-    { area: 'Audio', title: 'Speech recognition', repo: 'public-audio-speech_input', description: 'Transcribes microphone audio offline with Whisper and voice activity detection.' },
-    { area: 'Person perception', title: 'Face recognition', repo: 'public-perc-person_face', description: 'Enrols and recognises faces on demand using a local database.' },
-    { area: 'Scene & object perception', title: 'YOLO segmentation', repo: 'public-perc-yolo_segmenter', description: 'Segments and tracks object instances using a C++ CUDA pipeline.' },
-    { area: 'Manipulation', title: 'Grasping workspace', repo: 'public-core-grasp', description: 'Combines segmentation, point clouds and ranked grasp generation.' },
-    { area: 'Navigation & mapping', title: 'FAR Planner', repo: 'public-nav-far-planner', description: 'Plans global paths with a dynamic visibility graph.' },
-    { area: 'Developer tools', title: 'Robot dashboard', repo: 'public-ui-robot_dashboard', description: 'Provides web controls and ROS 2 graph, topic and behaviour-tree introspection.' },
+    {
+      area: 'Person perception',
+      title: 'Person identity fusion',
+      repo: 'public-perc-person_identity',
+      description: 'Links face identities with body tracks to maintain a consistent identity for each person.',
+    },
+    {
+      area: 'Grasping',
+      title: '6-DoF grasping workspace',
+      repo: 'public-core-grasp',
+      description: 'Combines object segmentation, point clouds, and ranked grasp generation.',
+    },
+    {
+      area: 'Navigation & mapping',
+      title: 'Semantic mapping',
+      repo: 'public-nav-semantic_map',
+      description: 'Aligns OpenUSD scenes with 2D SLAM maps for object lookup in map coordinates.',
+    },
+    {
+      area: 'Competition software',
+      title: 'BARN Challenge 2026',
+      repo: 'the_barn_challenge_robo',
+      description: 'Provides the simulation and evaluation setup for our autonomous navigation entry at ICRA.',
+    },
+    {
+      area: 'System tools',
+      title: 'Resource-aware node scheduler',
+      repo: 'public-core-node_scheduler',
+      description: 'Coordinates task-specific ROS 2 nodes across computers within GPU memory budgets.',
+    },
+    {
+      area: 'Manipulation',
+      title: 'Galaxea R1 manipulation',
+      repo: 'public-manip-R1',
+      description: 'Provides hand–eye calibration and connects MoveIt 2 pick planning to mock and hardware execution.',
+    },
   ],
 }
 
