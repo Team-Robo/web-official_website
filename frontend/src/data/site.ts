@@ -131,6 +131,7 @@ export const competitionEvents: CompetitionEvent[] = [
     },
     paper: {
       label: 'Team Description Paper 2027',
+      url: '/papers/robocup-home-2027-tdp.pdf',
       description:
         'Read about our robot’s design, how its hardware and software work together, and the research behind our RoboCup@Home entry.',
     },
