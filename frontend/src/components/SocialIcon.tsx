@@ -30,6 +30,15 @@ export default function SocialIcon({ name, className }: SocialIconProps) {
     )
   }
 
+  if (name === 'youtube') {
+    return (
+      <svg {...common} fill="none" stroke="currentColor" strokeWidth={2}>
+        <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" />
+        <path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  }
+
   if (name === 'website') {
     return (
       <svg {...common} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">

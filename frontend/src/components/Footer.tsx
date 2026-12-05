@@ -20,7 +20,7 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <ul className="flex items-center gap-[40px] lg:gap-[32px]">
+          <ul className="flex flex-wrap items-center justify-center gap-x-[40px] gap-y-[16px] lg:gap-x-[32px]">
             {contactLinks.map((link) => (
               <li key={link.icon}>
                 <a

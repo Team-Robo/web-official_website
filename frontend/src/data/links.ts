@@ -5,6 +5,7 @@
 export const teamEmail = 'teamrobontu@gmail.com'
 export const instagramHandle = '@robo_at_eee'
 export const instagramUrl = 'https://www.instagram.com/robo_at_eee/'
+export const youtubeUrl = 'https://www.youtube.com/@teamroboeee'
 export const linkedinUrl = 'https://www.linkedin.com/company/robo-at-eee/posts/?feedView=all'
 export const githubOrgUrl = 'https://github.com/Team-Robo'
 

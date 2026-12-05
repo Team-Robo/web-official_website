@@ -14,6 +14,7 @@ import {
   softwarePortalUrl,
   softwareRepositoriesUrl,
   teamEmail,
+  youtubeUrl,
 } from './links'
 
 // `children` = dropdown under the link in the header
@@ -125,8 +126,7 @@ export const competitionEvents: CompetitionEvent[] = [
       },
     ],
     video: {
-      // Placeholder until the qualification video is up
-      url: 'https://www.youtube.com/embed/zJ1PYqVOYVA?si=Nnz5w4l-EHkUUOnt',
+      url: 'https://www.youtube.com/embed/DskrnVo0jPc',
       description: 'RoboCup@Home 2027 Qualification Video',
     },
     paper: {
@@ -206,7 +206,7 @@ export const footerLinks: NavLink[] = [
   { label: 'Technology', href: '/technology' },
 ]
 
-export type SocialIcon = 'email' | 'instagram' | 'linkedin' | 'github' | 'website' | 'group'
+export type SocialIcon = 'email' | 'instagram' | 'youtube' | 'linkedin' | 'github' | 'website' | 'group'
 
 export type ContactLink = NavLink & { icon: SocialIcon }
 
@@ -214,6 +214,7 @@ export type ContactLink = NavLink & { icon: SocialIcon }
 export const contactLinks: ContactLink[] = [
   { icon: 'email', label: `Email: ${teamEmail}`, href: `mailto:${teamEmail}` },
   { icon: 'instagram', label: `Instagram: ${instagramHandle}`, href: instagramUrl },
+  { icon: 'youtube', label: 'Team Robo on YouTube', href: youtubeUrl },
   { icon: 'linkedin', label: 'LinkedIn: Robo@EEE', href: linkedinUrl },
   { icon: 'github', label: 'GitHub: Team-Robo', href: githubOrgUrl },
 ]
