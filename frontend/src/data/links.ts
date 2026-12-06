@@ -26,3 +26,10 @@ const shortYear = (year: number) => String(year).slice(2)
 export const barnChallengeUrl = (year: number) => `${BARN_SITE}/Research/BARN_Challenge/BARN_Challenge${shortYear(year)}.html`
 export const barnResultsUrl = (year: number) => `${barnChallengeUrl(year)}#leaderboard`
 export const barnPaperUrl = (year: number) => `${BARN_SITE}/papers/barn${shortYear(year)}_report.pdf`
+
+// Any YouTube link (Share link youtu.be/…, watch?v=…, /shorts/…, /embed/…) → the embed link an <iframe> needs.
+// YouTube refuses to play inside a page from any other kind of link, in every browser.
+export const youtubeEmbedUrl = (link: string) => {
+  const id = link.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/)?.[1]
+  return id ? `https://www.youtube.com/embed/${id}` : link
+}

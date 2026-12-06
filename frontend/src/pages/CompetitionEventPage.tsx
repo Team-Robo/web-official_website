@@ -1,7 +1,7 @@
 import RobotTabs from '../components/competitions/RobotTabs'
 import SocialIcon from '../components/SocialIcon'
 import MemberLinks from '../components/team/MemberLinks'
-import { instagramUrl } from '../data/links'
+import { instagramUrl, youtubeEmbedUrl } from '../data/links'
 import { platforms, softwarePortal, type CompetitionEvent } from '../data/site'
 
 
@@ -115,9 +115,9 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
         <section className="page-container py-[64px] text-center md:py-[96px]">
           <h2 className="display-heading text-h2">Robot in Action</h2>
           <p className="mx-auto mt-[16px] max-w-[720px] text-lead leading-relaxed text-body md:text-[1.25rem]">{event.video.description}</p>
-          <div className="video-frame mx-auto mt-[32px] md:mt-[48px]" data-aos="fade-up">
+          <div className="video-frame mx-auto mt-[32px] md:mt-[48px]">
             <iframe
-              src={event.video.url}
+              src={youtubeEmbedUrl(event.video.url)}
               title={`${event.name}: robot video`}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"

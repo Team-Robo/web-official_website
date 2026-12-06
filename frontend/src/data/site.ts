@@ -33,9 +33,9 @@ export type EventContactGroup = { title: string; people: EventPerson[] }
 //   `teamPhoto`     a photo of the team, beside the title and text (`width`/`height`: the file's size in pixels)
 //   `robots`        "Meet Our Robot": robots by their name in `platforms`, with buttons to switch between them (3D
 //                   model…); `description` replaces the Technology page's description on this page only
-//   `video`         a YouTube video: `url` = the "embed" link from YouTube's Share → Embed (https://www.youtube.com/embed/…)
+//   `video`         a YouTube video: `url` = any YouTube link (Share link or embed link)
 //   `paper`         the Team Description Paper: `url` = the PDF, e.g. put it in frontend/public/papers/ and set
-//                   url: '/papers/robocup-home-2027-tdp.pdf'. Without `url` the button shows, disabled, as "PDF coming soon"
+//                   url: '/papers/teamrobontu_robocup_home2027.pdf'. Without `url` the button shows, disabled, as "PDF coming soon"
 //   `softwarePortal` true shows the link to the software release portal (softwarePortal, further down)
 //   `results`       a link to the official results (organisers' leaderboard), with a line of text, under the title
 //   `code`          the team's software release for that year on GitHub, a button next to the results
@@ -126,12 +126,12 @@ export const competitionEvents: CompetitionEvent[] = [
       },
     ],
     video: {
-      url: 'https://www.youtube.com/embed/DskrnVo0jPc',
+      url: 'https://youtu.be/DskrnVo0jPc?si=y72OqyJZfqJVg0I4',
       description: 'RoboCup@Home 2027 Qualification Video',
     },
     paper: {
       label: 'Team Description Paper 2027',
-      url: '/papers/robocup-home-2027-tdp.pdf',
+      url: '/papers/teamrobontu_robocup_home2027.pdf',
       description:
         'Read about our robot’s design, how its hardware and software work together, and the research behind our RoboCup@Home entry.',
     },
