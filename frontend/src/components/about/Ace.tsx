@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useMediaQuery } from '../../utils/media'
 import Reveal from '../Reveal'
 
 // The team's motto, Assemble • Compete • Execute: one very large word per row, its first letter in cyan (A, C, E)
@@ -12,7 +13,8 @@ const steps = [
 // "Reduce motion" visitors see every row lit from the start.
 export default function Ace() {
   const listRef = useRef<HTMLOListElement>(null)
-  const [lit, setLit] = useState(() => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? steps.length : 0))
+  const [reached, setReached] = useState(0)
+  const lit = useMediaQuery('(prefers-reduced-motion: reduce)') ? steps.length : reached
 
   useEffect(() => {
     const rows = [...(listRef.current?.children ?? [])]
@@ -21,8 +23,8 @@ export default function Ace() {
         for (const entry of entries) {
           // Also lit when it's already above the screen (a jump to a link further down the page)
           if (!entry.isIntersecting && entry.boundingClientRect.top > 0) continue
-          const reached = rows.indexOf(entry.target) + 1
-          setLit((previous) => Math.max(previous, reached))
+          const row = rows.indexOf(entry.target) + 1
+          setReached((previous) => Math.max(previous, row))
           observer.unobserve(entry.target)
         }
       },

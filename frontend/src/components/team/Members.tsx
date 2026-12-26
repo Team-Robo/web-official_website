@@ -1,18 +1,68 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
 import { academicYears, departmentsForYear } from '../../data/site'
-import type { TeamMembers } from '../../data/teamMembers'
+import type { TeamMember, TeamMembers } from '../../data/teamMembers'
 import MemberCard from './MemberCard'
 
 // The year and department in the address (/team?year=AY25/26&dept=advisors), so a tab can be linked to
-const fromAddress = (name: string) => new URLSearchParams(window.location.search).get(name) ?? undefined
+// (empty in the built HTML, which is the same for every address)
+const noChanges = () => () => {}
+const useAddress = () => new URLSearchParams(useSyncExternalStore(noChanges, () => window.location.search, () => ''))
+
+type PeopleProps = { team: TeamMembers; people: TeamMember[]; yearHasMembers: boolean; year: string }
+
+// The people of one department, or what to show while they load
+function People({ team, people, yearHasMembers, year }: PeopleProps) {
+  if (team.status === 'loading')
+    return (
+      <div aria-busy="true">
+        <p className="sr-only">Loading members…</p>
+        {/* Empty tiles in the same grid, so nothing jumps when the members arrive */}
+        <ul className="member-grid" aria-hidden="true">
+          {Array.from({ length: 8 }, (_, index) => (
+            <li key={index}>
+              <div className="member-card__photo member-card__photo--loading" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+
+  if (team.status === 'error')
+    return (
+      <div role="alert" className="mt-[40px]">
+        <p>The member list couldn't be loaded.</p>
+        <button type="button" className="btn btn--outline mt-[20px] cursor-pointer" onClick={team.retry}>
+          Try again
+        </button>
+      </div>
+    )
+
+  if (people.length === 0)
+    return (
+      <p className="mt-[40px] text-muted">
+        {yearHasMembers ? 'No members listed for this department yet.' : `The ${year} members haven't been added yet.`}
+      </p>
+    )
+
+  return (
+    <ul className="member-grid">
+      {people.map((person) => (
+        <MemberCard key={person._id} person={person} />
+      ))}
+    </ul>
+  )
+}
 
 export default function Members({ team }: { team: TeamMembers }) {
   const members = team.status === 'ready' ? team.members : []
   // The listed academic years plus any others found in the data, newest first ('AY26/27 Sem 1' before 'AY25/26')
   const years = [...new Set([...academicYears.map((y) => y.name), ...members.map((member) => member.year)])].sort().reverse()
 
-  const [selectedYear, setSelectedYear] = useState(() => fromAddress('year'))
-  const [departmentId, setDepartmentId] = useState(() => fromAddress('dept'))
+  const address = useAddress()
+  const [pickedYear, setPickedYear] = useState<string>()
+  const [pickedDepartment, setPickedDepartment] = useState<string>()
+  const selectedYear = pickedYear ?? address.get('year')
+  const departmentId = pickedDepartment ?? address.get('dept')
   const tabListRef = useRef<HTMLDivElement>(null)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
@@ -21,7 +71,6 @@ export default function Members({ team }: { team: TeamMembers }) {
   // That year's tabs; the picked tab stays open when switching years if the other year has it, else the first tab
   const departments = departmentsForYear(year)
   const department = departments.find((d) => d.id === departmentId) ?? departments[0]
-  const people = members.filter((member) => member.year === year && member.department === department.id)
 
   // Where the tabs scroll sideways, keep the open one in view (only the row moves, never the page)
   useEffect(() => {
@@ -31,8 +80,8 @@ export default function Members({ team }: { team: TeamMembers }) {
   }, [year, department.id])
 
   const select = (nextYear: string, nextDepartment: string) => {
-    setSelectedYear(nextYear)
-    setDepartmentId(nextDepartment)
+    setPickedYear(nextYear)
+    setPickedDepartment(nextDepartment)
     const shown = departmentsForYear(nextYear)
     const params = new URLSearchParams({ year: nextYear, dept: (shown.find((d) => d.id === nextDepartment) ?? shown[0]).id })
     window.history.replaceState(null, '', `${window.location.pathname}?${params}`)
@@ -73,7 +122,7 @@ export default function Members({ team }: { team: TeamMembers }) {
             role="tab"
             id={`department-tab-${d.id}`}
             aria-selected={d.id === department.id}
-            aria-controls="department-panel"
+            aria-controls={`department-panel-${d.id}`}
             tabIndex={d.id === department.id ? 0 : -1}
             className="department-tabs__tab"
             onClick={() => select(year, d.id)}
@@ -84,49 +133,15 @@ export default function Members({ team }: { team: TeamMembers }) {
         ))}
       </div>
 
-      {/* `key` replays the fade-in whenever the year or department changes */}
-      <div key={`${year}-${department.id}`} id="department-panel" role="tabpanel" aria-labelledby={`department-tab-${department.id}`} className="department-panel">
-        <h2 className="display-heading text-h2">{department.name}</h2>
-        <p className="lead mt-[12px]">{department.description}</p>
-
-        {team.status === 'loading' && (
-          <div aria-busy="true">
-            <p className="sr-only">Loading members…</p>
-            {/* Empty tiles in the same grid, so nothing jumps when the members arrive */}
-            <ul className="member-grid" aria-hidden="true">
-              {Array.from({ length: 8 }, (_, index) => (
-                <li key={index}>
-                  <div className="member-card__photo member-card__photo--loading" />
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {team.status === 'error' && (
-          <div role="alert" className="mt-[40px]">
-            <p>The member list couldn't be loaded.</p>
-            <button type="button" className="btn btn--outline mt-[20px] cursor-pointer" onClick={team.retry}>
-              Try again
-            </button>
-          </div>
-        )}
-
-        {team.status === 'ready' &&
-          (people.length > 0 ? (
-            <ul className="member-grid">
-              {people.map((person) => (
-                <MemberCard key={person._id} person={person} />
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-[40px] text-muted">
-              {members.some((member) => member.year === year)
-                ? 'No members listed for this department yet.'
-                : `The ${year} members haven't been added yet.`}
-            </p>
-          ))}
-      </div>
+      {/* Every department is in the page, so search engines can read all the names; only the picked one is shown. Its
+          fade-in replays each time it appears, and `key` replays it when the year changes */}
+      {departments.map((d) => (
+        <div key={`${year}-${d.id}`} id={`department-panel-${d.id}`} role="tabpanel" aria-labelledby={`department-tab-${d.id}`} hidden={d.id !== department.id} className="department-panel">
+          <h2 className="display-heading text-h2">{d.name}</h2>
+          <p className="lead mt-[12px]">{d.description}</p>
+          <People team={team} people={members.filter((member) => member.year === year && member.department === d.id)} yearHasMembers={members.some((member) => member.year === year)} year={year} />
+        </div>
+      ))}
     </section>
   )
 }

@@ -25,6 +25,11 @@ export type TeamMembersState = { status: 'loading' } | { status: 'error' } | { s
 // is answered from the browser cache when the Team page opens.
 let request: Promise<TeamMember[]> | undefined
 let loaded: TeamMember[] | undefined
+// The list saved in the Team page's HTML by the build: shown straight away, then replaced by the API's current one
+let seed: TeamMember[] | undefined
+export const seedTeamMembers = (members: TeamMember[]) => {
+  seed = members.length > 0 ? members : undefined
+}
 
 function fetchTeamMembers(): Promise<TeamMember[]> {
   if (!request) {
@@ -38,7 +43,10 @@ function fetchTeamMembers(): Promise<TeamMember[]> {
 export type TeamMembers = TeamMembersState & { retry: () => void }
 
 export function useTeamMembers(): TeamMembers {
-  const [state, setState] = useState<TeamMembersState>(() => (loaded ? { status: 'ready', members: loaded } : { status: 'loading' }))
+  const [state, setState] = useState<TeamMembersState>(() => {
+    const members = loaded ?? seed
+    return members ? { status: 'ready', members } : { status: 'loading' }
+  })
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
@@ -46,7 +54,7 @@ export function useTeamMembers(): TeamMembers {
     let active = true
     fetchTeamMembers().then(
       (members) => active && setState({ status: 'ready', members }),
-      () => active && setState({ status: 'error' }),
+      () => active && !seed && setState({ status: 'error' }),
     )
     return () => {
       active = false

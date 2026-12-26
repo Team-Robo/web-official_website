@@ -6,7 +6,8 @@ export const teamEmail = 'teamrobontu@gmail.com'
 export const instagramHandle = '@robo_at_eee'
 export const instagramUrl = 'https://www.instagram.com/robo_at_eee/'
 export const youtubeUrl = 'https://www.youtube.com/@teamroboeee'
-export const linkedinUrl = 'https://www.linkedin.com/company/robo-at-eee/posts/?feedView=all'
+export const linkedinCompanyUrl = 'https://www.linkedin.com/company/robo-at-eee/'
+export const linkedinUrl = `${linkedinCompanyUrl}posts/?feedView=all`
 export const githubOrgUrl = 'https://github.com/Team-Robo'
 
 // A repository of the team's GitHub organisation: githubRepo('mlda-barn-2025') → https://github.com/Team-Robo/mlda-barn-2025
@@ -29,7 +30,8 @@ export const barnPaperUrl = (year: number) => `${BARN_SITE}/papers/barn${shortYe
 
 // Any YouTube link (Share link youtu.be/…, watch?v=…, /shorts/…, /embed/…) → the embed link an <iframe> needs.
 // YouTube refuses to play inside a page from any other kind of link, in every browser.
+export const youtubeId = (link: string) => link.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/)?.[1]
 export const youtubeEmbedUrl = (link: string) => {
-  const id = link.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/)?.[1]
+  const id = youtubeId(link)
   return id ? `https://www.youtube.com/embed/${id}` : link
 }

@@ -4,9 +4,9 @@
 export const memberCount = 32
 
 export const hero = {
-  eyebrow: 'Team Robo@EEE · NTU Singapore',
-  title: 'Robots that understand the physical world',
-  lead: 'We are NTU students working on embodied AI: robots that perceive the space around them, reason about it, and act reliably when conditions change.',
+  eyebrow: 'Team Robo@EEE · NTU EEE, Singapore',
+  title: 'Robots for the physical world',
+  lead: 'We’re NTU students building embodied AI that sees, reasons and acts.',
 }
 
 // The four shots of assets/home/film.mp4: where each ends (seconds), its caption, and how much the footage was sped up

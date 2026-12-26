@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { builtOn, skills, skillsIntro } from '../../data/home'
-import { useMediaQuery, wantsStill } from '../../utils/media'
+import { useMediaQuery, useWantsStill } from '../../utils/media'
 import Reveal from '../Reveal'
 import CanvasViz from './viz/CanvasViz'
 import { createGrasp } from './viz/grasp'
@@ -13,7 +13,7 @@ import PerceptionViz from './viz/PerceptionViz'
 // of the screen decides which one shows. On smaller screens each picture follows its text.
 export default function SkillsStory() {
   const wide = useMediaQuery('(min-width: 1024px)')
-  const [still] = useState(wantsStill)
+  const still = useWantsStill()
   const [active, setActive] = useState(0)
   const [visible, setVisible] = useState<boolean[]>([])
   const stepRefs = useRef<(HTMLElement | null)[]>([])

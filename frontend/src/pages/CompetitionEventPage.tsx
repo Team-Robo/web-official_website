@@ -68,6 +68,16 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
             </div>
           )}
 
+          {event.guides && (
+            <div className="actions mt-[28px]">
+              {event.guides.map((guide) => (
+                <a key={guide.href} href={guide.href} className="arrow-link">
+                  {guide.label} <span aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          )}
+
           {event.comingSoon && (
             <div>
               <span className="coming-soon-badge mt-[24px]">

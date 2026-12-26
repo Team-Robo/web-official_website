@@ -10,9 +10,10 @@ Requires Node.js 20+ and Yarn.
 ```bash
 yarn install     # install dependencies
 yarn dev         # start the dev server (http://localhost:5173)
-yarn build       # type-check + production build into dist/
+yarn build       # type-check + production build into dist/, one HTML file per page
 yarn preview     # preview the production build
 yarn lint        # run ESLint
+yarn indexnow    # after a deployment: tell Bing which pages exist (tools/indexnow.mjs)
 ```
 
 The Team page loads its members from the backend API (`../backend`), so start that too (`cd ../backend && yarn dev`). See "Team members" below.
@@ -29,11 +30,23 @@ The Team page loads its members from the backend API (`../backend`), so start th
 | [ESLint](https://eslint.org) | 10 | Linting, with React Hooks and React Refresh rules |
 | Google Fonts | — | Unbounded, Geist, Geist Mono (loaded in `index.html`) |
 
-There is no router library. `App.tsx` keeps a small `routes` map (path → page component + tab title) and picks the page from `window.location.pathname` on load; nav links are plain `<a href>`, so each click is a full page load. Unknown paths fall back to Home.
+There is no router library. `src/routes.ts` maps each path to its page, and nav links are plain `<a href>`, so each click is a full page load.
 
-To add a page: create `src/pages/XxxPage.tsx` and add an entry to `routes` in `App.tsx`.
+### How pages are built
 
-> When deploying, the host must serve `index.html` for every path (SPA fallback), otherwise `/team` returns 404. The Vite dev and preview servers already do this.
+`yarn build` writes one finished HTML file per route (`tools/prerender.mjs`, using `src/entry-server.tsx`), because most AI crawlers don't run JavaScript. React then attaches to that HTML in the browser. The build also writes `sitemap.xml` and `404.html`, and fetches the public member list from `VITE_API_URL` so the names are in the Team page.
+
+Because pages are also drawn during the build, **don't read `window`, `document` or the current date while rendering**. Use an effect, or `useMediaQuery` / `useWantsStill` in `utils/media.ts`.
+
+To add a page:
+
+1. Create `src/pages/XxxPage.tsx` and add it to `routes` in `src/routes.ts`.
+2. Add its title and description to `src/data/seo.ts` (the build fails without them).
+3. Link it from `navLinks` in `src/data/site.ts`, and add its keywords to `src/data/searchIndex.ts`.
+
+To add a technical guide, add an entry to `src/data/guides.ts` instead of steps 1 and 2, with a source for every fact.
+
+> `vercel.json` serves `/team` from `team.html`, redirects old addresses and returns a real 404 for unknown ones. `yarn preview` doesn't apply those redirects.
 
 ## Project structure
 
@@ -42,10 +55,14 @@ Robo@EEE-web/
 ├── index.html              # HTML shell, Google Fonts, favicon
 ├── vite.config.ts          # Vite plugins: React, React Compiler, Tailwind
 ├── public/
-│   └── logo.jpg            # favicon
+│   ├── logo.jpg            # favicon
+│   ├── share.jpg           # picture shown when a page is shared (1200 × 630)
+│   └── robots.txt          # which crawlers may read the site (all of them)
 └── src/
     ├── main.tsx            # React entry point
-    ├── App.tsx             # Routes, shared layout (header/footer)
+    ├── App.tsx             # Shared layout (header/footer) around the current page
+    ├── routes.ts           # Path → page
+    ├── entry-server.tsx    # Draws the pages during the build
     ├── index.css           # Tailwind import + maps CSS tokens to Tailwind classes
     ├── styles/
     │   ├── theme.css       # Design tokens: colours, fonts, font sizes, layout sizes
@@ -53,6 +70,9 @@ Robo@EEE-web/
     ├── data/
     │   ├── site.ts         # All page text (see "Editing content")
     │   ├── teamMembers.ts  # Loads the Team page's people from the backend (see "Team members")
+    │   ├── guides.ts       # The technical guides, with their sources
+    │   ├── seo.ts          # Each page's title and description for search engines
+    │   ├── structuredData.ts # Schema.org data, made from the files above
     │   └── searchIndex.ts  # What each page can be found by in the header search
     ├── utils/
     │   ├── assets.ts       # byFileName() — look up a glob-imported image by its file name

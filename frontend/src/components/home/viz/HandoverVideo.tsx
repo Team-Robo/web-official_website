@@ -12,5 +12,9 @@ export default function HandoverVideo({ playing }: { playing: boolean }) {
     if (!element.src) element.src = video
     element.play().catch(() => {}) // the poster stays if the browser won't play it
   }, [playing])
-  return <video ref={ref} muted loop playsInline preload="none" poster={poster} aria-label="The robot holding out an apple to a person standing at the table" />
+  // The still is set here rather than in the HTML, where it would download ahead of the picture at the top of the page
+  useEffect(() => {
+    if (ref.current) ref.current.poster = poster
+  }, [])
+  return <video ref={ref} muted loop playsInline preload="none" aria-label="The robot holding out an apple to a person standing at the table" />
 }

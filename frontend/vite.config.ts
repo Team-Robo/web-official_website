@@ -13,9 +13,11 @@ function preconnectApi(apiUrl: string): Plugin {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
   return {
+    // The server build is only used to write the HTML (tools/prerender.mjs), so it doesn't need public/
+    build: { copyPublicDir: !isSsrBuild },
     plugins: [
       react(),
       babel({ presets: [reactCompilerPreset()] }),

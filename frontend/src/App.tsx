@@ -1,46 +1,11 @@
-import { useEffect, type ComponentType } from 'react'
+import { useEffect } from 'react'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import { searchablePaths } from './data/searchIndex'
-import { competitionEvents } from './data/site'
-import CompetitionEventPage from './pages/CompetitionEventPage'
-import CompetitionsPage from './pages/CompetitionsPage'
-import AboutPage from './pages/AboutPage'
-import HomePage from './pages/HomePage'
-import JoinPage from './pages/JoinPage'
-import NewsPage from './pages/NewsPage'
-import PublicationsPage from './pages/PublicationsPage'
-import SponsorsPage from './pages/SponsorsPage'
-import TeamPage from './pages/TeamPage'
+import { pageTitle } from './data/seo'
 import { prefetchTeamMembers } from './data/teamMembers'
-import TechnologyHardwarePage from './pages/TechnologyHardwarePage'
-import TechnologyPage from './pages/TechnologyPage'
-import TechnologySoftwarePage from './pages/TechnologySoftwarePage'
-
-type Route = { page: ComponentType; title: string }
-
-// Path → page. Nav links are plain <a href>, so each click is a full page load
-// and the page is picked from the URL once on startup.
-const routes: Record<string, Route> = {
-  '/': { page: HomePage, title: 'Team Robo@EEE' },
-  '/about': { page: AboutPage, title: 'About · Team Robo@EEE' },
-  '/competitions': { page: CompetitionsPage, title: 'Competitions · Team Robo@EEE' },
-  '/technology': { page: TechnologyPage, title: 'Technology · Team Robo@EEE' },
-  '/technology/hardware': { page: TechnologyHardwarePage, title: 'Hardware · Team Robo@EEE' },
-  '/technology/software': { page: TechnologySoftwarePage, title: 'Software · Team Robo@EEE' },
-  '/publications': { page: PublicationsPage, title: 'Publications · Team Robo@EEE' },
-  '/team': { page: TeamPage, title: 'Team · Team Robo@EEE' },
-  '/sponsors': { page: SponsorsPage, title: 'Sponsors · Team Robo@EEE' },
-  '/join': { page: JoinPage, title: 'Join Us · Team Robo@EEE' },
-  '/blog': { page: NewsPage, title: 'Blog · Team Robo@EEE' },
-  // One page per competition in the header's Competitions dropdown
-  ...Object.fromEntries(
-    competitionEvents.map((event) => [
-      event.href,
-      { page: () => <CompetitionEventPage event={event} />, title: `${event.name} · Team Robo@EEE` },
-    ]),
-  ),
-}
+import NotFoundPage from './pages/NotFoundPage'
+import { routes } from './routes'
 
 // Every page must be findable in the header search. During development, warn about any route that isn't
 // (fix: link it from navLinks in site.ts, as a header link or a dropdown item)
@@ -49,29 +14,16 @@ if (import.meta.env.DEV) {
   if (missing.length > 0) console.warn(`Pages missing from the header search: ${missing.join(', ')}`)
 }
 
-// Old addresses of renamed or merged pages, so existing links and bookmarks still work.
-const renamedPaths: Record<string, string> = {
-  '/news': '/blog',
-  // The BARN Challenge isn't held in 2027
-  '/competitions/icra-barn-2027': '/competitions',
-}
-
-// Ignore a trailing slash so /team/ matches /team
-const requestedPath = window.location.pathname.replace(/(.)\/+$/, '$1')
-// About Us used to be a part of the Home page (/#about)
-const oldAbout = requestedPath === '/' && window.location.hash === '#about'
-const currentPath = oldAbout ? '/about' : (renamedPaths[requestedPath] ?? requestedPath)
-if (currentPath !== requestedPath) {
-  window.history.replaceState(null, '', currentPath + window.location.search + (oldAbout ? '' : window.location.hash))
-}
-const route = routes[currentPath] ?? routes['/']
-
-function App() {
+// `path` comes from the address in the browser (main.tsx) and from the list of routes during the build (entry-server.tsx),
+// so nothing here may read `window` while rendering
+export default function App({ path }: { path: string }) {
+  // Already in the built HTML; this is for the dev server
   useEffect(() => {
-    document.title = route.title
-  }, [])
+    document.title = pageTitle(path)
+  }, [path])
 
-  // A link to a part of a page (/competitions#barn): the page is drawn after the browser looked for that part, so go there now
+  // A link to a part of a page (/competitions#barn): on the dev server the page is drawn after the browser looked for
+  // that part, so go there now
   useEffect(() => {
     const hash = window.location.hash
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
@@ -83,13 +35,13 @@ function App() {
     prefetchTeamMembers()
   }, [])
 
-  const Page = route.page
+  const Page = routes[path] ?? NotFoundPage
 
   return (
     // At least one screen tall, with <main> taking the spare height, so on a short page the footer still sits at the
     // bottom of the screen instead of leaving an empty band below it (divided by the page zoom set in index.css)
     <div className="flex min-h-[calc(100dvh/var(--page-zoom,1))] flex-col">
-      <Header currentPath={currentPath} />
+      <Header currentPath={path} />
       {/* overflow-x-clip trims the grey section backgrounds where they run past the screen edges (see components.css),
           without breaking the sticky header */}
       <main className="flex-1 overflow-x-clip">
@@ -99,5 +51,3 @@ function App() {
     </div>
   )
 }
-
-export default App

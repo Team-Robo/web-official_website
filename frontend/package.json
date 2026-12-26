@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node tools/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
+    "indexnow": "node tools/indexnow.mjs",
     "build:r1": "node tools/build-r1-assets.mjs",
     "build:jackal": "node tools/build-jackal-assets.mjs",
     "build:so101": "node tools/build-so101-assets.mjs",

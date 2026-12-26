@@ -8,7 +8,7 @@ import filmMobile from '../../assets/home/film-mobile.mp4'
 import poster from '../../assets/home/film-poster.webp'
 import posterMobile from '../../assets/home/film-poster-mobile.webp'
 import { filmShots, hero } from '../../data/home'
-import { useMediaQuery, wantsStill } from '../../utils/media'
+import { useMediaQuery, useWantsStill } from '../../utils/media'
 
 // How large the film starts out on wide screens; on smaller ones it starts as wide as the text column
 const START_SCALE = 0.78
@@ -25,8 +25,9 @@ export default function FilmHero() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const progressRefs = useRef<(HTMLSpanElement | null)[]>([])
   const pausedByVisitor = useRef(false)
-  const [still] = useState(wantsStill)
-  const [wanted, setWanted] = useState(!still) // whether the film should be loaded at all
+  const still = useWantsStill()
+  const [asked, setAsked] = useState(false) // pressed play
+  const wanted = asked || !still // whether the film should be loaded at all
   const [playing, setPlaying] = useState(false)
   const [shot, setShot] = useState(0)
   const phone = useMediaQuery('(max-width: 639px)')
@@ -101,7 +102,7 @@ export default function FilmHero() {
 
   const toggle = () => {
     pausedByVisitor.current = playing
-    if (!wanted) return setWanted(true) // loads the film, which then starts by itself
+    if (!wanted) return setAsked(true) // loads the film, which then starts by itself
     if (playing) videoRef.current?.pause()
     else videoRef.current?.play().catch(() => {})
   }
@@ -127,10 +128,15 @@ export default function FilmHero() {
 
       <div ref={trackRef} className="film-hero__track">
         <div ref={filmRef} className="film-hero__film">
+          {/* The still sits behind the film until it plays. As a <picture>, the browser picks the right size straight from
+              the HTML, before any of the page's code has loaded */}
+          <picture>
+            <source media="(max-width: 639px)" srcSet={posterMobile} />
+            <img src={poster} alt="" fetchPriority="high" />
+          </picture>
           <video
             ref={videoRef}
             src={wanted ? (phone ? filmMobile : film) : undefined}
-            poster={phone ? posterMobile : poster}
             muted
             loop
             playsInline

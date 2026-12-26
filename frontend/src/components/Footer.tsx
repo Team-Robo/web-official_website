@@ -50,7 +50,7 @@ export default function Footer() {
           </p>
 
           <a href="/" className="order-first flex items-center gap-[12px] lg:order-none">
-            <img src={logo} alt="" className="size-[40px] rounded-[8px] object-cover" />
+            <img loading="lazy" src={logo} alt="" className="size-[40px] rounded-[8px] object-cover" />
             <span className="display-heading text-h4 text-white">TEAM ROBO</span>
           </a>
 

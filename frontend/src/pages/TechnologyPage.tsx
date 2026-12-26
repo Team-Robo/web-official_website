@@ -1,5 +1,6 @@
 import Reveal from '../components/Reveal'
 import PageHero from '../components/PageHero'
+import { guides } from '../data/guides'
 import { platforms } from '../data/site'
 
 // Technology overview: what the section holds, with a card for each of its pages (also in the header's dropdown)
@@ -49,6 +50,24 @@ export default function TechnologyPage() {
             </Reveal>
           ))}
         </div>
+      </section>
+      <section className="page-container section-pad">
+        <h2 className="display-heading text-h2">How It Works</h2>
+        <ul className="mt-[32px] grid gap-[40px] md:mt-[40px] md:grid-cols-3 md:gap-[24px]">
+          {guides.map((guide) => (
+            <Reveal as="li" key={guide.href}>
+              <a href={guide.href} className="story-card">
+                <div className="media-tile aspect-[14/9]">
+                  <img src={guide.photo.src} alt={guide.photo.alt} loading="lazy" />
+                </div>
+                <h3 className="display-heading mt-[20px] text-h4">{guide.title}</h3>
+                <span className="arrow-link mt-[16px]">
+                  Read the guide <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </ul>
       </section>
     </>
   )

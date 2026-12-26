@@ -8,7 +8,7 @@
 // starting view, so the switch to 3D is barely visible. Where WebGL is missing (some browsers and computers turn it
 // off) or loading fails, the 360° pictures take over (RobotSpin): dragging turns the robot there too, just without zoom.
 
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import type { RobotModel } from '../../data/robots'
 import { fetchModel } from './modelCache'
 import RobotSpin from './RobotSpin'
@@ -45,21 +45,26 @@ function hasWebGL() {
   }
 }
 
+// Checked once per page. The built HTML assumes 3D works; the browser then corrects it
+let webGL: boolean | undefined
+const checkWebGL = () => (webGL ??= hasWebGL())
+const noChanges = () => () => {}
+
 export default function RobotViewer({ model, fallbackImage, spin }: RobotViewerProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   // near: about to scroll into view (time to create the 3D canvas)
   const [near, setNear] = useState(false)
-  const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>(() => (hasWebGL() ? 'loading' : 'failed'))
+  const canShow3D = useSyncExternalStore(noChanges, checkWebGL, () => true)
+  const [progress, setStatus] = useState<'loading' | 'ready' | 'failed'>('loading')
+  const status = canShow3D ? progress : 'failed'
   const [spinReady, setSpinReady] = useState(false)
 
   // Start both downloads right away (not when the viewer scrolls near), so the model is ready sooner. Errors are
   // left to the canvas, which reports them through onError.
   useEffect(() => {
-    if (status === 'failed') return
+    if (!checkWebGL()) return
     loadCanvas().catch(() => {})
     fetchModel(model.url).catch(() => {})
-    // Only on mount: status only ever goes from loading to ready/failed
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [model.url])
 
   useEffect(() => {

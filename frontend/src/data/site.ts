@@ -66,13 +66,17 @@ export const barn2024Credit: PhotoCredit = {
 export type CompetitionEvent = {
   name: string
   href: string
+  /** Title and description for search engines (see data/seo.ts) */
+  seo: { title: string; description: string }
+  /** The guides that explain our approach (data/guides.ts) */
+  guides?: NavLink[]
   comingSoon?: boolean
   details?: string
   overview?: string[]
   teamPhoto?: { src: string; alt: string; width: number; height: number }
   photos?: { title: string; main: EventPhoto; top: EventPhoto; bottom: EventPhoto; credit?: PhotoCredit }
   robots?: { name: string; description?: string }[]
-  video?: { url: string; description: string }
+  video?: { url: string; description: string; uploaded: string; duration: string } // from its YouTube page; duration as PT<min>M<s>S
   paper?: { label: string; description: string; url?: string }
   softwarePortal?: boolean
   results?: { url: string; text: string }
@@ -86,11 +90,30 @@ const RESULTS_TEXT = 'The full results of the simulation qualifier and the physi
 const PAPER_TEXT =
   'This paper covers the simulation qualifier and physical finals, including the results, the top teams’ navigation approaches, and lessons from the competition. Our team contributed to it.'
 
+// The RoboCup's dates and place, for search engines: https://athome.robocup.org/call-for-participation-robocuphome-2027/
+export const robocupDates = {
+  href: '/competitions/robocup-home-2027',
+  start: '2027-06-15',
+  end: '2027-06-21',
+  officialUrl: 'https://athome.robocup.org/',
+}
+
+const navigationGuide: NavLink = { label: 'How our navigation works', href: '/technology/autonomous-navigation' }
+
 // In the order of the header's Competitions dropdown: the upcoming competition first, then past ones, newest first
 export const competitionEvents: CompetitionEvent[] = [
   {
     name: 'RoboCup@Home 2027',
     href: '/competitions/robocup-home-2027',
+    seo: {
+      title: 'RoboCup@Home 2027 | Team Robo@EEE, NTU Singapore',
+      description:
+        'NTU’s Team Robo@EEE is entering the RoboCup@Home 2027 Open Platform League in Nuremberg. See our robots, qualification video and team description paper.',
+    },
+    guides: [
+      { label: 'How our robot works', href: '/technology/robocup-home-system' },
+      { label: 'How it grasps objects', href: '/technology/robot-grasping' },
+    ],
     details: 'Open Platform League · 15–21 June 2027 · Nuremberg, Germany',
     overview: [
       'Our first RoboCup. After three years of racing robots through obstacle courses, we’re bringing one home: to greet guests, fetch things and lend a hand.',
@@ -115,6 +138,8 @@ export const competitionEvents: CompetitionEvent[] = [
     video: {
       url: 'https://youtu.be/DskrnVo0jPc?si=y72OqyJZfqJVg0I4',
       description: 'RoboCup@Home 2027 Qualification Video',
+      uploaded: '2026-12-04T20:45:50-08:00',
+      duration: 'PT6M27S',
     },
     paper: {
       label: 'Team Description Paper 2027',
@@ -165,6 +190,12 @@ export const competitionEvents: CompetitionEvent[] = [
   {
     name: 'ICRA BARN 2026',
     href: '/competitions/icra-barn-2026',
+    seo: {
+      title: '3rd Place, ICRA BARN Challenge 2026 | Team Robo@EEE, NTU',
+      description:
+        'NTU’s MLDA Robo, now Team Robo@EEE, placed 3rd in the physical finals of the ICRA 2026 BARN Challenge in Vienna. Results, paper and code.',
+    },
+    guides: [navigationGuide],
     teamPhoto: {
       src: barn2026TeamPhoto,
       alt: 'The MLDA Robo team on stage at the ICRA 2026 competitions award ceremony in Vienna, under the slide announcing third place in the 5th BARN Challenge',
@@ -179,6 +210,12 @@ export const competitionEvents: CompetitionEvent[] = [
   {
     name: 'ICRA BARN 2025',
     href: '/competitions/icra-barn-2025',
+    seo: {
+      title: 'ICRA BARN Challenge 2025 Finalist | Team Robo@EEE, NTU',
+      description:
+        'NTU’s MLDA Robo, now Team Robo@EEE, was a finalist in the ICRA 2025 BARN Challenge in Atlanta, 10th in simulation. Results and code.',
+    },
+    guides: [navigationGuide],
     details: 'Finalist (10th in Simulation) · ICRA 2025 · Atlanta, USA',
     results: { url: barnResultsUrl(2025), text: RESULTS_TEXT },
     code: githubRepo('mlda-barn-2025'),
@@ -186,6 +223,12 @@ export const competitionEvents: CompetitionEvent[] = [
   {
     name: 'ICRA BARN 2024',
     href: '/competitions/icra-barn-2024',
+    seo: {
+      title: '2nd Place, ICRA BARN Challenge 2024 | Team Robo@EEE, NTU',
+      description:
+        'NTU’s MLDA Robo, now Team Robo@EEE, placed 2nd in the physical finals of the ICRA 2024 BARN Challenge in Yokohama. Photos, paper and code.',
+    },
+    guides: [navigationGuide],
     teamPhoto: {
       src: barn2024TeamPhoto,
       alt: 'Three team members at the ICRA 2024 welcome wall in Pacifico Yokohama, Japan',
@@ -221,6 +264,9 @@ export const navLinks: NavLink[] = [
     children: [
       { label: 'Hardware', href: '/technology/hardware' },
       { label: 'Software', href: '/technology/software' },
+      { label: 'Navigation', href: '/technology/autonomous-navigation' },
+      { label: 'Grasping', href: '/technology/robot-grasping' },
+      { label: 'RoboCup@Home Robot', href: '/technology/robocup-home-system' },
       { label: 'Publications', href: '/publications' },
     ],
   },

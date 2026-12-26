@@ -44,6 +44,18 @@ const pageDetails: Record<string, { description: string; keywords: string[] }> =
     description: 'Our open-source code and the software release portal',
     keywords: ['software', 'open source', 'github', 'code', 'repositories', 'releases', 'release portal', 'documentation', 'ros', 'ros 2'],
   },
+  '/technology/autonomous-navigation': {
+    description: 'How we drive through tight spaces',
+    keywords: ['navigation', 'autonomous navigation', 'mpc', 'nmpc', 'model predictive control', 'obstacle avoidance', 'dynamic obstacles', 'local planner', 'acados', 'casadi', 'barn', 'jackal', 'guide'],
+  },
+  '/technology/robot-grasping': {
+    description: 'How our robot picks up objects',
+    keywords: ['grasping', 'grasp', '6-dof', 'manipulation', 'sam 3', 'f2g-pose', 'graspgenx', 'anygrasp', 'moveit', 'pick and place', 'guide'],
+  },
+  '/technology/robocup-home-system': {
+    description: 'How our RoboCup@Home robot works',
+    keywords: ['robocup@home', 'service robot', 'behaviour tree', 'behavior tree', 'speech', 'whisper', 'nav2', 'person tracking', 'seat detection', 'cabinet', 'system', 'guide'],
+  },
   '/publications': {
     description: 'Papers about our BARN Challenge work',
     keywords: ['publications', 'papers', 'research', 'articles', 'paper', 'report', 'ieee robotics & automation magazine', 'barn', ...publications.map((p) => p.title)],

@@ -10,7 +10,7 @@ export default function TeamPage() {
       <PageHero
         eyebrow="Who We Are"
         title="The Team Behind the Autonomy"
-        description="NTU EEE's flagship robotics division - engineers, developers, and organisers pushing the boundaries of spatial intelligence."
+        description="The NTU students and faculty advisors who build, code and run Team Robo@EEE."
         titleClassName="max-w-[760px]"
       />
       <Members team={team} />
