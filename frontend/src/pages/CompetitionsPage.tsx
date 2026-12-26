@@ -1,17 +1,20 @@
+import guestPhoto from '../assets/competitions/r1-meets-guest.webp'
+import bagPhoto from '../assets/competitions/r1-takes-bag.webp'
 import track1Left from '../assets/competitions/track-1-left.webp'
 import track1RightBottom from '../assets/competitions/track-1-right-bottom.webp'
 import track1RightTop from '../assets/competitions/track-1-right-top.webp'
-import track2Banner from '../assets/competitions/track-2-banner.webp'
+import applePhoto from '../assets/competitions/r1-holds-apple.webp'
+import ChallengeRow from '../components/competitions/ChallengeRow'
 import Milestones from '../components/competitions/Milestones'
 import AchievementCards from '../components/AchievementCards'
 import Track from '../components/competitions/Track'
+import TrackPhotos from '../components/competitions/TrackPhotos'
 import PageHero from '../components/PageHero'
 import { competitionEvents } from '../data/site'
-// robocupFocus is kept for the commented-out RoboCup results row below
 
-// Each track's title links to an event page: the latest BARN year that has taken place (not "coming soon"), and the
-// current RoboCup@Home event
-const barnEvent = competitionEvents.filter((event) => event.name.startsWith('ICRA BARN') && !event.comingSoon).at(-1)
+// Each track's title links to an event page: the current RoboCup@Home event, and the latest BARN year (events are
+// listed newest first)
+const barnEvent = competitionEvents.find((event) => event.name.startsWith('ICRA BARN'))
 const robocupEvent = competitionEvents.find((event) => event.name.startsWith('RoboCup@Home'))
 
 export default function CompetitionsPage() {
@@ -23,9 +26,10 @@ export default function CompetitionsPage() {
         titleClassName="max-w-[1240px]"
         description={
           <>
-            We currently compete in two international competitions: the{' '}
-            <strong className="font-[600] text-ink">IEEE ICRA BARN Challenge</strong> for high-speed autonomous
-            navigation, and <strong className="font-[600] text-ink">RoboCup@Home</strong> for domestic service robots.
+            We are preparing for <strong className="font-[600] text-ink">RoboCup@Home 2027</strong>, for domestic
+            service robots. From 2024 to 2026 we competed in the{' '}
+            <strong className="font-[600] text-ink">IEEE ICRA BARN Challenge</strong>, for high-speed autonomous
+            navigation.
           </>
         }
         descriptionClassName="max-w-[640px]"
@@ -33,11 +37,29 @@ export default function CompetitionsPage() {
 
       <Track
         number="01"
+        title="RoboCup@Home"
+        href={robocupEvent?.href}
+        description="The largest international league for service robots."
+        figure="2027"
+        figureLabel="Our debut, Nuremberg"
+        media={
+          <TrackPhotos
+            main={{ src: applePhoto, alt: 'Our Galaxea R1 robot holding an apple over a table, beside a team member', className: 'object-[35%_center]' }}
+            top={{ src: bagPhoto, alt: 'Our Galaxea R1 robot taking a bag from a team member' }}
+            bottom={{ src: guestPhoto, alt: 'Our Galaxea R1 robot facing a team member in the lab' }}
+          />
+        }
+        results={<ChallengeRow />}
+      />
+
+      <Track
+        id="barn"
+        number="02"
         title="IEEE ICRA BARN Challenge"
         href={barnEvent?.href}
         description={
           <>
-            High-speed autonomous navigation in unmapped, cluttered environments. Standardized{' '}
+            High-speed autonomous navigation in unmapped, cluttered environments. Standardised{' '}
             <strong className="font-[600] text-ink">Clearpath Jackal</strong> platform - a pure software
             pipeline competition testing real-time SLAM and predictive velocity profiling.
           </>
@@ -45,36 +67,13 @@ export default function CompetitionsPage() {
         figure="3rd"
         figureLabel="ICRA 2026 · Vienna"
         media={
-          // Mobile: big photo on top, two small ones side by side. md+: big photo left, two stacked right.
-          <div className="grid grid-cols-2 gap-[4px] md:h-[420px] md:grid-cols-[3fr_2fr] md:grid-rows-2 lg:h-[480px]">
-            <div className="media-tile col-span-2 aspect-[4/3] md:col-span-1 md:row-span-2 md:aspect-auto">
-              <img src={track1Left} alt="Team Robo members at ICRA 2026 standing beside the Jackal" />
-            </div>
-            <div className="media-tile aspect-[4/3] md:aspect-auto">
-              <img src={track1RightTop} alt="Clearpath Jackal robot driving through a narrow cardboard corridor" className="object-[center_70%]" />
-            </div>
-            <div className="media-tile aspect-[4/3] md:aspect-auto">
-              <img src={track1RightBottom} alt="Team members tuning the Jackal inside the cardboard BARN arena" />
-            </div>
-          </div>
+          <TrackPhotos
+            main={{ src: track1Left, alt: 'MLDA Robo members at ICRA 2026 standing beside the Jackal' }}
+            top={{ src: track1RightTop, alt: 'Clearpath Jackal robot driving through a narrow cardboard corridor', className: 'object-[center_70%]' }}
+            bottom={{ src: track1RightBottom, alt: 'Team members tuning the Jackal inside the cardboard BARN arena' }}
+          />
         }
         results={<AchievementCards />}
-      />
-
-      <Track
-        number="02"
-        title="RoboCup@Home"
-        href={robocupEvent?.href}
-        description="The largest international service robotics league. Teams are evaluated in realistic domestic environments across four complex challenges - Human Robot Interaction, Pick and Place, General Purpose Service Robot, and Doing Laundry Challenges."
-        figure="2027"
-        figureLabel="Target Qualification"
-        media={
-          <div className="media-tile aspect-[16/10] md:aspect-[1280/440]">
-            <img src={track2Banner} alt="Service robot handing a drink can to a visitor at a RoboCup@Home demonstration" />
-          </div>
-        }
-        // Hidden for now — uncomment to show the HRI / Manipulation / Goal Season row again
-        // stats={robocupFocus}
       />
 
       <Milestones />

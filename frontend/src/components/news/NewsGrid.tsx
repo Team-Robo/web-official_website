@@ -1,3 +1,4 @@
+import Reveal from '../Reveal'
 import { useState } from 'react'
 import { instagramUrl } from '../../data/links'
 import { newsPosts } from '../../data/site'
@@ -13,14 +14,14 @@ export default function NewsGrid() {
   const hasMore = visible < newsPosts.length
 
   return (
-    <section className="page-container pt-[56px] pb-[80px] md:pt-[80px] md:pb-[96px]">
+    <section className="page-container section-pad">
       {/* items-start: cards keep their own height, as in the Figma */}
       <div className="grid items-start gap-x-[28px] gap-y-[32px] md:grid-cols-2 md:gap-y-[48px] lg:grid-cols-3 lg:gap-y-[72px]">
         {newsPosts.slice(0, visible).map((post, index) => {
           const href = post.href ?? instagramUrl
           return (
-            // AOS animates the wrapper so it doesn't override the card's own hover lift
-            <div key={post.title} data-aos="fade-up" data-aos-delay={(index % 3) * 120}>
+            // Reveal animates the wrapper so it doesn't override the card's own hover lift
+            <Reveal key={post.title} delay={(index % 3) * 120}>
               <article className="team-card team-card--hover p-[20px]">
                 <div className="aspect-[300/134] overflow-hidden rounded-[4px] bg-surface-alt">
                   <img src={newsImages[`post-${index + 1}`]} alt="" className="size-full object-cover" loading="lazy" />
@@ -42,7 +43,7 @@ export default function NewsGrid() {
                   Read More <span aria-hidden="true">→</span>
                 </a>
               </article>
-            </div>
+            </Reveal>
           )
         })}
       </div>

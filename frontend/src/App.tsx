@@ -1,5 +1,3 @@
-import AOS from 'aos'
-import 'aos/dist/aos.css'
 import { useEffect, type ComponentType } from 'react'
 import Footer from './components/Footer'
 import Header from './components/Header'
@@ -7,6 +5,7 @@ import { searchablePaths } from './data/searchIndex'
 import { competitionEvents } from './data/site'
 import CompetitionEventPage from './pages/CompetitionEventPage'
 import CompetitionsPage from './pages/CompetitionsPage'
+import AboutPage from './pages/AboutPage'
 import HomePage from './pages/HomePage'
 import JoinPage from './pages/JoinPage'
 import NewsPage from './pages/NewsPage'
@@ -24,6 +23,7 @@ type Route = { page: ComponentType; title: string }
 // and the page is picked from the URL once on startup.
 const routes: Record<string, Route> = {
   '/': { page: HomePage, title: 'Team Robo@EEE' },
+  '/about': { page: AboutPage, title: 'About · Team Robo@EEE' },
   '/competitions': { page: CompetitionsPage, title: 'Competitions · Team Robo@EEE' },
   '/technology': { page: TechnologyPage, title: 'Technology · Team Robo@EEE' },
   '/technology/hardware': { page: TechnologyHardwarePage, title: 'Hardware · Team Robo@EEE' },
@@ -49,38 +49,29 @@ if (import.meta.env.DEV) {
   if (missing.length > 0) console.warn(`Pages missing from the header search: ${missing.join(', ')}`)
 }
 
-// Old addresses of renamed or merged pages, so existing links and bookmarks still work. A target can point at a part
-// of a page: the About page is now the About Us part of the Home page.
-const renamedPaths: Record<string, string> = { '/news': '/blog', '/about': '/#about' }
+// Old addresses of renamed or merged pages, so existing links and bookmarks still work.
+const renamedPaths: Record<string, string> = {
+  '/news': '/blog',
+  // The BARN Challenge isn't held in 2027
+  '/competitions/icra-barn-2027': '/competitions',
+}
 
 // Ignore a trailing slash so /team/ matches /team
 const requestedPath = window.location.pathname.replace(/(.)\/+$/, '$1')
-const [renamedPath, renamedHash] = (renamedPaths[requestedPath] ?? requestedPath).split('#')
-const currentPath = renamedPath
-if (renamedPaths[requestedPath]) {
-  const hash = renamedHash ? `#${renamedHash}` : window.location.hash
-  window.history.replaceState(null, '', currentPath + window.location.search + hash)
+// About Us used to be a part of the Home page (/#about)
+const oldAbout = requestedPath === '/' && window.location.hash === '#about'
+const currentPath = oldAbout ? '/about' : (renamedPaths[requestedPath] ?? requestedPath)
+if (currentPath !== requestedPath) {
+  window.history.replaceState(null, '', currentPath + window.location.search + (oldAbout ? '' : window.location.hash))
 }
 const route = routes[currentPath] ?? routes['/']
 
 function App() {
-  // Scroll-reveal animations on cards and photos only, never on headings or text, each playing once
-  // (see "Animations" in the README)
-  useEffect(() => {
-    AOS.init({
-      duration: 900,
-      easing: 'ease-out-cubic',
-      once: true,
-      offset: 100,
-      disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    })
-  }, [])
-
   useEffect(() => {
     document.title = route.title
   }, [])
 
-  // A link to a part of a page (/#about): the page is drawn after the browser looked for that part, so go there now
+  // A link to a part of a page (/competitions#barn): the page is drawn after the browser looked for that part, so go there now
   useEffect(() => {
     const hash = window.location.hash
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null

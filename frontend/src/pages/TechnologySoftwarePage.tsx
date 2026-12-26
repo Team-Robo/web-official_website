@@ -1,3 +1,4 @@
+import Reveal from '../components/Reveal'
 import PageHero from '../components/PageHero'
 import { githubRepo } from '../data/links'
 import { softwarePortal } from '../data/site'
@@ -19,7 +20,7 @@ export default function TechnologySoftwarePage() {
       </PageHero>
 
       <section>
-        <div className="page-container py-[64px] md:py-[96px]">
+        <div className="page-container section-pad">
           <h2 className="display-heading text-h2">Featured Repositories</h2>
           <p className="mt-[16px] max-w-[640px] leading-relaxed text-body">
             Software from our RoboCup@Home and ICRA BARN Challenge projects.
@@ -27,7 +28,7 @@ export default function TechnologySoftwarePage() {
 
           <ul className="mt-[40px] grid gap-[20px] md:grid-cols-2 lg:grid-cols-3">
             {softwarePortal.featured.map((item) => (
-              <li key={item.repo} data-aos="fade-up">
+              <Reveal as="li" key={item.repo}>
                 <a href={githubRepo(item.repo)} target="_blank" rel="noreferrer" className="tech-card h-full">
                   <p className="eyebrow eyebrow--accent">{item.area}</p>
                   <h3 className="display-heading mt-[14px] text-h4">
@@ -36,7 +37,7 @@ export default function TechnologySoftwarePage() {
                   <code className="repo-chip mt-[14px]">{item.repo}</code>
                   <p className="mt-[16px] leading-relaxed text-body">{item.description}</p>
                 </a>
-              </li>
+              </Reveal>
             ))}
           </ul>
 

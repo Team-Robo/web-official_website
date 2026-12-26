@@ -12,7 +12,7 @@ export default function Footer() {
             <ul className="flex flex-wrap justify-center gap-x-[40px] gap-y-[16px] text-sm font-[500] lg:justify-start">
               {footerLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="transition-colors hover:text-primary">
+                  <a href={link.href} className="tap-link min-w-[44px] text-center transition-colors hover:text-primary">
                     {link.label}
                   </a>
                 </li>

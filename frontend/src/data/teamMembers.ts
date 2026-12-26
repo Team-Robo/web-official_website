@@ -10,7 +10,7 @@ export type TeamMember = {
   department: string // `id` from teamDepartments in site.ts (advisors included)
   name: string
   role: string
-  photo?: string // Cloudinary image URL — default avatar if empty
+  photo?: string // Cloudinary image URL — initials if empty
   // Profile links; each icon only shows when its link is set
   github?: string
   linkedin?: string
@@ -35,8 +35,11 @@ function fetchTeamMembers(): Promise<TeamMember[]> {
   return request
 }
 
-export function useTeamMembers(): TeamMembersState {
+export type TeamMembers = TeamMembersState & { retry: () => void }
+
+export function useTeamMembers(): TeamMembers {
   const [state, setState] = useState<TeamMembersState>(() => (loaded ? { status: 'ready', members: loaded } : { status: 'loading' }))
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     if (loaded) return
@@ -48,9 +51,14 @@ export function useTeamMembers(): TeamMembersState {
     return () => {
       active = false
     }
-  }, [])
+  }, [attempt])
 
-  return state
+  const retry = () => {
+    setState({ status: 'loading' })
+    setAttempt((count) => count + 1)
+  }
+
+  return { ...state, retry }
 }
 
 // Starts loading the roster before the Team page opens, so its photos can start loading straight away:

@@ -1,3 +1,4 @@
+import Reveal from '../components/Reveal'
 import PageHero from '../components/PageHero'
 import { publications } from '../data/site'
 
@@ -14,7 +15,7 @@ export default function PublicationsPage() {
         descriptionClassName="max-w-[640px]"
       />
 
-      <section className="page-container py-[64px] md:py-[96px]">
+      <section className="page-container section-pad">
         <div className="flex flex-col gap-[56px]">
           {years.map((year) => (
             <div key={year} className="grid gap-[20px] md:grid-cols-[120px_minmax(0,1fr)] md:gap-[32px]">
@@ -23,7 +24,7 @@ export default function PublicationsPage() {
                 {publications
                   .filter((paper) => paper.year === year)
                   .map((paper) => (
-                    <li key={paper.title} className="publication" data-aos="fade-up">
+                    <Reveal as="li" key={paper.title} className="publication">
                       <p className="eyebrow eyebrow--accent normal-case">{paper.venue}</p>
                       <h3 className="mt-[10px] font-display text-h4 leading-snug font-bold text-ink">{paper.title}</h3>
                       <p className="mt-[10px] text-sm leading-relaxed text-muted">{paper.authors.join(', ')}</p>
@@ -35,7 +36,7 @@ export default function PublicationsPage() {
                           </a>
                         ))}
                       </div>
-                    </li>
+                    </Reveal>
                   ))}
               </ol>
             </div>

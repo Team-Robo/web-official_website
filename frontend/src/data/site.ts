@@ -1,6 +1,11 @@
+import barn2024Arena from '../assets/competitions/barn-2024-arena.webp'
+import barn2024Gundam from '../assets/competitions/barn-2024-gundam.webp'
+import barn2024Lab from '../assets/competitions/barn-2024-lab.webp'
+import barn2024Organisers from '../assets/competitions/barn-2024-organisers.webp'
 import barn2024TeamPhoto from '../assets/competitions/icra-barn-2024-team.webp'
 import barn2026TeamPhoto from '../assets/competitions/icra-barn-2026-team.webp'
 import robocupTeamPhoto from '../assets/competitions/robocup-home-team.webp'
+import applePhoto from '../assets/home/r1-apple.webp'
 import {
   barnChallengeUrl,
   barnPaperUrl,
@@ -31,16 +36,29 @@ export type EventContactGroup = { title: string; people: EventPerson[] }
 //   `details`       one line under the title (league · dates · place)
 //   `overview`      paragraphs under the title
 //   `teamPhoto`     a photo of the team, beside the title and text (`width`/`height`: the file's size in pixels)
+//   `photos`        three more photos, the first one large; `credit` names the photographer (with a link) if they ask for it
 //   `robots`        "Meet Our Robot": robots by their name in `platforms`, with buttons to switch between them (3D
 //                   model…); `description` replaces the Technology page's description on this page only
-//   `video`         a YouTube video: `url` = the "embed" link from YouTube's Share → Embed (https://www.youtube.com/embed/…)
+//   `video`         a YouTube video: `url` = any YouTube link (Share link or embed link)
 //   `paper`         the Team Description Paper: `url` = the PDF, e.g. put it in frontend/public/papers/ and set
-//                   url: '/papers/robocup-home-2027-tdp.pdf'. Without `url` the button shows, disabled, as "PDF coming soon"
+//                   url: '/papers/teamrobontu_robocup_home2027.pdf'. Without `url` the button shows, disabled, as "PDF coming soon"
 //   `softwarePortal` true shows the link to the software release portal (softwarePortal, further down)
 //   `results`       a link to the official results (organisers' leaderboard), with a line of text, under the title
 //   `code`          the team's software release for that year on GitHub, a button next to the results
 //   `report`        the organisers' paper on that year's competition: a "Read the Paper" section
 //   `contacts`      "Team and Contact": principal investigators, team leader, contact people, plus a link to the Team page
+export type EventPhoto = { src: string; alt: string }
+export type PhotoCredit = { name: string; url: string; license: string; licenseUrl: string }
+
+// Photos from Than Duc Huy's post on the 2024 team. Its licence allows reuse as long as the author is credited, so keep
+// the credit wherever they appear.
+export const barn2024Credit: PhotoCredit = {
+  name: 'Than Duc Huy',
+  url: 'https://than-duc-huy.github.io/posts/mlda-robo/',
+  license: 'CC BY 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+}
+
 export type CompetitionEvent = {
   name: string
   href: string
@@ -48,6 +66,7 @@ export type CompetitionEvent = {
   details?: string
   overview?: string[]
   teamPhoto?: { src: string; alt: string; width: number; height: number }
+  photos?: { title: string; main: EventPhoto; top: EventPhoto; bottom: EventPhoto; credit?: PhotoCredit }
   robots?: { name: string; description?: string }[]
   video?: { url: string; description: string }
   paper?: { label: string; description: string; url?: string }
@@ -63,50 +82,14 @@ const RESULTS_TEXT = 'The full results of the simulation qualifier and the physi
 const PAPER_TEXT =
   'This paper covers the simulation qualifier and physical finals, including the results, the top teams’ navigation approaches, and lessons from the competition. Our team contributed to it.'
 
+// In the order of the header's Competitions dropdown: the upcoming competition first, then past ones, newest first
 export const competitionEvents: CompetitionEvent[] = [
-  {
-    name: 'ICRA BARN 2024',
-    href: '/competitions/icra-barn-2024',
-    teamPhoto: {
-      src: barn2024TeamPhoto,
-      alt: 'Three team members at the ICRA 2024 welcome wall in Pacifico Yokohama, Japan',
-      width: 1462,
-      height: 816,
-    },
-    details: '2nd Place · Physical finals at ICRA 2024 · Yokohama, Japan',
-    results: { url: barnResultsUrl(2024), text: RESULTS_TEXT },
-    code: githubRepo('mlda-barn-2024'),
-    report: { url: barnPaperUrl(2024), description: PAPER_TEXT },
-  },
-  {
-    name: 'ICRA BARN 2025',
-    href: '/competitions/icra-barn-2025',
-    details: 'Finalist (10th in Simulation) · ICRA 2025 · Atlanta, USA',
-    results: { url: barnResultsUrl(2025), text: RESULTS_TEXT },
-    code: githubRepo('mlda-barn-2025'),
-  },
-  {
-    name: 'ICRA BARN 2026',
-    href: '/competitions/icra-barn-2026',
-    teamPhoto: {
-      src: barn2026TeamPhoto,
-      alt: 'Team Robo on stage at the ICRA 2026 competitions award ceremony in Vienna, under the slide announcing third place in the 5th BARN Challenge',
-      width: 2102,
-      height: 1576,
-    },
-    details: '3rd Place · Physical finals at ICRA 2026 · Vienna, Austria',
-    results: { url: barnResultsUrl(2026), text: RESULTS_TEXT },
-    code: githubRepo('the_barn_challenge_robo'),
-    report: { url: barnPaperUrl(2026), description: PAPER_TEXT },
-  },
-  { name: 'ICRA BARN 2027', href: '/competitions/icra-barn-2027', comingSoon: true },
   {
     name: 'RoboCup@Home 2027',
     href: '/competitions/robocup-home-2027',
     details: 'Open Platform League · 15–21 June 2027 · Nuremberg, Germany',
     overview: [
-      'We’re getting ready for our RoboCup debut! Since 2024, we’ve been sending robots through tight obstacle courses at the ICRA BARN Challenge, where we placed third in the 2026 physical finals. Now we’re taking that experience into a different setting: the home.',
-      'We chose RoboCup@Home because we want to build a robot that can help with everyday tasks. Can it keep up with a guest who turns away? Pick up a mug half-hidden behind a box? Find a spot for something new in a crowded cupboard? Those are the moments we’re building for.',
+      'Our first RoboCup. After three years of racing robots through obstacle courses, we’re bringing one home: to greet guests, fetch things and lend a hand.',
     ],
     teamPhoto: {
       src: robocupTeamPhoto,
@@ -126,12 +109,12 @@ export const competitionEvents: CompetitionEvent[] = [
       },
     ],
     video: {
-      url: 'https://www.youtube.com/embed/DskrnVo0jPc',
+      url: 'https://youtu.be/DskrnVo0jPc?si=y72OqyJZfqJVg0I4',
       description: 'RoboCup@Home 2027 Qualification Video',
     },
     paper: {
       label: 'Team Description Paper 2027',
-      url: '/papers/robocup-home-2027-tdp.pdf',
+      url: '/papers/teamrobontu_robocup_home2027.pdf',
       description:
         'Read about our robot’s design, how its hardware and software work together, and the research behind our RoboCup@Home entry.',
     },
@@ -175,10 +158,53 @@ export const competitionEvents: CompetitionEvent[] = [
       },
     ],
   },
+  {
+    name: 'ICRA BARN 2026',
+    href: '/competitions/icra-barn-2026',
+    teamPhoto: {
+      src: barn2026TeamPhoto,
+      alt: 'The MLDA Robo team on stage at the ICRA 2026 competitions award ceremony in Vienna, under the slide announcing third place in the 5th BARN Challenge',
+      width: 2102,
+      height: 1576,
+    },
+    details: '3rd Place · Physical finals at ICRA 2026 · Vienna, Austria',
+    results: { url: barnResultsUrl(2026), text: RESULTS_TEXT },
+    code: githubRepo('the_barn_challenge_robo'),
+    report: { url: barnPaperUrl(2026), description: PAPER_TEXT },
+  },
+  {
+    name: 'ICRA BARN 2025',
+    href: '/competitions/icra-barn-2025',
+    details: 'Finalist (10th in Simulation) · ICRA 2025 · Atlanta, USA',
+    results: { url: barnResultsUrl(2025), text: RESULTS_TEXT },
+    code: githubRepo('mlda-barn-2025'),
+  },
+  {
+    name: 'ICRA BARN 2024',
+    href: '/competitions/icra-barn-2024',
+    teamPhoto: {
+      src: barn2024TeamPhoto,
+      alt: 'Three team members at the ICRA 2024 welcome wall in Pacifico Yokohama, Japan',
+      width: 1462,
+      height: 816,
+    },
+    photos: {
+      title: 'At ICRA 2024',
+      main: { src: barn2024Organisers, alt: 'Team members and the BARN Challenge organisers behind a Clearpath Jackal robot' },
+      top: { src: barn2024Arena, alt: 'The 2024 BARN Challenge teams lined up behind the cardboard arena' },
+      bottom: { src: barn2024Gundam, alt: 'Three team members posing with the giant Gundam robot’s head and hand' },
+      credit: barn2024Credit,
+    },
+    details: '2nd Place · Physical finals at ICRA 2024 · Yokohama, Japan',
+    results: { url: barnResultsUrl(2024), text: RESULTS_TEXT },
+    code: githubRepo('mlda-barn-2024'),
+    report: { url: barnPaperUrl(2024), description: PAPER_TEXT },
+  },
 ]
 
 export const navLinks: NavLink[] = [
   { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
   { label: 'Team', href: '/team' },
   {
     label: 'Competitions',
@@ -202,6 +228,7 @@ export const navLinks: NavLink[] = [
 // The footer's page links (no dropdowns there)
 export const footerLinks: NavLink[] = [
   { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
   { label: 'Team', href: '/team' },
   { label: 'Competitions', href: '/competitions' },
   { label: 'Technology', href: '/technology' },
@@ -220,32 +247,39 @@ export const contactLinks: ContactLink[] = [
   { icon: 'github', label: 'GitHub: Team-Robo', href: githubOrgUrl },
 ]
 
-// IEEE ICRA BARN Challenge results, one entry per year: the only place to edit them. Shown as cards (`benchmarks`,
+// IEEE ICRA BARN Challenge results, one entry per year, newest first: the only place to edit them. Shown as cards (`benchmarks`,
 // components/AchievementCards.tsx) on both the Home page's Achievements and the Competitions page's BARN track.
 // Each card links to that year's page under Competitions (/competitions/icra-barn-<year>, in competitionEvents),
 // which has the official results and, for 2024 and 2026, the organisers' paper.
-type BarnResult = { year: number; medal: string; result: string; team: string }
+type BarnResult = { year: number; result: string; place: string; team: string }
 
 const barnHistory: BarnResult[] = [
-  { year: 2024, medal: '🥈', result: '2nd Place', team: 'MLDA Robo Team' },
+  // 3rd overall at the physical finals (Jun 2026), credited to MLDA Robo as the team asked (Dec 2026). The
+  // organisers' own results and award slide say "Team Robo"
+  { year: 2026, result: '3rd', place: 'Physical finals, Vienna', team: 'MLDA Robo Team' },
   // The organisers' 2025 leaderboard lists the team (as MLDA-NTU) 10th in the simulation round
-  { year: 2025, medal: '🏅', result: 'Finalist (10th in Simulation)', team: 'MLDA Robo Team' },
-  // 3rd overall at the physical finals (Jun 2026), listed by the organisers as "Team Robo": the team's first year
-  // under its own name, after leaving MLDA@EEE in Apr 2026
-  { year: 2026, medal: '🥉', result: '3rd Place', team: 'Team Robo' },
+  { year: 2025, result: 'Finalist', place: '10th in simulation, Atlanta', team: 'MLDA Robo Team' },
+  { year: 2024, result: '2nd', place: 'Physical finals, Yokohama', team: 'MLDA Robo Team' },
 ]
 
-const barnNote = (entry: BarnResult) => `as ${entry.team}`
-
-export type Benchmark = { medal: string; result: string; event: string; team: string; href: string }
+export type Benchmark = { event: string; result: string; place: string; team?: string; href: string }
 
 export const benchmarks: Benchmark[] = barnHistory.map((entry) => ({
-  medal: entry.medal,
-  result: entry.result,
   event: `ICRA BARN ${entry.year}`,
-  team: barnNote(entry),
+  result: entry.result,
+  place: entry.place,
+  team: `as ${entry.team}`,
   href: `/competitions/icra-barn-${entry.year}`,
 }))
+
+// The Home page's first figure, before the BARN results. The team qualified in Dec 2026; replace this with the
+// result after the competition (June 2027).
+export const robocupDebut: Benchmark = {
+  event: 'RoboCup@Home',
+  result: '2027',
+  place: 'Our debut, Nuremberg',
+  href: '/competitions/robocup-home-2027',
+}
 
 // `description` is shown on the Home page cards and the Technology page; `label`, `specs` (one line per entry) and the
 // optional `highlights` (a short title and one sentence each, listed under the description) on the Technology page
@@ -259,7 +293,7 @@ export const platforms: Platform[] = [
     description:
       'A dual-arm mobile robot used as a baseline for integrating perception, manipulation, navigation and human–robot interaction for RoboCup@Home.',
     label: 'RoboCup@Home Robot 1',
-    specs: ['Livox Mid-360 · Holonomic Base', 'Stereo Depth · 6-DoF Assistive Arm'],
+    specs: ['Livox Mid-360 · Holonomic Base', 'Stereo Depth · Dual 6-DoF Arms'],
     // From Galaxea's R1 robot description (URDF): 3 steerable wheel modules, 4 torso joints, two 6-DoF arms with
     // grippers, a ZED stereo camera in the head and a RealSense camera on each wrist
     highlights: [
@@ -325,15 +359,69 @@ export const platforms: Platform[] = [
       },
     ],
   },
+  {
+    track: 'Robot Learning',
+    name: 'SO-101',
+    description: 'A small open-source arm we teach by demonstration: a person moves one arm, and the robot learns to copy it.',
+    label: 'Robot Learning Arm',
+    // From the arm's repository (github.com/TheRobotStudio/SO-ARM100): 5 arm joints and a gripper, a servo each
+    specs: ['5 Joints + Gripper · STS3215 Servos', '3D-Printed Body · LeRobot'],
+    highlights: [
+      {
+        title: 'Learns by copying',
+        text: 'A person guides the leader arm, and the follower arm repeats the movement.',
+      },
+      {
+        title: 'Open source, 3D printed',
+        text: 'Designed by TheRobotStudio with Hugging Face, so anyone can print and build one.',
+      },
+      {
+        title: 'Ready for AI',
+        text: 'Works with LeRobot, Hugging Face’s open-source robot learning library.',
+      },
+    ],
+  },
 ]
 
-// Competitions page — label/value pairs under each track; `highlight` colours the value in the accent
-export type TrackStat = { label: string; value: string; note?: string; highlight?: boolean }
+// Competitions page — the RoboCup@Home challenges, under its photos. Names and tasks follow the RoboCup@Home 2027
+// draft rulebook: https://github.com/RoboCupAtHome/RuleBook
+export const robocupChallenges = [
+  { name: 'Human Robot Interaction', text: 'Notice when a guest needs help, go over and sort it out.' },
+  { name: 'Pick and Place', text: 'Clear the dining table, then set it for breakfast.' },
+  { name: 'General Purpose Service Robot', text: 'Listen to spoken requests, then carry them out.' },
+  { name: 'Doing Laundry', text: 'Fold T-shirts and trousers, and stack them neatly.' },
+]
 
-export const robocupFocus: TrackStat[] = [
-  { label: 'HRI Decodes', value: 'Voice & Gesture', highlight: true },
-  { label: 'Manipulation', value: '6-DoF Precision', highlight: true },
-  { label: 'Goal Season', value: '2027 Qualification', highlight: true },
+// About page — the team's story, oldest first. `href` makes the title a link; `position` picks the part of the photo
+// that stays in view when it is cropped.
+export type StoryStage = {
+  year: string
+  title: string
+  text: string
+  href?: string
+  photo: { src: string; alt: string; position?: string; credit?: PhotoCredit }
+}
+
+export const teamStory: StoryStage[] = [
+  {
+    year: '2024–2026',
+    title: 'MLDA Robo',
+    text: 'We started under MLDA@EEE with the ICRA BARN Challenge, from Yokohama to Atlanta and Vienna.',
+    photo: { src: barn2024Lab, alt: 'Four MLDA Robo members in front of a whiteboard full of equations', position: '35% 50%', credit: barn2024Credit },
+  },
+  {
+    year: '2026',
+    title: 'Team Robo@EEE',
+    text: 'We became our own team in NTU EEE, with our own lab access, faculty mentors and long-term equipment support.',
+    photo: { src: robocupTeamPhoto, alt: 'Team Robo members around their Galaxea R1 robot in the lab' },
+  },
+  {
+    year: '2027',
+    title: 'RoboCup@Home',
+    text: 'Next stop: our RoboCup debut in Nuremberg.',
+    href: '/competitions/robocup-home-2027',
+    photo: { src: applePhoto, alt: 'Galaxea R1 robot holding an apple beside a team member' },
+  },
 ]
 
 export type Milestone = { date: string; title: string; description: string; highlight?: boolean }
@@ -345,16 +433,6 @@ export const milestones: Milestone[] = [
     title: 'RoboCup@Home Physical Competition',
     description: 'Compete in the international RoboCup@Home physical competition.',
     highlight: true,
-  },
-  {
-    date: 'May 2027',
-    title: 'IEEE ICRA BARN Physical Finals',
-    description: 'Compete in the autonomous navigation physical finals at IEEE ICRA.',
-  },
-  {
-    date: 'Apr 2027',
-    title: 'ICRA BARN Qualification Submission',
-    description: 'Submit final qualification materials and simulation benchmarks for the IEEE ICRA BARN Challenge.',
   },
   {
     date: 'Dec 2026',
@@ -369,19 +447,19 @@ export const milestones: Milestone[] = [
   },
   {
     date: 'Jun 2026',
-    title: '3rd Place at IEEE ICRA BARN Challenge',
-    description:
-      'Placed 3rd overall in the 2026 IEEE ICRA BARN Challenge physical finals for autonomous navigation in highly constrained environments.',
-  },
-  {
-    date: 'Apr 2026',
     title: 'Team Independence',
     description:
       'Spun off from MLDA@EEE to operate as an independent robotics team under NTU EEE, simultaneously launching our RoboCup@Home track.',
   },
+  {
+    date: 'Jun 2026',
+    title: '3rd Place at IEEE ICRA BARN Challenge',
+    description:
+      'As MLDA Robo, placed 3rd overall in the 2026 IEEE ICRA BARN Challenge physical finals for autonomous navigation in highly constrained environments.',
+  },
 ]
 
-// Team page — Active Members. Department tabs across the top; the first tab opens by default. Which tabs a year has is
+// Team page. Department tabs across the top; the first tab opens by default. Which tabs a year has is
 // set in `academicYears` below. The people themselves come from the backend: see data/teamMembers.ts.
 export type TeamDepartment = { id: string; name: string; description: string }
 
@@ -401,7 +479,7 @@ export const teamDepartments: TeamDepartment[] = [
 const departmentTabs = ['leads', 'software', 'hardware', 'business', 'finance', 'branding', 'advisors']
 const earlierYearTabs = ['leads', 'members', 'advisors']
 
-// Team page — the year column: every year listed here is shown, even before its members are added to the backend.
+// Team page — the row of years: every year listed here is shown, even before its members are added to the backend.
 // `name` must match the members' `year` exactly. A year found only in the member data is added with `departmentTabs`.
 export type AcademicYear = { name: string; departments: string[] }
 
@@ -428,14 +506,14 @@ export const corePartners: CorePartner[] = [
     mark: 'MLDA',
     href: 'https://www.ntu.edu.sg/eee/student-life/mlda',
     description:
-      'The student club where our team originally incubated. MLDA@EEE supported our early foundation by providing the Clearpath Jackal UGV platform prior to our establishment as an independent competition team.',
+      'The student club where our team began. They gave us the use of our first robot platform, the Clearpath Jackal.',
   },
   {
     name: 'Garage@EEE',
     mark: 'GARAGE',
     href: 'https://www.garage-eee.com/',
     description:
-      'Our collaborating student innovation club, which supports Team Robo under its Advancement Route program and provides the workspace and tool benches for all our mechanical builds, low-level integration, and system validation.',
+      'The student innovation club that gives us a workspace and tools, through its Advancement Route programme.',
   },
 ]
 
@@ -460,17 +538,17 @@ export const faqs: Faq[] = [
   {
     question: 'What is Team Robo?',
     answer:
-      'Team Robo is a student-led robotics competition team in Nanyang Technological University (NTU), backed by School of Electrical and Electronic Engineering (EEE). We build autonomous robots and compete internationally in the IEEE ICRA BARN Challenge (high-speed navigation) and RoboCup@Home (domestic service robots).',
+      'We’re a student robotics team at NTU, backed by the School of EEE. We’re preparing for RoboCup@Home 2027, and competed in the ICRA BARN Challenge from 2024 to 2026.',
   },
   {
     question: 'Who can join? Do I have to be an EEE student?',
     answer:
-      'Any NTU undergraduate is welcome to apply, and every division is open to all majors. Our technical software and hardware teams include students from EEE, MAE, CCDS, and other schools, while our operations, business development, and branding roles welcome students from every background across NTU.',
+      'Any NTU undergraduate, from any major. We have students from EEE, MAE, CCDS and more, in both technical and non-technical roles.',
   },
   {
     question: 'Do I need prior robotics experience?',
     answer:
-      'No prior robotics experience is required. We run an introductory ROS 2 fundamentals workshop ahead of our practical recruitment assignment to give newcomers a solid starting point, though basic familiarity with coding, CAD, or general problem-solving is a plus.',
+      'No. We run a beginner ROS 2 workshop before the recruitment assignment. Some coding or CAD helps, but you don’t need it.',
   },
   {
     question: 'What does the selection process look like?',
@@ -528,7 +606,7 @@ export const newsPosts: NewsPost[] = [
     date: 'Nov 10, 2025',
     readTime: '2 min read',
     title: 'Semester 1 Recruitment Now Open',
-    summary: 'Looking for ROS2 stack operators, embedded developers, business organizers, and creative layout editors.',
+    summary: 'Looking for ROS2 stack operators, embedded developers, business organisers, and creative layout editors.',
   },
   {
     date: 'Oct 02, 2025',
@@ -616,11 +694,11 @@ export const publications: Publication[] = [
     ],
     venue: 'BARN Challenge at ICRA 2026 · Submitted to IEEE RAM',
     summary:
-      'Placed 3rd in the physical finals as Team Robo. The report presents our real-time Nonlinear Model Predictive Control (NMPC) framework for universal obstacle avoidance.',
+      'Placed 3rd in the physical finals as MLDA Robo Team. The report presents our real-time Nonlinear Model Predictive Control (NMPC) framework for universal obstacle avoidance.',
     links: [
       { label: 'PDF', href: barnPaperUrl(2026) },
       { label: 'Challenge', href: barnChallengeUrl(2026) },
-      { label: 'Code', href: githubRepo('core-the_barn_challenge_mlda') },
+      { label: 'Code', href: githubRepo('the_barn_challenge_robo') },
     ],
   },
   {
@@ -633,7 +711,7 @@ export const publications: Publication[] = [
     ],
     venue: 'IEEE Robotics & Automation Magazine, vol. 31, no. 3, pp. 197–204, Sept. 2024',
     summary:
-      'Placed 2nd in the physical finals as MLDA_EEE. The article describes our classical approach: model predictive control (MPC) with mode-switching logic for different scenarios.',
+      'Placed 2nd in the physical finals as MLDA Robo Team. The article describes our classical approach: model predictive control (MPC) with mode-switching logic for different scenarios.',
     links: [
       { label: 'PDF', href: barnPaperUrl(2024) },
       { label: 'DOI', href: 'https://doi.org/10.1109/MRA.2024.3427891' },

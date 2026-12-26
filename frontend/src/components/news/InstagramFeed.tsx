@@ -6,6 +6,19 @@ import { instagramUrl } from '../../data/links'
 const ELFSIGHT_SCRIPT = 'https://elfsightcdn.com/platform.js'
 const ELFSIGHT_APP_ID = '19190ee5-941d-42ba-a7c8-f868a75db4da'
 
+// Hides the feed's own profile row (picture, counts, Follow button): the heading and button above the feed replace it.
+// The feed is drawn in a shadow root, which the site's own CSS can't reach, so the rule is added inside it.
+const FEED_CSS = '.es-header-main-container { display: none !important; }'
+
+function styleFeed(host: HTMLElement) {
+  const root = host.querySelector('.es-embed-root')?.shadowRoot
+  if (!root || root.querySelector('style[data-site]')) return
+  const style = document.createElement('style')
+  style.dataset.site = ''
+  style.textContent = FEED_CSS
+  root.append(style)
+}
+
 export default function InstagramFeed() {
   const hostRef = useRef<HTMLDivElement>(null)
 
@@ -20,27 +33,34 @@ export default function InstagramFeed() {
     widget.setAttribute('data-elfsight-app-lazy', '')
     host.replaceChildren(widget)
 
+    const observer = new MutationObserver(() => styleFeed(host))
+    observer.observe(host, { childList: true, subtree: true })
+
     if (!document.querySelector(`script[src="${ELFSIGHT_SCRIPT}"]`)) {
       const script = document.createElement('script')
       script.src = ELFSIGHT_SCRIPT
       script.async = true
       document.body.appendChild(script)
     }
-    return () => host.replaceChildren()
+    return () => {
+      observer.disconnect()
+      host.replaceChildren()
+    }
   }, [])
 
   return (
-    <section className="page-container py-[56px] md:py-[80px]">
+    <section className="page-container section-pad">
       {/* Always shown, so the section isn't empty while the widget loads (or if it can't load) */}
-      <div className="mb-[32px] text-center md:mb-[40px]">
+      <div className="section-head mb-[32px] md:mb-[40px]">
         <h2 className="display-heading text-h2">Don&rsquo;t Miss Our Latest Events</h2>
-        <p className="mx-auto mt-[16px] max-w-[600px] leading-relaxed text-body">
-          Competition runs, workshops and behind-the-scenes moments from the lab, posted first on{' '}
-          <a href={instagramUrl} target="_blank" rel="noreferrer" className="font-medium text-primary-dark underline-offset-4 hover:underline">
-            @robo_at_eee
-          </a>
-          .
+        <p className="lead text-body">
+          Competition runs, workshops and behind-the-scenes moments from the lab, posted first on Instagram.
         </p>
+        <div className="actions mt-[8px]">
+          <a href={instagramUrl} target="_blank" rel="noreferrer" className="btn btn--primary">
+            Follow @robo_at_eee
+          </a>
+        </div>
       </div>
       <div ref={hostRef} />
     </section>

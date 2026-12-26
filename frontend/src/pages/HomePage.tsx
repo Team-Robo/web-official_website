@@ -1,23 +1,21 @@
-import Ace from '../components/about/Ace'
-import Origin from '../components/about/Origin'
 import Benchmarks from '../components/home/Benchmarks'
-// import Hero from '../components/home/Hero'
-import VideoHero from '../components/home/VideoHero'
-// import Platforms from '../components/home/Platforms'
+import CompetitionTiles from '../components/home/CompetitionTiles'
+import FilmHero from '../components/home/FilmHero'
+import OpenSource from '../components/home/OpenSource'
+import People from '../components/home/People'
+import SkillsStory from '../components/home/SkillsStory'
 
-// The Home page also holds what used to be the About page: About Us (/#about, where /about now leads) and the
-// team's approach (Assemble • Compete • Execute)
+// Its sections set their own background (.home-section in home.css), so they sit in one <div>, which keeps them out of
+// the automatic alternation of the other pages.
 export default function HomePage() {
   return (
-    <>
-      {/* Demo: the video hero, with the achievements straight under it as its stat row. For the previous photo hero
-          (which also holds the announcement), swap VideoHero for Hero here and in the imports. */}
-      <VideoHero />
+    <div>
+      <FilmHero />
       <Benchmarks />
-      <Origin />
-      <Ace />
-      {/* Robot Platforms hidden for now. To show it again, uncomment this line and the import at the top. */}
-      {/* <Platforms /> */}
-    </>
+      <SkillsStory />
+      <CompetitionTiles />
+      <OpenSource />
+      <People />
+    </div>
   )
 }

@@ -1,3 +1,4 @@
+import Reveal from '../Reveal'
 import type { Platform } from '../../data/site'
 import { robotVisuals } from '../../data/robotVisuals'
 import RobotViewer from './RobotViewer'
@@ -21,7 +22,7 @@ export default function RobotShowcase({ platform, flipped = false, headingLevel 
   return (
     <article className={`showcase-row grid items-center gap-[32px] lg:grid-cols-2 lg:gap-[72px] ${compact ? 'showcase-row--compact' : ''}`}>
       {visual && (
-        <div className={flipped ? 'order-2 lg:order-first' : 'order-2'} data-aos={flipped ? 'fade-right' : 'fade-left'}>
+        <Reveal className={flipped ? 'order-2 lg:order-first' : 'order-2'}>
           {visual.model ? (
             <div className={`showcase-model ${visual.stage === 'wide' ? 'showcase-model--wide' : ''} ${compact ? 'showcase-model--compact' : ''}`}>
               <RobotViewer model={visual.model} fallbackImage={visual} spin={visual.spin} />
@@ -31,7 +32,7 @@ export default function RobotShowcase({ platform, flipped = false, headingLevel 
               <img src={visual.src} alt={visual.alt} loading="lazy" />
             </div>
           )}
-        </div>
+        </Reveal>
       )}
 
       <div>

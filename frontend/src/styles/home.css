@@ -1,0 +1,557 @@
+/* The Home page's own sections. Buttons, eyebrows, .lead, .section-head, … are shared: see components.css */
+
+/* Each section sets its own background; blocks of colour, not lines, separate them */
+.home-section {
+  padding-block: var(--section-space);
+}
+
+.home-section--black {
+  background: var(--color-logo-black);
+}
+
+.home-section--alt {
+  background: var(--color-section-alt);
+}
+
+/* The one light section (open source). Cyan is unreadable on it, so it only appears inside black badges */
+.home-section--light {
+  background: var(--color-ink);
+  color: var(--color-line);
+}
+
+.home-section--light :is(.display-heading, .arrow-link, .arrow-link > span) {
+  color: var(--color-logo-black);
+}
+
+.home-section--light :is(.eyebrow, .caption) {
+  color: var(--color-line-strong);
+}
+
+/* 1 · Headline and film (FilmHero.tsx) */
+.film-hero {
+  overflow-x: clip;
+  background: var(--color-logo-black);
+}
+
+.film-hero__text {
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  padding-top: clamp(48px, 8vh, 96px);
+  text-align: center;
+}
+
+.film-hero__title {
+  max-width: 15ch;
+  font-size: var(--fs-hero);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.film-hero__track {
+  margin-top: clamp(40px, 7vh, 72px);
+}
+
+/* The size is set before anything loads, so nothing jumps. Divided by the page zoom of very wide screens (index.css),
+   so it still fits under the header there */
+.film-hero__film {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-height: calc(100svh / var(--page-zoom, 1) - var(--header-height));
+  overflow: hidden;
+  background: var(--color-surface-soft);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.film-hero__film video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.film-hero__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  will-change: transform;
+}
+
+.film-hero__caption {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.film-hero__speed {
+  margin-left: 8px;
+  font-family: var(--font-code);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.film-hero__progress {
+  display: none;
+  gap: 6px;
+}
+
+.film-hero__progress > span {
+  width: 24px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-line-strong);
+}
+
+.film-hero__progress > span > span {
+  display: block;
+  height: 100%;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.film-hero__button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.film-hero__button:hover {
+  border-color: var(--color-ink);
+}
+
+.film-hero__button:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .film-hero__film {
+    aspect-ratio: 16 / 9;
+  }
+
+  .film-hero__progress {
+    display: flex;
+  }
+}
+
+/* 2 · One Robot, Four Skills (SkillsStory.tsx): text and picture take turns on small screens; from 1024px the
+   pictures share one spot that stays put while the text scrolls past */
+.story {
+  display: grid;
+  margin-top: 56px;
+}
+
+.story__step {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  max-width: 60ch;
+  padding-bottom: 28px;
+}
+
+.story__figure {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 72px;
+}
+
+@media (max-width: 1023px) {
+  .story > :last-child .story__figure {
+    margin-bottom: 0;
+  }
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-logo-black);
+}
+
+.stage > :is(canvas, svg, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stage > video {
+  object-fit: cover;
+}
+
+/* pan-y: sideways drags turn the picture, vertical swipes still scroll the page */
+.stage__orbit {
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.stage__orbit:active {
+  cursor: grabbing;
+}
+
+.stage__ui {
+  position: absolute;
+  inset: auto 16px 16px;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.stage__ui--top {
+  inset: 16px 16px auto;
+  justify-content: flex-start;
+}
+
+.stage__chip {
+  padding: 6px 10px;
+  border-radius: 2px;
+  background: rgb(0 0 0 / 0.66);
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--color-body);
+}
+
+.stage__chip:empty {
+  display: none;
+}
+
+.stage__key {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 8px;
+  background: var(--color-logo-cyan);
+  vertical-align: middle;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.72);
+  pointer-events: auto;
+}
+
+.segmented button {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 2px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-body);
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--color-ink);
+  color: var(--color-logo-black);
+}
+
+.segmented button:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+.perceive__dim {
+  fill: var(--color-logo-black);
+  opacity: 0.42;
+  transition: opacity 0.5s var(--ease-out-soft);
+}
+
+.perceive__mask {
+  fill: rgb(0 245 255 / 0.28);
+  stroke: var(--color-logo-cyan);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  transition: opacity 0.4s ease;
+}
+
+.perceive__label {
+  transition: opacity 0.4s ease;
+}
+
+.perceive__label rect {
+  fill: var(--color-logo-cyan);
+}
+
+.perceive__label text {
+  fill: var(--color-logo-black);
+  font-family: var(--font-code);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.perceive--camera :is(.perceive__dim, .perceive__mask, .perceive__label) {
+  opacity: 0;
+}
+
+.perceive--draw .perceive__mask {
+  animation: perceive-draw 1.4s var(--ease-out-soft);
+}
+
+.perceive--draw:not(.perceive--camera) .perceive__label {
+  animation: perceive-label 0.5s 1s ease backwards;
+}
+
+@keyframes perceive-draw {
+  0% {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 100;
+    fill-opacity: 0;
+  }
+  70% {
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
+@keyframes perceive-label {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .story {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+    margin-top: 0;
+  }
+
+  .story__step {
+    grid-column: 1 / span 4;
+    grid-row: var(--row);
+    align-content: center;
+    min-height: calc(82vh / var(--page-zoom, 1));
+    padding: 0;
+    opacity: 0.32;
+    transition: opacity 0.5s var(--ease-out-soft);
+  }
+
+  .story__step--active {
+    opacity: 1;
+  }
+
+  /* As tall as the screen under the header, with the picture in its middle */
+  .story__figure {
+    position: sticky;
+    top: var(--header-height);
+    grid-column: 6 / span 7;
+    grid-row: 1 / span 4;
+    align-self: start;
+    align-content: center;
+    height: calc(82vh / var(--page-zoom, 1));
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s var(--ease-out-soft), visibility 0s 0.6s;
+  }
+
+  .story__figure.story__figure--active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.6s var(--ease-out-soft);
+  }
+
+  .stage {
+    max-height: calc(82vh / var(--page-zoom, 1) - var(--header-height) - 40px);
+  }
+}
+
+.built-on {
+  display: grid;
+  gap: 12px;
+  margin-top: clamp(56px, 6vw, 88px);
+  padding-top: 28px;
+  border-top: 1px solid var(--color-line);
+}
+
+.built-on__list {
+  font-family: var(--font-code);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+
+@media (min-width: 1024px) {
+  .built-on {
+    grid-template-columns: 140px minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: 32px;
+  }
+}
+
+/* 3 · Where We Compete (CompetitionTiles.tsx): photos with their text over a dark gradient */
+.photo-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-surface-soft);
+}
+
+.photo-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out-soft);
+}
+
+.photo-tile:hover img {
+  transform: scale(1.03);
+}
+
+.photo-tile__text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 40px);
+  background: linear-gradient(to top, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.75) 40%, transparent 78%);
+}
+
+@media (min-width: 768px) {
+  .photo-tile {
+    aspect-ratio: 1 / 1.08;
+  }
+}
+
+@media (min-width: 1280px) {
+  .photo-tile {
+    aspect-ratio: 1;
+  }
+}
+
+/* 4 · Open source (OpenSource.tsx): the software's four layers, joined by short lines from 640px */
+.layers__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+
+.layers__column {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.layers__name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 24px;
+  margin-bottom: 4px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-logo-black);
+}
+
+.layers__number,
+.layers__count {
+  display: grid;
+  min-width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--color-logo-black);
+  font-family: var(--font-code);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--color-logo-cyan);
+}
+
+.layers__count {
+  margin-left: auto;
+  padding-inline: 6px;
+  border-radius: 2px;
+}
+
+.layers__part {
+  padding: 11px 12px;
+  border: 1px solid var(--color-muted);
+  border-radius: 4px;
+  font-size: var(--fs-sm);
+  line-height: 1.3;
+  color: var(--color-logo-black);
+}
+
+@media (min-width: 640px) {
+  .layers__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .layers__column + .layers__column::before {
+    content: '';
+    position: absolute;
+    top: 57px;
+    left: -18px;
+    width: 16px;
+    height: 1px;
+    background: var(--color-logo-black);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .layers__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .layers__column:nth-child(3)::before {
+    display: none;
+  }
+}
+
+/* 5 · Team (People.tsx): the line naming the supporters */
+.supporters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(56px, 6vw, 88px);
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perceive--draw :is(.perceive__mask, .perceive__label) {
+    animation: none !important;
+  }
+
+  .story__step,
+  .story__figure,
+  .photo-tile img {
+    transition: none !important;
+  }
+}

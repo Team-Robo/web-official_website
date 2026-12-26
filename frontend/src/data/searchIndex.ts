@@ -18,15 +18,18 @@ export type SearchPage = NavLink & { description: string; keywords: string[] }
 // backend, which is only called on the Team page.
 const pageDetails: Record<string, { description: string; keywords: string[] }> = {
   '/': {
-    description: 'About us, our achievements and our approach',
+    description: 'Our robot and our achievements',
     keywords: [
-      'home', 'team robo', 'robo@eee', 'ace', 'assemble compete execute', 'our approach', 'achievements', 'latest results',
-      'about', 'about us', 'origin', 'mission', 'history', 'story', 'founded 2024', 'mlda@eee', 'mlda robo', 'strategic transition',
+      'home', 'team robo', 'robo@eee', 'achievements', 'latest results', 'skills', 'perceive', 'navigate', 'grasp', 'hand over',
       ...benchmarks.map((b) => b.event),
     ],
   },
+  '/about': {
+    description: 'Who we are and how we work',
+    keywords: ['about us', 'origin', 'mission', 'history', 'story', 'founded 2024', 'mlda@eee', 'mlda robo', 'strategic transition', 'ace', 'assemble compete execute', 'our approach'],
+  },
   '/competitions': {
-    description: 'ICRA BARN, RoboCup@Home and our roadmap',
+    description: 'RoboCup@Home, ICRA BARN and our roadmap',
     keywords: ['competition', 'icra', 'ieee', 'barn', 'barn challenge', 'robocup@home', 'robocup', 'results', 'awards', 'milestones', 'roadmap', 'vienna', ...milestones.map((m) => m.title)],
   },
   '/technology': {
@@ -93,7 +96,7 @@ const allWordsMatch = (typed: string[], pageWords: string[]) =>
 // URLs of every searchable page (App.tsx checks every route is in here)
 export const searchablePaths = index.map((entry) => entry.page.href)
 
-// 1. If the query matches page names, only those pages are shown ("home" → Home, "i" → ICRA BARN 2026, 2027).
+// 1. If the query matches page names, only those pages are shown ("home" → Home, "i" → ICRA BARN 2026, 2025, 2024).
 // 2. Otherwise, with 3+ letters, pages whose content keywords match are shown ("jackal" → Technology),
 //    best first: a keyword is exactly the query → a keyword starts with it → the rest; ties keep header order.
 export function searchPages(query: string): SearchPage[] {

@@ -26,6 +26,9 @@ dist-ssr
 # Galaxea R1 source (32 MB of STL), downloaded by hand for yarn build:r1; only the optimised output is committed
 tools/r1-source/
 
+# SO-101 source (16 MB of STL), downloaded by hand, see tools/build-so101-assets.mjs
+tools/so101-source/
+
 # Jackal source STEP (27 MB), downloaded by hand, see tools/build-jackal-assets.mjs
 tools/jackal-source/
 

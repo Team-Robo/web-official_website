@@ -7,9 +7,9 @@ export default function SponsorsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Supporting Excellence"
-        title="Sponsors & Strategic Partners"
-        description="Driving podium performance requires cutting-edge platforms, spatial sensors, and premier simulation architectures. Our industry allies make it happen."
+        eyebrow="Our Supporters"
+        title="Sponsors & Partners"
+        description="The people who give us the space, equipment and support to build robots and take them to competitions."
         titleClassName="max-w-[1100px]"
       />
       <SponsorWall />

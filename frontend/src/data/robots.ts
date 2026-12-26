@@ -1,5 +1,5 @@
 // 3D robot models shown with RobotViewer (Technology page). Each model is one .glb in public/models/, already posed
-// and coloured, built by a script in tools/ (yarn build:r1, yarn build:jackal, yarn build:inhouse): the pose and the colours live there.
+// and coloured, built by a script in tools/ (yarn build:r1, yarn build:jackal, yarn build:inhouse, yarn build:so101): the pose and the colours live there.
 
 export type RobotModel = {
   url: string
@@ -24,4 +24,11 @@ export const clearpathJackal: RobotModel = {
 // The team's own robot, from its SolidWorks assembly (robo_main.STEP, tools/build-inhouse-assets.mjs)
 export const inhouseRobot: RobotModel = {
   url: '/models/inhouse/inhouse.glb',
+}
+
+// SO-101 follower arm, from https://github.com/TheRobotStudio/SO-ARM100 (Simulation/SO101/, commit 141aea7b,
+// Apache-2.0), see tools/build-so101-assets.mjs
+export const so101Arm: RobotModel = {
+  url: '/models/so101/so101.glb',
+  view: { azimuth: -1, elevation: 0.3 },
 }

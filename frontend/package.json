@@ -10,13 +10,13 @@
     "preview": "vite preview",
     "build:r1": "node tools/build-r1-assets.mjs",
     "build:jackal": "node tools/build-jackal-assets.mjs",
+    "build:so101": "node tools/build-so101-assets.mjs",
     "build:inhouse": "node tools/build-inhouse-assets.mjs",
     "render:posters": "node tools/render-posters.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
-    "aos": "^2.3.4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "three": "0.182.0"
@@ -29,7 +29,6 @@
     "@gltf-transform/functions": "^4.5.1",
     "@rolldown/plugin-babel": "^0.2.3",
     "@tailwindcss/vite": "^4.3.3",
-    "@types/aos": "^3.0.8",
     "@types/babel__core": "^7.20.5",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",

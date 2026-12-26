@@ -1,3 +1,4 @@
+import Reveal from '../components/Reveal'
 import PageHero from '../components/PageHero'
 import { platforms } from '../data/site'
 
@@ -25,14 +26,14 @@ export default function TechnologyPage() {
       <PageHero
         eyebrow="The Engineering Pipeline"
         title="Robust Hardware, Intelligent Software"
-        description="Our platforms support autonomous navigation and domestic service robotics. We integrate perception, planning, control and interaction systems, progressing from simulation to full-robot testing."
+        description="The robots we build on, and the software that helps them see, move and lend a hand."
         descriptionClassName="max-w-[640px]"
         titleClassName="max-w-[780px]"
       />
       <section>
-        <div className="page-container grid gap-[24px] py-[64px] md:grid-cols-2 md:py-[96px]">
+        <div className="page-container grid gap-[24px] section-pad md:grid-cols-2">
           {sections.map((section) => (
-            <a key={section.href} href={section.href} className="tech-card" data-aos="fade-up">
+            <Reveal as="a" key={section.href} href={section.href} className="tech-card">
               <p className="eyebrow eyebrow--accent">{section.label}</p>
               <h2 className="display-heading mt-[16px] text-h3">
                 {section.title} <span className="tech-card__arrow" aria-hidden="true">→</span>
@@ -45,7 +46,7 @@ export default function TechnologyPage() {
                   </li>
                 ))}
               </ul>
-            </a>
+            </Reveal>
           ))}
         </div>
       </section>

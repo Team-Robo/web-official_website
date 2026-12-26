@@ -1,7 +1,8 @@
+import Reveal from './Reveal'
 import type { ReactNode } from 'react'
 
 type PageHeroProps = {
-  eyebrow: string
+  eyebrow?: string
   title: string
   description?: ReactNode
   /** Max width of the title — tune it so the title breaks into the same lines as the Figma */
@@ -21,33 +22,33 @@ export default function PageHero({
   title,
   description,
   titleClassName = 'max-w-[880px]',
-  descriptionClassName = 'max-w-[560px]',
+  descriptionClassName = 'max-w-[720px]',
   children,
   image,
 }: PageHeroProps) {
   const text = (
     <>
-      <p className="eyebrow eyebrow--accent">{eyebrow}</p>
+      {eyebrow && <p className="eyebrow eyebrow--accent mb-[20px]">{eyebrow}</p>}
 
-      <h1 className={`display-heading mt-[20px] text-h1 leading-[1.15] ${titleClassName}`}>{title}</h1>
+      <h1 className={`display-heading text-h1 leading-[1.1] ${titleClassName}`}>{title}</h1>
 
-      {description && <p className={`mt-[24px] leading-relaxed text-muted ${descriptionClassName}`}>{description}</p>}
+      {description && <p className={`mt-[24px] lead text-body ${descriptionClassName}`}>{description}</p>}
 
       {children}
     </>
   )
 
-  const spacing = 'pt-[64px] pb-[64px] md:pt-[112px] md:pb-[80px]'
+  const spacing = 'pt-[clamp(56px,7vw,112px)] pb-[clamp(48px,6vw,88px)]'
   if (!image) return <section className={`page-container ${spacing}`}>{text}</section>
 
   return (
     <section
-      className={`page-container ${spacing} grid items-center gap-[48px] lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-[48px] xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-[64px] min-[1440px]:grid-cols-[minmax(0,1fr)_520px] min-[1440px]:gap-[80px]`}
+      className={`page-container ${spacing} grid items-center gap-[48px] lg:grid-cols-2 lg:gap-[64px]`}
     >
       <div className="min-w-0">{text}</div>
-      <div className="hero-media aspect-[4/3] w-full lg:aspect-[520/452] lg:max-w-[520px]" data-aos="fade-left" data-aos-delay="150">
+      <Reveal className="hero-media aspect-[4/3] w-full" delay={150}>
         <img src={image.src} alt={image.alt} />
-      </div>
+      </Reveal>
     </section>
   )
 }

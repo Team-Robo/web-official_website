@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './styles/theme.css';
 @import './styles/components.css' layer(components);
+@import './styles/home.css' layer(components);
 
 /* Expose the CSS tokens from theme.css as Tailwind utilities. Values live in theme.css only. */
 @theme inline {
@@ -65,6 +66,11 @@
     }
   }
 
+  /* A long word never makes its column wider than the screen (it breaks instead), also with the text enlarged */
+  :is(section, .grid, .section-head, .story, .layers__grid, .layers__column, .motto__row, .milestones) > * {
+    min-width: 0;
+  }
+
   ::selection {
     background: var(--color-logo-cyan);
     color: var(--color-logo-black);
@@ -76,18 +82,7 @@
     color: var(--color-body);
     font-family: var(--font-body);
     font-size: var(--fs-base);
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
-  }
-}
-
-/*
- * AOS is off for "reduce motion" visitors (App.tsx) but only un-hides elements that exist when it starts;
- * this keeps anything rendered later (like the Team page cards loaded from the API) visible too.
- * It sits outside the layers so it can override AOS's own CSS, which is unlayered.
- */
-@media (prefers-reduced-motion: reduce) {
-  [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }

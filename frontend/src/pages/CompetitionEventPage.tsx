@@ -1,7 +1,10 @@
+import Reveal from '../components/Reveal'
 import RobotTabs from '../components/competitions/RobotTabs'
+import TrackPhotos from '../components/competitions/TrackPhotos'
+import PhotoCreditLine from '../components/PhotoCreditLine'
 import SocialIcon from '../components/SocialIcon'
 import MemberLinks from '../components/team/MemberLinks'
-import { instagramUrl } from '../data/links'
+import { instagramUrl, youtubeEmbedUrl } from '../data/links'
 import { platforms, softwarePortal, type CompetitionEvent } from '../data/site'
 
 
@@ -9,7 +12,7 @@ type CompetitionEventPageProps = { event: CompetitionEvent }
 
 // Page for one competition from the header dropdown. Shows a "coming soon" placeholder until the page content is
 // written. Otherwise one section per field of the event (see CompetitionEvent in site.ts), in this order: overview
-// with the team photo beside it, Meet Our Robot, video, Team Description Paper, Software Release Portal, Team and Contact. Each is a
+// with the team photo beside it, more photos, Meet Our Robot, video, Team Description Paper, Software Release Portal, Team and Contact. Each is a
 // direct child of <main>, so the sections alternate page colour / grey band automatically.
 export default function CompetitionEventPage({ event }: CompetitionEventPageProps) {
   // Each robot as on the Technology page, with this page's own description when the event gives one
@@ -22,7 +25,7 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
     <>
       {/* Title and overview, with the team photo beside them from lg (like the Home page's hero) */}
       <section
-        className={`page-container grid items-center gap-[48px] py-[72px] md:py-[112px] ${
+        className={`page-container grid items-center gap-[48px] section-pad ${
           event.teamPhoto && !event.comingSoon
             ? 'lg:grid-cols-[minmax(0,1fr)_480px] xl:grid-cols-[minmax(0,1fr)_560px] xl:gap-[64px] min-[1440px]:grid-cols-[minmax(0,1fr)_640px]'
             : ''
@@ -89,18 +92,28 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
 
         {/* The team photo, with no fixed shape: the whole photo shows, at its own proportions */}
         {event.teamPhoto && !event.comingSoon && (
-          <figure className="hero-media w-full" data-aos="fade-left" data-aos-delay="150">
+          <Reveal as="figure" className="hero-media w-full" delay={150}>
             <img src={event.teamPhoto.src} alt={event.teamPhoto.alt} width={event.teamPhoto.width} height={event.teamPhoto.height} />
-          </figure>
+          </Reveal>
         )}
       </section>
 
+      {event.photos && (
+        <section className="page-container section-pad">
+          <h2 className="display-heading text-h2">{event.photos.title}</h2>
+          <Reveal className="mt-[32px] md:mt-[40px]">
+            <TrackPhotos main={event.photos.main} top={event.photos.top} bottom={event.photos.bottom} />
+          </Reveal>
+          {event.photos.credit && <PhotoCreditLine credit={event.photos.credit} />}
+        </section>
+      )}
+
       {robots.length > 0 && (
-        <section className="page-container pt-[64px] md:pt-[96px]">
+        <section className="page-container pt-(--section-space)">
           <h2 className="display-heading text-h2">Meet Our Robots</h2>
           {/* Buttons to switch robot, then the chosen one, then a link to the Technology → Hardware page */}
           <RobotTabs robots={robots} />
-          <div className="flex flex-col items-center gap-[20px] pb-[64px] text-center md:pb-[96px]">
+          <div className="flex flex-col items-center gap-[20px] pb-(--section-space) text-center">
             <p className="max-w-[640px] leading-relaxed text-body md:text-lead">
               Explore more about our robot here
             </p>
@@ -112,12 +125,12 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
       )}
 
       {event.video && (
-        <section className="page-container py-[64px] text-center md:py-[96px]">
+        <section className="page-container section-pad text-center">
           <h2 className="display-heading text-h2">Robot in Action</h2>
           <p className="mx-auto mt-[16px] max-w-[720px] text-lead leading-relaxed text-body md:text-[1.25rem]">{event.video.description}</p>
-          <div className="video-frame mx-auto mt-[32px] md:mt-[48px]" data-aos="fade-up">
+          <div className="video-frame mx-auto mt-[32px] md:mt-[48px]">
             <iframe
-              src={event.video.url}
+              src={youtubeEmbedUrl(event.video.url)}
               title={`${event.name}: robot video`}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
@@ -128,7 +141,7 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
       )}
 
       {event.paper && (
-        <section className="page-container py-[64px] md:py-[96px]">
+        <section className="page-container section-pad">
           <h2 className="display-heading text-h2">Team Description Paper</h2>
           <p className="mt-[16px] max-w-[640px] leading-relaxed text-body">{event.paper.description}</p>
           <div className="mt-[28px] flex flex-wrap items-center gap-[12px]">
@@ -152,7 +165,7 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
       )}
 
       {event.report && (
-        <section className="page-container py-[64px] md:py-[96px]">
+        <section className="page-container section-pad">
           <h2 className="display-heading text-h2">Competition Paper</h2>
           <p className="mt-[16px] max-w-[720px] leading-relaxed text-body md:text-lead">{event.report.description}</p>
           <a href={event.report.url} target="_blank" rel="noreferrer" className="btn btn--primary mt-[28px]">
@@ -162,7 +175,7 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
       )}
 
       {event.softwarePortal && (
-        <section className="page-container py-[64px] md:py-[96px]">
+        <section className="page-container section-pad">
           <h2 className="display-heading text-h2">Software Release Portal</h2>
           <p className="mt-[16px] max-w-[720px] leading-relaxed text-body">{softwarePortal.intro}</p>
           <a href={softwarePortal.url} target="_blank" rel="noreferrer" className="btn btn--primary mt-[28px]">
@@ -172,7 +185,7 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
       )}
 
       {event.contacts && (
-        <section className="page-container py-[64px] md:py-[96px]">
+        <section className="page-container section-pad">
           <h2 className="display-heading text-h2">Team and Contact</h2>
           {/* One group per role (title above), one card per person */}
           <div className="mt-[32px] flex flex-col gap-[36px] md:mt-[40px]">
@@ -181,7 +194,7 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
                 <h3 className="eyebrow eyebrow--accent">{group.title}</h3>
                 <ul className="mt-[14px] grid gap-[16px] md:grid-cols-2 lg:grid-cols-3">
                   {group.people.map((person) => (
-                    <li key={person.name} className="contact-card" data-aos="fade-up">
+                    <Reveal as="li" key={person.name} className="contact-card">
                       <p className="font-display text-h4 font-bold text-ink">{person.name}</p>
                       {person.role && <p className="mt-[2px] text-sm text-muted">{person.role}</p>}
                       {person.email && (
@@ -190,7 +203,7 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
                         </a>
                       )}
                       <MemberLinks member={person} className="mt-[12px] flex gap-[14px]" />
-                    </li>
+                    </Reveal>
                   ))}
                 </ul>
               </div>

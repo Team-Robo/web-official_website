@@ -1,37 +1,45 @@
+import { teamStory } from '../../data/site'
+import PhotoCreditLine from '../PhotoCreditLine'
+import Reveal from '../Reveal'
+
+// The team's story: what we do in large type, then one photo per stage, oldest first (data: teamStory in site.ts)
 export default function Origin() {
   return (
-    // id="about": /about leads here (App.tsx); scroll-mt keeps the heading clear of the sticky header
-    <section id="about" className="scroll-mt-[80px]">
-      <div className="page-container grid items-start gap-[40px] py-[64px] md:py-[96px] lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-[64px] xl:gap-[80px]">
-        <div>
-          <h2 className="font-display text-sm font-bold uppercase text-primary-dark">About Us</h2>
+    <section className="page-container section-pad">
+      <Reveal className="grid gap-[24px] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-[72px]">
+        <h2 className="statement">
+          <span className="block">Build robots.</span> <span className="block">Learn together.</span>
+        </h2>
+        <p className="lead text-body">
+          We make robots that work in the real world, and pick up the skills by designing, testing and fixing them
+          ourselves.
+        </p>
+      </Reveal>
 
-          <div className="mt-[24px] flex max-w-[720px] flex-col gap-[24px] text-lead leading-relaxed text-body">
-            <p>
-              Team Robo@EEE brings together NTU students to develop autonomous robots through hands-on engineering
-              and international competition.
-            </p>
-            <p>
-              Founded in 2024 under MLDA@EEE, the team began with the ICRA BARN Challenge and expanded into an
-              independent team within NTU EEE in 2026. Our work now covers autonomous navigation, perception,
-              control, mobile manipulation and human–robot interaction.
-            </p>
-            <p>
-              Our mission is to build reliable robotic systems and develop students’ engineering skills through
-              practical research, integration and testing.
-            </p>
-          </div>
-        </div>
-
-        <aside className="info-card p-[24px] md:p-[28px]" data-aos="fade-left" data-aos-delay="150">
-          <p className="eyebrow eyebrow--accent">Strategic Transition</p>
-          <h3 className="display-heading mt-[12px] text-[0.875rem] sm:text-[0.9375rem]">MLDA Robo → Team Robo@EEE</h3>
-          <p className="mt-[16px] text-sm leading-relaxed text-muted">
-            Direct research laboratory access, dedicated academic mentoring from EEE faculty, and
-            long-term equipment acquisition channels essential to compete at top international standards.
-          </p>
-        </aside>
-      </div>
+      <ol className="mt-[48px] grid gap-[48px] sm:grid-cols-3 sm:gap-[20px] md:mt-[72px] lg:gap-[32px]">
+        {teamStory.map((stage, index) => (
+          <Reveal as="li" key={stage.year} delay={index * 100}>
+            <div className="media-tile aspect-[14/9]">
+              <img src={stage.photo.src} alt={stage.photo.alt} style={{ objectPosition: stage.photo.position }} />
+            </div>
+            <p className="eyebrow eyebrow--accent mt-[20px] md:mt-[24px]">{stage.year}</p>
+            <h3 className="display-heading mt-[8px] text-h4 sm:max-lg:text-base">
+              {stage.href ? (
+                <a href={stage.href} className="tap-link group transition-colors hover:text-primary-dark">
+                  {stage.title}{' '}
+                  <span aria-hidden="true" className="inline-block text-primary-dark transition-transform group-hover:translate-x-[4px]">
+                    →
+                  </span>
+                </a>
+              ) : (
+                stage.title
+              )}
+            </h3>
+            <p className="mt-[10px] max-w-[44ch] leading-relaxed text-body sm:max-lg:text-sm">{stage.text}</p>
+            {stage.photo.credit && <PhotoCreditLine credit={stage.photo.credit} />}
+          </Reveal>
+        ))}
+      </ol>
     </section>
   )
 }

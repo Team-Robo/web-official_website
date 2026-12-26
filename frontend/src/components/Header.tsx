@@ -14,6 +14,10 @@ function Chevron() {
   )
 }
 
+// Join Us is a button on the right instead of a link in the row (the mobile menu lists it with the others)
+const joinLink = navLinks.find((link) => link.href === '/join')
+const barLinks = navLinks.filter((link) => link !== joinLink)
+
 export default function Header({ currentPath = '/' }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -34,16 +38,16 @@ export default function Header({ currentPath = '/' }: HeaderProps) {
 
   return (
     <header className="site-header">
-      <div className="page-container flex items-center justify-between py-[10px]">
+      <div className="page-container flex h-[64px] items-center justify-between">
         <a href="/" className="flex items-center gap-[12px]">
           {/* Logo artwork cropped from its black square — on the black header it shows at full size */}
-          <img src={logoMark} alt="Robo@EEE logo" className="h-[44px] w-auto sm:h-[56px]" />
+          <img src={logoMark} alt="Robo@EEE logo" className="h-[40px] w-auto" />
           <span className="display-heading text-[16px] whitespace-nowrap text-white lg:hidden xl:inline">TEAM ROBO</span>
         </a>
 
         {/* The links only fit from lg (with the TEAM ROBO wordmark hidden until xl); below lg the hamburger menu is used */}
         <nav aria-label="Main" className="hidden items-center gap-[16px] lg:mx-[24px] lg:flex xl:gap-[24px]">
-          {navLinks.map((link) =>
+          {barLinks.map((link) =>
             link.children ? (
               // Dropdown opens on hover or keyboard focus; the link itself still goes to the section page
               <div key={link.href} className="nav-dropdown">
@@ -75,6 +79,12 @@ export default function Header({ currentPath = '/' }: HeaderProps) {
           {/* Icon that opens into a search box; its full width is reserved so the links never shift.
               Phones get a full search box inside the menu instead (see below) */}
           <SearchBox collapsible className="hidden w-[240px] sm:flex lg:w-[160px] min-[1440px]:w-[220px]" />
+
+          {joinLink && (
+            <a href={joinLink.href} className="btn btn--primary btn--small hidden sm:inline-flex" aria-current={isCurrent(joinLink.href) ? 'page' : undefined}>
+              {joinLink.label}
+            </a>
+          )}
 
           <button
             type="button"
