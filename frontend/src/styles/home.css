@@ -42,10 +42,26 @@
 }
 
 .film-hero__title {
-  max-width: 15ch;
-  font-size: var(--fs-hero);
+  max-width: 20ch;
+  font-size: min(var(--fs-hero), 9.2vw); /* The longest word still fits on the narrowest phones */
   line-height: 1.05;
   text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.film-hero__next {
+  color: var(--color-muted);
+  font-size: 14px;
+  transition: color 0.2s;
+}
+
+.film-hero__next:hover {
+  color: var(--color-ink);
+}
+
+.film-hero__next:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
 }
 
 .film-hero__track {

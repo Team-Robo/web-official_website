@@ -5,8 +5,8 @@ export const memberCount = 32
 
 export const hero = {
   eyebrow: 'Team Robo@EEE · NTU Singapore',
-  title: 'Robots that help at home',
-  lead: 'NTU’s student robotics team, competing at RoboCup@Home 2027.',
+  title: 'Robots that understand the physical world',
+  lead: 'We are NTU students working on embodied AI: robots that perceive the space around them, reason about it, and act reliably when conditions change.',
 }
 
 // The four shots of assets/home/film.mp4: where each ends (seconds), its caption, and how much the footage was sped up

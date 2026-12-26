@@ -113,13 +113,16 @@ export default function FilmHero() {
         <h1 className="display-heading film-hero__title">{hero.title}</h1>
         <p className="lead">{hero.lead}</p>
         <div className="actions mt-[8px] justify-center">
-          <a href="/competitions/robocup-home-2027" className="btn btn--primary">
-            RoboCup@Home 2027
+          <a href="/technology" className="btn btn--primary">
+            Explore Our Technology
           </a>
           <a href="/team" className="arrow-link">
             Meet the Team <span aria-hidden="true">→</span>
           </a>
         </div>
+        <a href="/competitions/robocup-home-2027" className="film-hero__next">
+          Next test: RoboCup@Home 2027 <span aria-hidden="true">→</span>
+        </a>
       </div>
 
       <div ref={trackRef} className="film-hero__track">

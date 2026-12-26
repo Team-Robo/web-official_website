@@ -18,9 +18,9 @@ export type SearchPage = NavLink & { description: string; keywords: string[] }
 // backend, which is only called on the Team page.
 const pageDetails: Record<string, { description: string; keywords: string[] }> = {
   '/': {
-    description: 'Our robot and our achievements',
+    description: 'Our mission, robot and achievements',
     keywords: [
-      'home', 'team robo', 'robo@eee', 'achievements', 'latest results', 'skills', 'perceive', 'navigate', 'grasp', 'hand over',
+      'home', 'team robo', 'robo@eee', 'mission', 'embodied ai', 'spatial intelligence', 'physical reasoning', 'achievements', 'latest results', 'skills', 'perceive', 'navigate', 'grasp', 'hand over',
       ...benchmarks.map((b) => b.event),
     ],
   },
