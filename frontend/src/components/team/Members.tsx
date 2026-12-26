@@ -8,10 +8,10 @@ import MemberCard from './MemberCard'
 const noChanges = () => () => {}
 const useAddress = () => new URLSearchParams(useSyncExternalStore(noChanges, () => window.location.search, () => ''))
 
-type PeopleProps = { team: TeamMembers; people: TeamMember[]; yearHasMembers: boolean; year: string }
+type PeopleProps = { team: TeamMembers; people: TeamMember[]; yearHasMembers: boolean; year: string; shown: boolean }
 
 // The people of one department, or what to show while they load
-function People({ team, people, yearHasMembers, year }: PeopleProps) {
+function People({ team, people, yearHasMembers, year, shown }: PeopleProps) {
   if (team.status === 'loading')
     return (
       <div aria-busy="true">
@@ -46,8 +46,8 @@ function People({ team, people, yearHasMembers, year }: PeopleProps) {
 
   return (
     <ul className="member-grid">
-      {people.map((person) => (
-        <MemberCard key={person._id} person={person} />
+      {people.map((person, index) => (
+        <MemberCard key={person._id} person={person} first={shown && index < 4} />
       ))}
     </ul>
   )
@@ -139,7 +139,7 @@ export default function Members({ team }: { team: TeamMembers }) {
         <div key={`${year}-${d.id}`} id={`department-panel-${d.id}`} role="tabpanel" aria-labelledby={`department-tab-${d.id}`} hidden={d.id !== department.id} className="department-panel">
           <h2 className="display-heading text-h2">{d.name}</h2>
           <p className="lead mt-[12px]">{d.description}</p>
-          <People team={team} people={members.filter((member) => member.year === year && member.department === d.id)} yearHasMembers={members.some((member) => member.year === year)} year={year} />
+          <People team={team} people={members.filter((member) => member.year === year && member.department === d.id)} yearHasMembers={members.some((member) => member.year === year)} year={year} shown={d.id === department.id} />
         </div>
       ))}
     </section>

@@ -6,8 +6,8 @@ import MemberLinks from './MemberLinks'
 // Photos are cropped to a 4:5 frame around the face, so full-body and landscape photos match the headshots.
 // PHOTO_SIZES is the width of a card at each screen size (.member-grid in components.css): keep the two in step.
 const PHOTO_CROP: ImageCrop = { mode: 'thumb', gravity: 'face', aspectRatio: '4:5', zoom: 0.6 }
-const PHOTO_WIDTHS = [240, 480, 720, 960]
-const PHOTO_SIZES = '(min-width: 1024px) 300px, (min-width: 640px) 33vw, (min-width: 340px) 50vw, 100vw'
+const PHOTO_WIDTHS = [240, 360, 480, 720, 960]
+const PHOTO_SIZES = '(min-width: 1024px) 300px, (min-width: 640px) 33vw, (min-width: 340px) calc(50vw - 24px), 100vw'
 
 // "Asst. Prof. Yoonchang Sung" → YS, "Lin Xin Ying (Sherry)" → LX
 const initialsOf = (name: string) =>
@@ -20,7 +20,8 @@ const initialsOf = (name: string) =>
     .join('')
 
 // One person: photo, name, role and links. Their initials stand in when there is no photo or it can't be loaded.
-export default function MemberCard({ person }: { person: TeamMember }) {
+// `first`: in the row on screen when the page opens, so the photo loads at once instead of waiting for the layout.
+export default function MemberCard({ person, first = false }: { person: TeamMember; first?: boolean }) {
   const [failed, setFailed] = useState(false)
 
   return (
@@ -34,7 +35,8 @@ export default function MemberCard({ person }: { person: TeamMember }) {
             width={240}
             height={300}
             alt={person.name}
-            loading="lazy"
+            loading={first ? 'eager' : 'lazy'}
+            fetchPriority={first ? 'high' : 'auto'}
             decoding="async"
             onError={() => setFailed(true)}
           />

@@ -6,6 +6,9 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ],
   "redirects": [
     { "source": "/news", "destination": "/blog", "permanent": true },
     { "source": "/competitions/icra-barn-2027", "destination": "/competitions", "permanent": false }

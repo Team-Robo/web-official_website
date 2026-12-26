@@ -28,7 +28,7 @@ The Team page loads its members from the backend API (`../backend`), so start th
 | [React Compiler](https://react.dev/learn/react-compiler) | 1 | Automatic memoization, via `@rolldown/plugin-babel` |
 | [Tailwind CSS](https://tailwindcss.com) | 4 | Utility classes for layout and spacing, via `@tailwindcss/vite` |
 | [ESLint](https://eslint.org) | 10 | Linting, with React Hooks and React Refresh rules |
-| Google Fonts | — | Unbounded, Geist, Geist Mono (loaded in `index.html`) |
+| Google Fonts | — | Unbounded, Geist, Geist Mono (our own copies, `src/styles/fonts.css`) |
 
 There is no router library. `src/routes.ts` maps each path to its page, and nav links are plain `<a href>`, so each click is a full page load.
 
@@ -52,10 +52,11 @@ To add a technical guide, add an entry to `src/data/guides.ts` instead of steps 
 
 ```
 Robo@EEE-web/
-├── index.html              # HTML shell, Google Fonts, favicon
+├── index.html              # HTML shell, favicon
 ├── vite.config.ts          # Vite plugins: React, React Compiler, Tailwind
 ├── public/
-│   ├── logo.jpg            # favicon
+│   ├── favicon.jpg         # favicon (small copy of the logo)
+│   ├── logo.jpg            # Full-size logo, for search engines
 │   ├── share.jpg           # picture shown when a page is shared (1200 × 630)
 │   └── robots.txt          # which crawlers may read the site (all of them)
 └── src/
@@ -65,6 +66,7 @@ Robo@EEE-web/
     ├── entry-server.tsx    # Draws the pages during the build
     ├── index.css           # Tailwind import + maps CSS tokens to Tailwind classes
     ├── styles/
+    │   ├── fonts.css       # The font files (src/assets/fonts/)
     │   ├── theme.css       # Design tokens: colours, fonts, font sizes, layout sizes
     │   └── components.css  # Custom CSS classes too complex for inline Tailwind
     ├── data/
@@ -99,7 +101,7 @@ Robo@EEE-web/
     │   ├── join/           # ApplyCta, Faq
     │   └── news/           # Stories, InstagramFeed
     └── assets/
-        ├── logo.jpg        # Full logo (footer, favicon)
+        ├── logo.jpg        # Small copy of the logo (footer)
         ├── logo-mark.webp  # Logo artwork on a transparent background — used on the see-through header
         └── <page>/         # Demo images, one folder per page, named by position (see "Images")
 ```
