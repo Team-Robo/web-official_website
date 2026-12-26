@@ -80,7 +80,7 @@ Robo@EEE-web/
     │   └── news/           # Stories, InstagramFeed
     └── assets/
         ├── logo.jpg        # Full logo (footer, favicon)
-        ├── logo-mark.webp  # Logo artwork cropped from its black square — used on the black header
+        ├── logo-mark.webp  # Logo artwork on a transparent background — used on the see-through header
         └── <page>/         # Demo images, one folder per page, named by position (see "Images")
 ```
 

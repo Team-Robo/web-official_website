@@ -40,7 +40,7 @@ export default function Header({ currentPath = '/' }: HeaderProps) {
     <header className="site-header">
       <div className="page-container flex h-[64px] items-center justify-between">
         <a href="/" className="flex items-center gap-[12px]">
-          {/* Logo artwork cropped from its black square — on the black header it shows at full size */}
+          {/* Logo artwork on a transparent background, since the page shows through the header */}
           <img src={logoMark} alt="Robo@EEE logo" className="h-[40px] w-auto" />
           <span className="display-heading text-[16px] whitespace-nowrap text-white lg:hidden xl:inline">TEAM ROBO</span>
         </a>
