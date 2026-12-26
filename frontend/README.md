@@ -75,9 +75,9 @@ Robo@EEE-web/
     │   ├── technology/     # Deployments
     │   ├── team/           # Members (year list + department tabs, advisors included + member cards)
     │   ├── robot/          # RobotViewer (3D model with poster fallback), RobotViewerCanvas (three.js, own chunk)
-    │   ├── sponsors/       # CorePartners, SponsorWall, PartnerCard, PartnerCta
+    │   ├── sponsors/       # Supporters, PartnerCard, PartnerCta
     │   ├── join/           # ApplyCta, Faq
-    │   └── news/           # NewsGrid
+    │   └── news/           # Stories, InstagramFeed
     └── assets/
         ├── logo.jpg        # Full logo (footer, favicon)
         ├── logo-mark.webp  # Logo artwork cropped from its black square — used on the black header
@@ -205,8 +205,8 @@ Most page text lives in `src/data/site.ts`:
 - `platforms` — robot deployments (Technology → Hardware, incl. `label` and `specs`)
 - `teamDepartments` — Team page department tabs (Leads, Software, Hardware, …, Members, Advisors): name + one-line description. `academicYears` — the row of years and which tabs each year has (earlier years: Leads, Members, Advisors). The people are in the database (see "Team members")
 - `applyUrl`, `faqs` — Join Us page
-- `newsPosts` — News page, newest first (photos: `post-N` by position); optional `href` for Read More (defaults to Instagram)
-- `corePartners` (the "Collaborations" cards; logos: `partner-N` by position, `mark` shows if there's no logo; optional `href` makes the logo and name links), `sponsors` (logos: `sponsor-N` by position; optional `href` makes the card a link) — Sponsors page (the buttons email the team, `teamEmail` in `links.ts`)
+- `stories` — Blog page: the first is shown large, the others in a row under it; each links to a page of the site (`photo` is imported at the top of the file)
+- `corePartners` (the "Collaboration" tiles; logos: `partner-N` by position, `mark` shows if there's no logo; optional `href` makes the logo and name links), `sponsors` (logos: `sponsor-N` by position; optional `href` makes the card a link) — Sponsors page (the buttons email the team, `teamEmail` in `links.ts`)
 - `robocupChallenges` — the RoboCup@Home challenges under its photos on Competitions
 - `milestones` — Competitions roadmap
 - `teamStory` — About page, one photo per stage, oldest first
@@ -252,16 +252,18 @@ Each page has its own folder in `src/assets/`, and every file is named after **w
 | | `track-1-right-top.webp` | Track 02, small photo top right |
 | | `track-1-right-bottom.webp` | Track 02, small photo bottom right |
 | | `r1-holds-apple.webp` | Track 01 (RoboCup@Home), large photo on the left (still from the Home page film) |
-| | `barn-2026-stage.webp` | Not used at the moment (close crop of `icra-barn-2026-team.webp`) |
+| | `barn-2026-stage.webp` | Blog page, Vienna story (close crop of `icra-barn-2026-team.webp`) |
 | | `r1-takes-bag.webp`, `r1-meets-guest.webp` | Track 01, small photos (stills from the Home page film) |
 | | `barn-2024-*.webp`, `icra-barn-2024-team.webp` | ICRA BARN 2024 page and the About page's 2024 photo. By [Than Duc Huy](https://than-duc-huy.github.io/posts/mlda-robo/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), some cropped: **keep the credit** (`barn2024Credit` in `site.ts`) |
 | `team/` | `default-avatar.webp` | Not used at the moment: members without a photo show their initials (real photos are on Cloudinary) |
 | | `workshop.webp` | Join Us page, right of the title |
-| `news/` | `post-1.webp` … `post-6.webp` | News cards in reading order, same order as `newsPosts` in `site.ts` |
+| `about/` | `inhouse-robot.webp` | About page, 2026 picture (render of the in-house robot) |
+| `news/` | `r1-sets-off.webp` | Blog, lead story (frame of the qualification video footage) |
+| | `inhouse-line.webp` | Blog, in-house robot story (line render of the CAD model) |
 | `sponsors/` | `sponsor-1.webp`, `sponsor-2.webp`, … | Sponsor logos in card order, same order as `sponsors` in `site.ts` (real logos, not demo) |
 | | `partner-1.webp`, `partner-2.webp`, … | Collaboration logos (MLDA@EEE, Garage@EEE) in card order, same order as `corePartners` in `site.ts`; shown square, so use square images |
 
-- For news posts, sponsors and collaborations, the image is picked by the card's position, so **if you reorder or add entries in `site.ts`, rename the images to match**. For example, a 7th news post needs `post-7.webp`.
+- For sponsors and collaborations, the logo is picked by position, so **if you reorder or add entries in `site.ts`, rename the images to match**. For example, a 3rd sponsor needs `sponsor-3.webp`.
 - Prefer **WebP** for photos. The hero photo went from 1.53 MB (PNG) to 108 KB (WebP) with no visible loss.
 - Photos fill their frame with `object-fit: cover`, so any aspect ratio works. The edges may be cropped.
 

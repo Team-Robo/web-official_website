@@ -51,16 +51,14 @@ export default function InstagramFeed() {
   return (
     <section className="page-container section-pad">
       {/* Always shown, so the section isn't empty while the widget loads (or if it can't load) */}
-      <div className="section-head mb-[32px] md:mb-[40px]">
-        <h2 className="display-heading text-h2">Don&rsquo;t Miss Our Latest Events</h2>
-        <p className="lead text-body">
-          Competition runs, workshops and behind-the-scenes moments from the lab, posted first on Instagram.
-        </p>
-        <div className="actions mt-[8px]">
-          <a href={instagramUrl} target="_blank" rel="noreferrer" className="btn btn--primary">
-            Follow @robo_at_eee
-          </a>
+      <div className="mb-[32px] flex flex-col items-start gap-[24px] md:mb-[56px] md:flex-row md:items-end md:justify-between">
+        <div className="section-head">
+          <h2 className="display-heading text-h2">From the Lab</h2>
+          <p className="lead text-body">Competition runs, workshops and behind-the-scenes moments, posted first on Instagram.</p>
         </div>
+        <a href={instagramUrl} target="_blank" rel="noreferrer" className="btn btn--primary shrink-0">
+          Follow @robo_at_eee
+        </a>
       </div>
       <div ref={hostRef} />
     </section>

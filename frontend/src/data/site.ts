@@ -5,7 +5,11 @@ import barn2024Organisers from '../assets/competitions/barn-2024-organisers.webp
 import barn2024TeamPhoto from '../assets/competitions/icra-barn-2024-team.webp'
 import barn2026TeamPhoto from '../assets/competitions/icra-barn-2026-team.webp'
 import robocupTeamPhoto from '../assets/competitions/robocup-home-team.webp'
+import inhouseRobotRender from '../assets/about/inhouse-robot.webp'
+import barn2026Stage from '../assets/competitions/barn-2026-stage.webp'
 import applePhoto from '../assets/home/r1-apple.webp'
+import inhouseLinePhoto from '../assets/news/inhouse-line.webp'
+import setsOffPhoto from '../assets/news/r1-sets-off.webp'
 import {
   barnChallengeUrl,
   barnPaperUrl,
@@ -413,7 +417,7 @@ export const teamStory: StoryStage[] = [
     year: '2026',
     title: 'Team Robo@EEE',
     text: 'We became our own team in NTU EEE, with our own lab access, faculty mentors and long-term equipment support.',
-    photo: { src: robocupTeamPhoto, alt: 'Team Robo members around their Galaxea R1 robot in the lab' },
+    photo: { src: inhouseRobotRender, alt: '3D render of the robot the team is designing and building itself' },
   },
   {
     year: '2027',
@@ -573,52 +577,41 @@ export const faqs: Faq[] = [
   },
 ]
 
-// News page — newest first. Card images come from src/assets/news/ by position (post-1 = first card, …).
-// `href` is where "Read More" goes; posts without one link to the team Instagram, where updates are published.
-export type NewsPost = {
-  date: string
-  readTime: string
+// Blog page — the first story is shown large, the others in a row under it. Each one opens a page of this site (`link` is
+// the text of that link). `position` picks the part of the photo that stays in view when it is cropped.
+export type Story = {
+  label: string
   title: string
-  summary: string
-  href?: string
+  text: string
+  href: string
+  link: string
+  photo: { src: string; alt: string; position?: string }
 }
 
-export const newsPosts: NewsPost[] = [
+export const stories: Story[] = [
   {
-    date: 'Feb 12, 2026',
-    readTime: '3 min read',
-    title: '🥇 1st Place Dynamic Sim - ICRA BARN 2026',
-    summary: 'Team Robo scores record path navigation metrics under dynamic cluttered virtual simulation models.',
+    label: 'RoboCup@Home · June 2027',
+    title: 'We’re Going to RoboCup@Home',
+    text: 'Our first RoboCup, in Nuremberg, with a robot that helps around the house.',
+    href: '/competitions/robocup-home-2027',
+    link: 'See the competition',
+    photo: { src: setsOffPhoto, alt: 'Our Galaxea R1 robot setting off from the doorway of the lab', position: '50% 60%' },
   },
   {
-    date: 'Jan 28, 2026',
-    readTime: '2 min read',
-    title: 'Team Robo Officially Launches Under EEE',
-    summary: 'Undergraduate Initiative officially rebranded from MLDA@EEE to Team Robo NTU with direct university resource allocation.',
+    label: 'ICRA BARN · June 2026',
+    title: 'Third in Vienna',
+    text: 'Competing as MLDA Robo, we placed third in the physical finals of the BARN Challenge.',
+    href: '/competitions/icra-barn-2026',
+    link: 'See the results',
+    photo: { src: barn2026Stage, alt: 'The MLDA Robo team on stage at the ICRA 2026 award ceremony in Vienna' },
   },
   {
-    date: 'Dec 14, 2025',
-    readTime: '4 min read',
-    title: 'RoboCup@Home Expansion Announced',
-    summary: "Academic integration of Prof. Ziwei Wang's Galaxea R1 platform accelerates service manipulation benchmarks.",
-  },
-  {
-    date: 'Nov 10, 2025',
-    readTime: '2 min read',
-    title: 'Semester 1 Recruitment Now Open',
-    summary: 'Looking for ROS2 stack operators, embedded developers, business organisers, and creative layout editors.',
-  },
-  {
-    date: 'Oct 02, 2025',
-    readTime: '3 min read',
-    title: 'ICRA 2025 Competition Recap',
-    summary: 'Detailed report on obstacle path navigation results inside dense dynamic physically unmapped physical models.',
-  },
-  {
-    date: 'Aug 18, 2025',
-    readTime: '2 min read',
-    title: 'Workshop: Intro to ROS2 Navigation',
-    summary: 'Students complete turtlesim by working with TF frames, ros2 nodes, etc.',
+    label: 'In-house robot',
+    title: 'We’re Building Our Own',
+    text: 'Two arms on a lifting body, on wheels that can move in any direction. Designed by our own members.',
+    href: '/technology/hardware',
+    link: 'See it in 3D',
+    photo: { src: inhouseLinePhoto, alt: 'Line drawing of the head, shoulders and arms of our in-house robot' },
   },
 ]
 

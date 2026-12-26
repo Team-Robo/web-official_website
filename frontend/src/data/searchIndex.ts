@@ -4,7 +4,7 @@ import {
   teamDepartments,
   milestones,
   navLinks,
-  newsPosts,
+  stories,
   platforms,
   publications,
   sponsors,
@@ -53,7 +53,7 @@ const pageDetails: Record<string, { description: string; keywords: string[] }> =
     keywords: ['our team', 'members', 'people', 'who we are', 'advisors', 'faculty', 'professor', 'student advisors', 'leads', ...teamDepartments.map((d) => d.name)],
   },
   '/sponsors': {
-    description: 'Collaborations, sponsors and partnering with us',
+    description: 'Who supports us, and how to partner with us',
     keywords: ['sponsor', 'partners', 'collaborations', 'collaboration', 'partnership', 'partner with us', 'sponsorship deck', 'supporters', ...corePartners.map((p) => p.name), ...sponsors.map((s) => s.name)],
   },
   '/join': {
@@ -61,8 +61,8 @@ const pageDetails: Record<string, { description: string; keywords: string[] }> =
     keywords: ['join', 'apply', 'application', 'recruitment', 'recruiting', 'sign up', 'faq', 'questions', 'selection process', 'interview', 'contact'],
   },
   '/blog': {
-    description: 'Updates, results and workshops',
-    keywords: ['updates', 'blog', 'news', 'articles', 'posts', 'archives', 'the dispatch', ...newsPosts.map((p) => p.title)],
+    description: 'Our stories and Instagram updates',
+    keywords: ['updates', 'blog', 'news', 'articles', 'posts', 'stories', 'instagram', ...stories.map((s) => s.title)],
   },
 }
 
