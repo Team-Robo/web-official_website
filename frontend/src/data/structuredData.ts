@@ -52,11 +52,11 @@ function breadcrumbs(path: string): Node {
 function extras(path: string): Node[] {
   if (path === '/publications')
     return publications.map((paper) => ({
-      '@type': 'ScholarlyArticle',
+      '@type': paper.schemaType ?? 'ScholarlyArticle',
       headline: paper.title,
       author: paper.authors.map((name) => ({ '@type': 'Person', name })),
       datePublished: String(paper.year),
-      url: paper.links[0].href,
+      url: absolute(paper.links[0].href),
       sameAs: paper.links.find((link) => link.label === 'DOI')?.href,
     }))
 

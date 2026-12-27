@@ -4,7 +4,7 @@ import handoverPhoto from '../assets/home/handover.webp'
 import graspingPipeline from '../assets/blog/grasping-pipeline.webp'
 import cabinetView from '../assets/blog/robocup-cabinet.webp'
 import semanticMap from '../assets/blog/robocup-semantic-map.webp'
-import { barnPaperUrl, barnResultsUrl, githubRepo } from './links'
+import { barnPaperUrl, barnResultsUrl, githubRepo, robocupHomePaperUrl } from './links'
 
 export const blogPaths = {
   navigation: '/blog/autonomous-navigation',
@@ -36,7 +36,7 @@ export type BlogPost = {
   seo: { title: string; description: string }
 }
 
-const teamPaper = { label: 'Team Robo@EEE’s RoboCup@Home 2027 Team Description Paper (PDF)', href: '/papers/teamrobontu_robocup_home2027.pdf' }
+const teamPaper = { label: 'Team Robo@EEE’s RoboCup@Home 2027 Team Description Paper (PDF)', href: robocupHomePaperUrl }
 
 export const blogPosts: BlogPost[] = [
   {

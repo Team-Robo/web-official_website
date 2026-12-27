@@ -57,8 +57,8 @@ const pageDetails: Record<string, { description: string; keywords: string[] }> =
     keywords: ['robocup@home', 'service robot', 'behaviour tree', 'behavior tree', 'speech', 'whisper', 'nav2', 'person tracking', 'seat detection', 'cabinet', 'system', 'apple handover'],
   },
   '/publications': {
-    description: 'Papers about our BARN Challenge work',
-    keywords: ['publications', 'papers', 'research', 'articles', 'paper', 'report', 'ieee robotics & automation magazine', 'barn', ...publications.map((p) => p.title)],
+    description: 'RoboCup@Home and BARN Challenge papers',
+    keywords: ['publications', 'papers', 'research', 'articles', 'paper', 'report', 'ieee robotics & automation magazine', 'barn', 'robocup@home', 'tdp', ...publications.map((p) => p.title)],
   },
   '/team': {
     description: 'Active members and advisors',

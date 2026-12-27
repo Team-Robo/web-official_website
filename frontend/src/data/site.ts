@@ -18,6 +18,7 @@ import {
   instagramUrl,
   linkedinUrl,
   mailTeam,
+  robocupHomePaperUrl,
   softwarePortalUrl,
   softwareRepositoriesUrl,
   teamEmail,
@@ -141,7 +142,7 @@ export const competitionEvents: CompetitionEvent[] = [
     },
     paper: {
       label: 'Team Description Paper 2027',
-      url: '/papers/teamrobontu_robocup_home2027.pdf',
+      url: robocupHomePaperUrl,
       description:
         'Read about our robot’s design, how its hardware and software work together, and the research behind our RoboCup@Home entry.',
     },
@@ -675,11 +676,32 @@ export type Publication = {
   title: string
   authors: string[]
   venue: string
+  schemaType?: 'TechArticle'
   summary: string
   links: { label: string; href: string }[]
 }
 
 export const publications: Publication[] = [
+  {
+    year: 2026,
+    title: 'Robo@EEE 2027 Team Description Paper',
+    authors: [
+      'Aaron Wei Ren Ong', 'Ambrose Wye Yang Chan', 'Aqid Rafiuddin Bin Zainuddin', 'Bridget Min Qi Wu',
+      'Cheng Yee Yu', 'Dun Yan Ong', 'Frentzen Ziheng Seow', 'Hoang Quan Pham', 'Hong Son Nguyen',
+      'Ignatius Wei Zhi Tan', 'Jahnvi Santhosh Kumar', 'Jason Wai Hao Yee', 'Jeana Wen Xiu Wong',
+      'Jin Hern Tan', 'Jing En Wong', 'Jing Yang Koh', 'Kah Lok Wong', 'Khiem Nguyen', 'Le Anh Duc Vu',
+      'Ming Jie Hu', 'Muhammad Hasnaat Islam', 'Nevan Singh', 'Pei Wen Tang', 'Quang Minh Pham',
+      'Rasyidan Naja Asardi', 'Ricky Darmawan', 'Sean Juin En Loh', 'Shenghai Yuan', 'Thanh Duy Nguyen',
+      'Tiffany Ming Ern Cheng', 'Ting-Ju Chen', 'Wei Hang Tan', 'Wei Sheng Mak', 'Xin Yi Wong',
+      'Xin Ying (Sherry) Lin', 'Yinghua Wei', 'Yinuo Qu', 'Yoonchang Sung', 'Yuyuan Wang',
+      'Zi Yang Chua', 'Zihan Zhou', 'Ziwei Wang',
+    ],
+    venue: 'RoboCup@Home 2027 · Open Platform League',
+    schemaType: 'TechArticle',
+    summary:
+      'Describes how our Galaxea R1 coordinates tasks with ROS 2 behaviour trees, estimates shelf space and plans grasps using a wrist camera.',
+    links: [{ label: 'PDF', href: robocupHomePaperUrl }],
+  },
   {
     year: 2026,
     title: 'Autonomous Ground Navigation in Highly Constrained Spaces: Lessons Learned from the Fifth BARN Challenge at ICRA 2026',

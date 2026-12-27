@@ -18,6 +18,8 @@ export const softwarePortalUrl = 'https://team-robo.github.io/web-software_relea
 // Its full list of repositories, grouped by area
 export const softwareRepositoriesUrl = `${softwarePortalUrl}projects/`
 
+export const robocupHomePaperUrl = '/papers/teamrobontu_robocup_home2027.pdf'
+
 // A new email to the team, with the subject filled in
 export const mailTeam = (subject: string) => `mailto:${teamEmail}?subject=${encodeURIComponent(subject)}`
 

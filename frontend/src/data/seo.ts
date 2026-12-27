@@ -43,7 +43,7 @@ export const pageSeo: Record<string, PageSeo> = {
   '/publications': {
     title: 'Robotics Publications | Team Robo@EEE, NTU',
     description:
-      'Papers covering Team Robo@EEE’s work: the ICRA BARN Challenge reports on our 2024 and 2026 navigation systems, with PDFs and code.',
+      'Read Team Robo@EEE’s RoboCup@Home 2027 Team Description Paper and BARN Challenge reports on autonomous navigation.',
   },
   '/team': {
     title: 'Our Team: Students and Faculty Advisors | Team Robo@EEE',
