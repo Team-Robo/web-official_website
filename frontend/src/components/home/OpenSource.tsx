@@ -2,19 +2,19 @@ import { barnRepositories, repositoryCount, softwareLayers } from '../../data/ho
 import { softwarePaths } from '../../data/software'
 import Reveal from '../Reveal'
 
-// The one light section of the page: the team's public code, and how it fits together
+// The team's public code, and how its four layers fit together
 export default function OpenSource() {
   return (
-    <section className="home-section home-section--light">
+    <section className="home-section home-section--black">
       <div className="page-container grid gap-[56px] lg:grid-cols-12 lg:items-center lg:gap-x-[32px]">
         <Reveal className="section-head lg:col-span-5">
-          <p className="eyebrow">Open source</p>
+          <p className="eyebrow eyebrow--accent">Open source</p>
           <h2 className="display-heading text-h2">{repositoryCount} Open-Source Repositories</h2>
           <p className="lead">
             Every part of our robot’s software has its own repository. Take the whole thing, or just the piece you need.
           </p>
           <div className="actions mt-[8px]">
-            <a href={softwarePaths.repositories} className="btn btn--dark">
+            <a href={softwarePaths.repositories} className="btn btn--primary">
               Browse the Code
             </a>
             <a href={softwarePaths.architecture} className="arrow-link">
