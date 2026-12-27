@@ -1,10 +1,10 @@
+import { blogPaths, blogPosts } from './blogPosts'
 import {
   benchmarks,
   corePartners,
   teamDepartments,
   milestones,
   navLinks,
-  stories,
   platforms,
   publications,
   sponsors,
@@ -14,7 +14,7 @@ import {
 export type SearchPage = NavLink & { description: string; keywords: string[] }
 
 // What each page can be found by, on top of its name. Lists pulled from site.ts
-// (robots, news titles, …) stay in sync automatically. Member names aren't searchable: they come from the
+// (robots, article titles, …) stay in sync automatically. Member names aren't searchable: they come from the
 // backend, which is only called on the Team page.
 const pageDetails: Record<string, { description: string; keywords: string[] }> = {
   '/': {
@@ -33,8 +33,8 @@ const pageDetails: Record<string, { description: string; keywords: string[] }> =
     keywords: ['competition', 'icra', 'ieee', 'barn', 'barn challenge', 'robocup@home', 'robocup', 'results', 'awards', 'milestones', 'roadmap', 'vienna', ...milestones.map((m) => m.title)],
   },
   '/technology': {
-    description: 'Our hardware and software at a glance',
-    keywords: ['tech', 'engineering', 'pipeline', 'hardware', 'software'],
+    description: 'Our hardware, software and publications at a glance',
+    keywords: ['tech', 'engineering', 'pipeline', 'hardware', 'software', 'publications'],
   },
   '/technology/hardware': {
     description: 'Our robots in 3D, with their specs',
@@ -44,17 +44,17 @@ const pageDetails: Record<string, { description: string; keywords: string[] }> =
     description: 'Our open-source code and the software release portal',
     keywords: ['software', 'open source', 'github', 'code', 'repositories', 'releases', 'release portal', 'documentation', 'ros', 'ros 2'],
   },
-  '/technology/autonomous-navigation': {
+  [blogPaths.navigation]: {
     description: 'How we drive through tight spaces',
-    keywords: ['navigation', 'autonomous navigation', 'mpc', 'nmpc', 'model predictive control', 'obstacle avoidance', 'dynamic obstacles', 'local planner', 'acados', 'casadi', 'barn', 'jackal', 'guide'],
+    keywords: ['navigation', 'autonomous navigation', 'mpc', 'nmpc', 'model predictive control', 'obstacle avoidance', 'dynamic obstacles', 'local planner', 'acados', 'casadi', 'barn', 'jackal'],
   },
-  '/technology/robot-grasping': {
+  [blogPaths.grasping]: {
     description: 'How our robot picks up objects',
-    keywords: ['grasping', 'grasp', '6-dof', 'manipulation', 'sam 3', 'f2g-pose', 'graspgenx', 'anygrasp', 'moveit', 'pick and place', 'guide'],
+    keywords: ['grasping', 'grasp', '6-dof', 'manipulation', 'sam 3', 'f2g-pose', 'graspgenx', 'anygrasp', 'moveit', 'pick and place'],
   },
-  '/technology/robocup-home-system': {
+  [blogPaths.robocupHome]: {
     description: 'How our RoboCup@Home robot works',
-    keywords: ['robocup@home', 'service robot', 'behaviour tree', 'behavior tree', 'speech', 'whisper', 'nav2', 'person tracking', 'seat detection', 'cabinet', 'system', 'guide'],
+    keywords: ['robocup@home', 'service robot', 'behaviour tree', 'behavior tree', 'speech', 'whisper', 'nav2', 'person tracking', 'seat detection', 'cabinet', 'system', 'apple handover'],
   },
   '/publications': {
     description: 'Papers about our BARN Challenge work',
@@ -73,8 +73,8 @@ const pageDetails: Record<string, { description: string; keywords: string[] }> =
     keywords: ['join', 'apply', 'application', 'recruitment', 'recruiting', 'sign up', 'faq', 'questions', 'selection process', 'interview', 'contact'],
   },
   '/blog': {
-    description: 'Our stories and Instagram updates',
-    keywords: ['updates', 'blog', 'news', 'articles', 'posts', 'stories', 'instagram', ...stories.map((s) => s.title)],
+    description: 'Articles on how we build and test robots',
+    keywords: ['blog', 'news', 'articles', 'posts', 'stories', ...blogPosts.map((post) => post.title)],
   },
 }
 

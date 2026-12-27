@@ -6,10 +6,8 @@ import barn2024TeamPhoto from '../assets/competitions/icra-barn-2024-team.webp'
 import barn2026TeamPhoto from '../assets/competitions/icra-barn-2026-team.webp'
 import robocupTeamPhoto from '../assets/competitions/robocup-home-team.webp'
 import inhouseRobotRender from '../assets/about/inhouse-robot.webp'
-import barn2026Stage from '../assets/competitions/barn-2026-stage.webp'
 import applePhoto from '../assets/home/r1-apple.webp'
-import inhouseLinePhoto from '../assets/news/inhouse-line.webp'
-import setsOffPhoto from '../assets/news/r1-sets-off.webp'
+import { blogPaths, blogPosts } from './blogPosts'
 import {
   barnChallengeUrl,
   barnPaperUrl,
@@ -68,8 +66,8 @@ export type CompetitionEvent = {
   href: string
   /** Title and description for search engines (see data/seo.ts) */
   seo: { title: string; description: string }
-  /** The guides that explain our approach (data/guides.ts) */
-  guides?: NavLink[]
+  /** Related articles about our approach */
+  articles?: NavLink[]
   comingSoon?: boolean
   details?: string
   overview?: string[]
@@ -98,7 +96,7 @@ export const robocupDates = {
   officialUrl: 'https://athome.robocup.org/',
 }
 
-const navigationGuide: NavLink = { label: 'How our navigation works', href: '/technology/autonomous-navigation' }
+const navigationArticle: NavLink = { label: 'How our navigation works', href: blogPaths.navigation }
 
 // In the order of the header's Competitions dropdown: the upcoming competition first, then past ones, newest first
 export const competitionEvents: CompetitionEvent[] = [
@@ -110,9 +108,9 @@ export const competitionEvents: CompetitionEvent[] = [
       description:
         'NTU’s Team Robo@EEE is entering the RoboCup@Home 2027 Open Platform League in Nuremberg. See our robots, qualification video and team description paper.',
     },
-    guides: [
-      { label: 'How our robot works', href: '/technology/robocup-home-system' },
-      { label: 'How it grasps objects', href: '/technology/robot-grasping' },
+    articles: [
+      { label: 'How our robot works', href: blogPaths.robocupHome },
+      { label: 'How it grasps objects', href: blogPaths.grasping },
     ],
     details: 'Open Platform League · 15–21 June 2027 · Nuremberg, Germany',
     overview: [
@@ -195,7 +193,7 @@ export const competitionEvents: CompetitionEvent[] = [
       description:
         'NTU’s MLDA Robo, now Team Robo@EEE, placed 3rd in the physical finals of the ICRA 2026 BARN Challenge in Vienna. Results, paper and code.',
     },
-    guides: [navigationGuide],
+    articles: [navigationArticle],
     teamPhoto: {
       src: barn2026TeamPhoto,
       alt: 'The MLDA Robo team on stage at the ICRA 2026 competitions award ceremony in Vienna, under the slide announcing third place in the 5th BARN Challenge',
@@ -215,7 +213,7 @@ export const competitionEvents: CompetitionEvent[] = [
       description:
         'NTU’s MLDA Robo, now Team Robo@EEE, was a finalist in the ICRA 2025 BARN Challenge in Atlanta, 10th in simulation. Results and code.',
     },
-    guides: [navigationGuide],
+    articles: [navigationArticle],
     details: 'Finalist (10th in Simulation) · ICRA 2025 · Atlanta, USA',
     results: { url: barnResultsUrl(2025), text: RESULTS_TEXT },
     code: githubRepo('mlda-barn-2025'),
@@ -228,7 +226,7 @@ export const competitionEvents: CompetitionEvent[] = [
       description:
         'NTU’s MLDA Robo, now Team Robo@EEE, placed 2nd in the physical finals of the ICRA 2024 BARN Challenge in Yokohama. Photos, paper and code.',
     },
-    guides: [navigationGuide],
+    articles: [navigationArticle],
     teamPhoto: {
       src: barn2024TeamPhoto,
       alt: 'Three team members at the ICRA 2024 welcome wall in Pacifico Yokohama, Japan',
@@ -264,14 +262,15 @@ export const navLinks: NavLink[] = [
     children: [
       { label: 'Hardware', href: '/technology/hardware' },
       { label: 'Software', href: '/technology/software' },
-      { label: 'Navigation', href: '/technology/autonomous-navigation' },
-      { label: 'Grasping', href: '/technology/robot-grasping' },
-      { label: 'RoboCup@Home Robot', href: '/technology/robocup-home-system' },
       { label: 'Publications', href: '/publications' },
     ],
   },
   { label: 'Sponsors', href: '/sponsors' },
-  { label: 'Blog', href: '/blog' },
+  {
+    label: 'Blog',
+    href: '/blog',
+    children: blogPosts.map(({ href, topic }) => ({ href, label: topic })),
+  },
   { label: 'Join Us', href: '/join' },
 ]
 
@@ -620,44 +619,6 @@ export const faqs: Faq[] = [
   {
     question: 'I have more questions. How can I reach you?',
     answer: `Email us at ${teamEmail}. We are happy to chat before you apply!`,
-  },
-]
-
-// Blog page — the first story is shown large, the others in a row under it. Each one opens a page of this site (`link` is
-// the text of that link). `position` picks the part of the photo that stays in view when it is cropped.
-export type Story = {
-  label: string
-  title: string
-  text: string
-  href: string
-  link: string
-  photo: { src: string; alt: string; position?: string }
-}
-
-export const stories: Story[] = [
-  {
-    label: 'RoboCup@Home · June 2027',
-    title: 'We’re Going to RoboCup@Home',
-    text: 'Our first RoboCup, in Nuremberg, with a robot that helps around the house.',
-    href: '/competitions/robocup-home-2027',
-    link: 'See the competition',
-    photo: { src: setsOffPhoto, alt: 'Our Galaxea R1 robot setting off from the doorway of the lab', position: '50% 60%' },
-  },
-  {
-    label: 'ICRA BARN · June 2026',
-    title: 'Third in Vienna',
-    text: 'Competing as MLDA Robo, we placed third in the physical finals of the BARN Challenge.',
-    href: '/competitions/icra-barn-2026',
-    link: 'See the results',
-    photo: { src: barn2026Stage, alt: 'The MLDA Robo team on stage at the ICRA 2026 award ceremony in Vienna' },
-  },
-  {
-    label: 'In-house robot',
-    title: 'We’re Building Our Own',
-    text: 'Two arms on a lifting body, on wheels that can move in any direction. Designed by our own members.',
-    href: '/technology/hardware',
-    link: 'See it in 3D',
-    photo: { src: inhouseLinePhoto, alt: 'Line drawing of the head, shoulders and arms of our in-house robot' },
   },
 ]
 

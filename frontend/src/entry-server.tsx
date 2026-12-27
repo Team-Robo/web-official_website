@@ -3,6 +3,7 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App'
+import { blogPosts } from './data/blogPosts'
 import { notFoundSeo, pageSeo, siteName, siteUrl } from './data/seo'
 import { structuredData } from './data/structuredData'
 import { seedTeamMembers, type TeamMember } from './data/teamMembers'
@@ -20,16 +21,17 @@ function head(path?: string): string {
   if (path === undefined) return [...tags, '<meta name="robots" content="noindex" />'].join('\n    ')
 
   const url = siteUrl + path
+  const photo = blogPosts.find((post) => post.href === path)?.photo
   const properties = {
-    'og:type': 'website',
+    'og:type': photo ? 'article' : 'website',
     'og:site_name': siteName,
     'og:title': title,
     'og:description': description,
     'og:url': url,
-    'og:image': `${siteUrl}/share.jpg`,
-    'og:image:width': '1200',
-    'og:image:height': '630',
-    'og:image:alt': 'Team Robo@EEE members with the Galaxea R1 robot in the lab',
+    'og:image': siteUrl + (photo?.src ?? '/share.jpg'),
+    'og:image:width': String(photo?.width ?? 1200),
+    'og:image:height': String(photo?.height ?? 630),
+    'og:image:alt': photo?.alt ?? 'Team Robo@EEE members with the Galaxea R1 robot in the lab',
   }
   return [
     ...tags,

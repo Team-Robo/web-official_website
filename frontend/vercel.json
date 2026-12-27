@@ -11,6 +11,9 @@
   ],
   "redirects": [
     { "source": "/news", "destination": "/blog", "permanent": true },
+    { "source": "/technology/autonomous-navigation", "destination": "/blog/autonomous-navigation", "permanent": true },
+    { "source": "/technology/robot-grasping", "destination": "/blog/robot-grasping", "permanent": true },
+    { "source": "/technology/robocup-home-system", "destination": "/blog/robocup-home-system", "permanent": true },
     { "source": "/competitions/icra-barn-2027", "destination": "/competitions", "permanent": false }
   ]
 }

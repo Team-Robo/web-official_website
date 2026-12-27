@@ -1,4 +1,4 @@
-import { guides } from './guides'
+import { blogPosts } from './blogPosts'
 import { competitionEvents } from './site'
 
 // What search engines and link previews show for each page. The build writes these into every page's HTML
@@ -26,9 +26,9 @@ export const pageSeo: Record<string, PageSeo> = {
       'The competitions NTU’s Team Robo@EEE enters: RoboCup@Home 2027 in Nuremberg, and the ICRA BARN Challenge, with 2nd place in 2024 and 3rd in 2026.',
   },
   '/technology': {
-    title: 'Robot Navigation, Grasping and Hardware | Team Robo@EEE',
+    title: 'Robotics Hardware, Software and Papers | Team Robo@EEE',
     description:
-      'The robots and ROS 2 software built by NTU students at Team Robo@EEE, with guides to our autonomous navigation, grasping and RoboCup@Home system.',
+      'Explore the robots, open-source ROS 2 software and research papers from NTU Singapore’s Team Robo@EEE.',
   },
   '/technology/hardware': {
     title: 'Our Robots: Galaxea R1, Jackal and In-House | Team Robo@EEE',
@@ -60,11 +60,11 @@ export const pageSeo: Record<string, PageSeo> = {
       'Any NTU undergraduate can apply to Team Robo@EEE, from any major. No robotics experience needed: we start with a beginner ROS 2 workshop.',
   },
   '/blog': {
-    title: 'Blog: Competitions, Robots and Lab Updates | Team Robo@EEE',
-    description: 'Stories from Team Robo@EEE at NTU Singapore: competitions, new robots and what we’re building in the lab.',
+    title: 'Robotics Blog | Team Robo@EEE, NTU Singapore',
+    description: 'Read how Team Robo@EEE builds robots at NTU Singapore, from autonomous navigation and robot grasping to RoboCup@Home.',
   },
   ...Object.fromEntries(competitionEvents.map((event) => [event.href, event.seo])),
-  ...Object.fromEntries(guides.map((guide) => [guide.href, guide.seo])),
+  ...Object.fromEntries(blogPosts.map((post) => [post.href, post.seo])),
 }
 
 export const notFoundSeo: PageSeo = { title: 'Page Not Found | Team Robo@EEE', description: 'This page doesn’t exist, or it has moved.' }

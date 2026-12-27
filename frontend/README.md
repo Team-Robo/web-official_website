@@ -1,7 +1,7 @@
 # Team Robo@EEE — Website
 
 Front-end for the Team Robo@EEE website (NTU School of Electrical and Electronic Engineering).
-It contains the pages **Home**, **About**, **Competitions** (plus a page per competition), **Technology** (an overview, plus **Hardware** and **Software** pages), **Publications**, **Team**, **Sponsors**, **Join Us** and **Blog**, built from the team's Figma design.
+It contains **Home**, **About**, **Competitions** (plus a page per competition), **Technology** (with **Hardware**, **Software** and **Publications**), **Team**, **Sponsors**, **Join Us** and **Blog** (with individual articles), built from the team's Figma design.
 
 ## Getting started
 
@@ -44,7 +44,7 @@ To add a page:
 2. Add its title and description to `src/data/seo.ts` (the build fails without them).
 3. Link it from `navLinks` in `src/data/site.ts`, and add its keywords to `src/data/searchIndex.ts`.
 
-To add a technical guide, add an entry to `src/data/guides.ts` instead of steps 1 and 2, with a source for every fact.
+To add a Blog article, add its path and entry to `src/data/blogPosts.ts`, then add its search keywords to `src/data/searchIndex.ts`. The article data supplies the page, navigation link and SEO metadata.
 
 > `vercel.json` serves `/team` from `team.html`, redirects old addresses and returns a real 404 for unknown ones. `yarn preview` doesn't apply those redirects.
 
@@ -72,7 +72,7 @@ Robo@EEE-web/
     ├── data/
     │   ├── site.ts         # All page text (see "Editing content")
     │   ├── teamMembers.ts  # Loads the Team page's people from the backend (see "Team members")
-    │   ├── guides.ts       # The technical guides, with their sources
+    │   ├── blogPosts.ts    # Blog articles, images and sources
     │   ├── seo.ts          # Each page's title and description for search engines
     │   ├── structuredData.ts # Schema.org data, made from the files above
     │   └── searchIndex.ts  # What each page can be found by in the header search
@@ -82,7 +82,7 @@ Robo@EEE-web/
     │   └── cloudinary.ts   # getOptimizedImageUrl() / getOptimizedImageSrcSet() — Cloudinary delivery settings
     ├── pages/              # One file per route; each just stacks that page's sections
     │   ├── HomePage.tsx · CompetitionsPage.tsx · TechnologyPage.tsx · TechnologyHardwarePage.tsx · TechnologySoftwarePage.tsx
-    │   ├── TeamPage.tsx · SponsorsPage.tsx · JoinPage.tsx · NewsPage.tsx
+    │   ├── TeamPage.tsx · SponsorsPage.tsx · JoinPage.tsx · BlogPage.tsx · BlogArticlePage.tsx
     │   └── CompetitionEventPage.tsx  # One page per competition in the header dropdown ("coming soon" for now)
     ├── components/
     │   ├── Header.tsx      # Shared by every page
@@ -98,8 +98,7 @@ Robo@EEE-web/
     │   ├── team/           # Members (year list + department tabs, advisors included + member cards)
     │   ├── robot/          # RobotViewer (3D model with poster fallback), RobotViewerCanvas (three.js, own chunk)
     │   ├── sponsors/       # Supporters, PartnerCard, PartnerCta
-    │   ├── join/           # ApplyCta, Faq
-    │   └── news/           # Stories, InstagramFeed
+    │   └── join/           # ApplyCta, Faq
     └── assets/
         ├── logo.jpg        # Small copy of the logo (footer)
         ├── logo-mark.webp  # Logo artwork on a transparent background — used on the see-through header
@@ -216,7 +215,7 @@ Links used in several places live in `src/data/links.ts`: the team email, Instag
 
 Most page text lives in `src/data/site.ts`:
 
-- `navLinks` — header page links (`children` = a hover dropdown under the link: the events under Competitions, Hardware, Software and Publications under Technology; the parent stays highlighted on those pages); `footerLinks` — the page links in the footer (Home, Team, Competitions, Technology)
+- `navLinks` — header page links with dropdowns for competitions, technology resources and Blog articles. The parent stays highlighted on its child pages. `footerLinks` supplies the page links in the footer.
 - `competitionEvents` — the header's Competitions dropdown, upcoming competition first, then newest first: `name`, `href` (its page URL, a route is created automatically) and `comingSoon` (shows a placeholder page until the page is written)
 - Header search: page descriptions and extra keywords live in `src/data/searchIndex.ts`. Every page linked from the header is searchable, dropdown pages included (e.g. each competition), so new pages are found automatically once they're in `navLinks`; in development, the browser console warns about any page that isn't. If the query matches a page name, only page names are shown ("home" → Home, "i" → ICRA BARN 2026/2025/2024). Otherwise, with 3+ letters, content keywords are searched (robots, news titles, … are pulled from `site.ts` automatically; member names aren't, since they come from the backend). Matching is by word start, so "ace" doesn't match "placements"
 - `contactLinks` — footer social icons (`icon`, `label` for the tooltip, `href`)
@@ -227,7 +226,6 @@ Most page text lives in `src/data/site.ts`:
 - `platforms` — robot deployments (Technology → Hardware, incl. `label` and `specs`)
 - `teamDepartments` — Team page department tabs (Leads, Software, Hardware, …, Members, Advisors): name + one-line description. `academicYears` — the row of years and which tabs each year has (earlier years: Leads, Members, Advisors). The people are in the database (see "Team members")
 - `applyUrl`, `faqs` — Join Us page
-- `stories` — Blog page: the first is shown large, the others in a row under it; each links to a page of the site (`photo` is imported at the top of the file)
 - `corePartners` (the "Collaboration" tiles; logos: `partner-N` by position, `mark` shows if there's no logo; optional `href` makes the logo and name links), `sponsors` (logos: `sponsor-N` by position; optional `href` makes the card a link) — Sponsors page (the buttons email the team, `teamEmail` in `links.ts`)
 - `robocupChallenges` — the RoboCup@Home challenges under its photos on Competitions
 - `milestones` — Competitions roadmap
@@ -274,14 +272,13 @@ Each page has its own folder in `src/assets/`, and every file is named after **w
 | | `track-1-right-top.webp` | Track 02, small photo top right |
 | | `track-1-right-bottom.webp` | Track 02, small photo bottom right |
 | | `r1-holds-apple.webp` | Track 01 (RoboCup@Home), large photo on the left (still from the Home page film) |
-| | `barn-2026-stage.webp` | Blog page, Vienna story (close crop of `icra-barn-2026-team.webp`) |
+| | `track-1-right-top.webp` | BARN Track 02 and the Blog article on autonomous navigation |
 | | `r1-takes-bag.webp`, `r1-meets-guest.webp` | Track 01, small photos (stills from the Home page film) |
 | | `barn-2024-*.webp`, `icra-barn-2024-team.webp` | ICRA BARN 2024 page and the About page's 2024 photo. By [Than Duc Huy](https://than-duc-huy.github.io/posts/mlda-robo/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), some cropped: **keep the credit** (`barn2024Credit` in `site.ts`) |
 | `team/` | `default-avatar.webp` | Not used at the moment: members without a photo show their initials (real photos are on Cloudinary) |
 | | `workshop.webp` | Join Us page, right of the title |
 | `about/` | `inhouse-robot.webp` | About page, 2026 picture (render of the in-house robot) |
-| `news/` | `r1-sets-off.webp` | Blog, lead story (frame of the qualification video footage) |
-| | `inhouse-line.webp` | Blog, in-house robot story (line render of the CAD model) |
+| `home/` | `perceive-wrist.webp`, `handover.webp` | Frames from the lab used in the grasping and RoboCup@Home Blog articles |
 | `sponsors/` | `sponsor-1.webp`, `sponsor-2.webp`, … | Sponsor logos in card order, same order as `sponsors` in `site.ts` (real logos, not demo) |
 | | `partner-1.webp`, `partner-2.webp`, … | Collaboration logos (MLDA@EEE, Garage@EEE) in card order, same order as `corePartners` in `site.ts`; shown square, so use square images |
 
@@ -291,6 +288,5 @@ Each page has its own folder in `src/assets/`, and every file is named after **w
 
 ## To do
 
-- Article pages (or real links) for each Blog post's **Read More**.
 - Replace `applyUrl` (currently an email) with the real application form link.
 - A sponsorship deck PDF for the Sponsors page.

@@ -1,13 +1,13 @@
 import { createElement, type ComponentType } from 'react'
-import { guides } from './data/guides'
+import { blogPosts } from './data/blogPosts'
 import { competitionEvents } from './data/site'
 import AboutPage from './pages/AboutPage'
+import BlogArticlePage from './pages/BlogArticlePage'
+import BlogPage from './pages/BlogPage'
 import CompetitionEventPage from './pages/CompetitionEventPage'
 import CompetitionsPage from './pages/CompetitionsPage'
-import GuidePage from './pages/GuidePage'
 import HomePage from './pages/HomePage'
 import JoinPage from './pages/JoinPage'
-import NewsPage from './pages/NewsPage'
 import PublicationsPage from './pages/PublicationsPage'
 import SponsorsPage from './pages/SponsorsPage'
 import TeamPage from './pages/TeamPage'
@@ -28,9 +28,8 @@ export const routes: Record<string, ComponentType> = {
   '/team': TeamPage,
   '/sponsors': SponsorsPage,
   '/join': JoinPage,
-  '/blog': NewsPage,
+  '/blog': BlogPage,
   // One page per competition in the header's Competitions dropdown
   ...Object.fromEntries(competitionEvents.map((event) => [event.href, () => createElement(CompetitionEventPage, { event })])),
-  // One page per technical guide
-  ...Object.fromEntries(guides.map((guide) => [guide.href, () => createElement(GuidePage, { guide })])),
+  ...Object.fromEntries(blogPosts.map((post) => [post.href, () => createElement(BlogArticlePage, { post })])),
 }

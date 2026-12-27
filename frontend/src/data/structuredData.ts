@@ -1,5 +1,5 @@
 import { competitionEvents, navLinks, publications, robocupDates, type NavLink } from './site'
-import { guides } from './guides'
+import { blogPosts } from './blogPosts'
 import { githubOrgUrl, instagramUrl, linkedinCompanyUrl, teamEmail, youtubeEmbedUrl, youtubeId, youtubeUrl } from './links'
 import { pageSeo, siteName, siteUrl } from './seo'
 
@@ -60,19 +60,21 @@ function extras(path: string): Node[] {
       sameAs: paper.links.find((link) => link.label === 'DOI')?.href,
     }))
 
-  const guide = guides.find((item) => item.href === path)
-  if (guide)
+  const post = blogPosts.find((item) => item.href === path)
+  if (post)
     return [
       {
-        '@type': 'TechArticle',
-        headline: guide.title,
-        description: guide.seo.description,
-        datePublished: guide.published,
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.seo.description,
+        datePublished: post.published,
         author: team,
         publisher: team,
         mainEntityOfPage: absolute(path),
-        image: absolute(guide.photo.src),
-        citation: guide.sources.map((source) => absolute(source.href)),
+        image: absolute(post.photo.src),
+        articleSection: post.topic,
+        inLanguage: 'en',
+        citation: post.sources.map((source) => absolute(source.href)),
       },
     ]
 
@@ -105,7 +107,8 @@ function extras(path: string): Node[] {
 
 export function structuredData(path: string): string {
   const { title, description } = pageSeo[path]
-  const page: Node = { '@type': path === '/about' ? 'AboutPage' : 'WebPage', '@id': absolute(path), url: absolute(path), name: title, description, isPartOf: { '@id': websiteId }, about: team, inLanguage: 'en' }
+  const pageType = path === '/about' ? 'AboutPage' : path === '/blog' ? 'CollectionPage' : 'WebPage'
+  const page: Node = { '@type': pageType, '@id': absolute(path), url: absolute(path), name: title, description, isPartOf: { '@id': websiteId }, about: team, inLanguage: 'en' }
   const graph = [organization, website, page, ...(path === '/' ? [] : [breadcrumbs(path)]), ...extras(path)]
   // "<" is escaped so the text can never close the <script> it sits in
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c')
