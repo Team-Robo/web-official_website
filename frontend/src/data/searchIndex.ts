@@ -10,6 +10,7 @@ import {
   sponsors,
   type NavLink,
 } from './site'
+import { softwareGuides, softwarePaths, softwareRepositories, softwareSubpageLinks } from './software'
 
 export type SearchPage = NavLink & { description: string; keywords: string[] }
 
@@ -41,9 +42,33 @@ const pageDetails: Record<string, { description: string; keywords: string[] }> =
     keywords: ['robots', 'robot deployments', 'platforms', 'hardware', 'specs', 'cad', '3d', 'model', 'sensors', ...platforms.map((p) => p.name), ...platforms.flatMap((p) => p.specs)],
   },
   '/technology/software': {
-    description: 'Our open-source code and the software release portal',
-    keywords: ['software', 'open source', 'github', 'code', 'repositories', 'releases', 'release portal', 'documentation', 'ros', 'ros 2'],
+    description: 'Our open-source repositories and system architecture guides',
+    keywords: ['software', 'open source', 'github', 'code', 'repositories', 'releases', 'documentation', 'ros', 'ros 2'],
   },
+  [softwarePaths.repositories]: {
+    description: 'All 25 public ROS packages and ICRA BARN repositories',
+    keywords: [
+      'repositories',
+      'repos',
+      'packages',
+      'open source',
+      'github',
+      ...softwareRepositories.flatMap((r) => [r.title, r.repo]),
+    ],
+  },
+  [softwarePaths.architecture]: {
+    description: 'RoboCup@Home (ROS 2) and BARN Challenge (ROS 1) architecture guides',
+    keywords: ['architecture', 'stack', 'guides', 'ros 2', 'ros 1', 'robocup@home', 'barn challenge', 'data flow', 'ros interfaces'],
+  },
+  ...Object.fromEntries(
+    softwareGuides.map((guide) => [
+      guide.href,
+      {
+        description: `${guide.stack} architecture guide`,
+        keywords: [guide.title, guide.stack, ...guide.keywords],
+      },
+    ]),
+  ),
   [blogPaths.navigation]: {
     description: 'How we drive through tight spaces',
     keywords: ['navigation', 'autonomous navigation', 'mpc', 'nmpc', 'model predictive control', 'obstacle avoidance', 'dynamic obstacles', 'local planner', 'acados', 'casadi', 'barn', 'jackal'],
@@ -90,7 +115,7 @@ const flatten = (links: NavLink[], parent?: NavLink): { link: NavLink; parent?: 
 // Dropdown pages without their own entry in pageDetails: described by their section ("Competitions")
 const subPageDetails = (parent: NavLink) => ({ description: parent.label, keywords: [parent.label] })
 
-const index = flatten([...navLinks, ...blogArticleLinks]).map(({ link, parent }) => {
+const index = flatten([...navLinks, ...blogArticleLinks, ...softwareSubpageLinks]).map(({ link, parent }) => {
   const details = pageDetails[link.href] ?? (parent ? subPageDetails(parent) : { description: '', keywords: [] })
   return {
     page: { ...link, ...details },

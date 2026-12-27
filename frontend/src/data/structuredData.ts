@@ -2,6 +2,7 @@ import { competitionEvents, navLinks, publications, robocupDates, type NavLink }
 import { blogArticleLinks, blogPosts } from './blogPosts'
 import { githubOrgUrl, instagramUrl, linkedinCompanyUrl, teamEmail, youtubeEmbedUrl, youtubeId, youtubeUrl } from './links'
 import { pageSeo, siteName, siteUrl } from './seo'
+import { softwareGuides, softwarePaths, softwareSubpageLinks } from './software'
 
 // Schema.org data (JSON-LD) for search engines, one graph per page, written into the HTML by the build. Everything comes
 // from the same data the pages show. Don't add anything here that a visitor can't also read on the page.
@@ -37,7 +38,7 @@ const organization: Node = {
 const website: Node = { '@type': 'WebSite', '@id': websiteId, name: siteName, alternateName: 'Robo@EEE', url: `${siteUrl}/`, publisher: team, inLanguage: 'en' }
 
 const flatten = (links: NavLink[]): NavLink[] => links.flatMap((link) => [link, ...flatten(link.children ?? [])])
-const labels = new Map([...flatten(navLinks), ...blogArticleLinks].map((link) => [link.href, link.label]))
+const labels = new Map([...flatten(navLinks), ...blogArticleLinks, ...softwareSubpageLinks].map((link) => [link.href, link.label]))
 
 // Home › Competitions › ICRA BARN 2026, from the address
 function breadcrumbs(path: string): Node {
@@ -78,6 +79,20 @@ function extras(path: string): Node[] {
       },
     ]
 
+  const guide = softwareGuides.find((item) => item.href === path)
+  if (guide)
+    return [
+      {
+        '@type': 'TechArticle',
+        headline: guide.title,
+        description: guide.seo.description,
+        author: team,
+        publisher: team,
+        mainEntityOfPage: absolute(path),
+        inLanguage: 'en',
+      },
+    ]
+
   const event = competitionEvents.find((item) => item.href === path)
   const nodes: Node[] = []
   if (event?.href === robocupDates.href)
@@ -107,7 +122,12 @@ function extras(path: string): Node[] {
 
 export function structuredData(path: string): string {
   const { title, description } = pageSeo[path]
-  const pageType = path === '/about' ? 'AboutPage' : path === '/blog' ? 'CollectionPage' : 'WebPage'
+  const pageType =
+    path === '/about'
+      ? 'AboutPage'
+      : path === '/blog' || path === softwarePaths.repositories || path === softwarePaths.architecture
+        ? 'CollectionPage'
+        : 'WebPage'
   const page: Node = { '@type': pageType, '@id': absolute(path), url: absolute(path), name: title, description, isPartOf: { '@id': websiteId }, about: team, inLanguage: 'en' }
   const graph = [organization, website, page, ...(path === '/' ? [] : [breadcrumbs(path)]), ...extras(path)]
   // "<" is escaped so the text can never close the <script> it sits in

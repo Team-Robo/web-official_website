@@ -1,5 +1,6 @@
 import { blogPosts } from './blogPosts'
 import { competitionEvents } from './site'
+import { softwareSubpageSeo } from './software'
 
 // What search engines and link previews show for each page. The build writes these into every page's HTML
 // (entry-server.tsx). Titles: under about 60 characters, the page's own subject first. Descriptions: one or two plain
@@ -65,6 +66,7 @@ export const pageSeo: Record<string, PageSeo> = {
   },
   ...Object.fromEntries(competitionEvents.map((event) => [event.href, event.seo])),
   ...Object.fromEntries(blogPosts.map((post) => [post.href, post.seo])),
+  ...softwareSubpageSeo,
 }
 
 export const notFoundSeo: PageSeo = { title: 'Page Not Found | Team Robo@EEE', description: 'This page doesn’t exist, or it has moved.' }

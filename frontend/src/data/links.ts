@@ -13,11 +13,6 @@ export const githubOrgUrl = 'https://github.com/Team-Robo'
 // A repository of the team's GitHub organisation: githubRepo('mlda-barn-2025') → https://github.com/Team-Robo/mlda-barn-2025
 export const githubRepo = (name: string) => `${githubOrgUrl}/${name}`
 
-// The software release portal: documentation and setup for all the team's public software
-export const softwarePortalUrl = 'https://team-robo.github.io/web-software_release/'
-// Its full list of repositories, grouped by area
-export const softwareRepositoriesUrl = `${softwarePortalUrl}projects/`
-
 export const robocupHomePaperUrl = '/papers/teamrobontu_robocup_home2027.pdf'
 
 // A new email to the team, with the subject filled in

@@ -1,5 +1,5 @@
 import { barnRepositories, repositoryCount, softwareLayers } from '../../data/home'
-import { softwarePortalUrl } from '../../data/links'
+import { softwarePaths } from '../../data/software'
 import Reveal from '../Reveal'
 
 // The one light section of the page: the team's public code, and how it fits together
@@ -14,11 +14,11 @@ export default function OpenSource() {
             Every part of our robot’s software has its own repository. Take the whole thing, or just the piece you need.
           </p>
           <div className="actions mt-[8px]">
-            <a href="/technology/software" className="btn btn--dark">
+            <a href={softwarePaths.repositories} className="btn btn--dark">
               Browse the Code
             </a>
-            <a href={softwarePortalUrl} target="_blank" rel="noreferrer" className="arrow-link">
-              Developer docs <span aria-hidden="true">↗</span>
+            <a href={softwarePaths.architecture} className="arrow-link">
+              Developer docs <span aria-hidden="true">→</span>
             </a>
           </div>
         </Reveal>

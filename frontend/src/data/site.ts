@@ -19,11 +19,10 @@ import {
   linkedinUrl,
   mailTeam,
   robocupHomePaperUrl,
-  softwarePortalUrl,
-  softwareRepositoriesUrl,
   teamEmail,
   youtubeUrl,
 } from './links'
+import { softwarePaths } from './software'
 
 // `children` = dropdown under the link in the header
 export type NavLink = { label: string; href: string; children?: NavLink[] }
@@ -620,52 +619,11 @@ export const faqs: Faq[] = [
   },
 ]
 
-// Technology → Software page: a link to the team's software release portal, which lists and documents all the
-// public repositories (built from github.com/Team-Robo/web-software_release).
+// RoboCup@Home event page link into the integrated Software Architecture section (data/software.ts)
 export const softwarePortal = {
-  url: softwarePortalUrl,
-  repositoriesUrl: softwareRepositoriesUrl,
+  url: softwarePaths.robocupHome,
   intro:
-    'Explore the software we develop at Robo@EEE. Browse our releases, find setup instructions and documentation, and try the software in your own robotics projects.',
-  // The Software page links each featured card to its repository in github.com/Team-Robo.
-  featured: [
-    {
-      area: 'Person perception',
-      title: 'Person identity fusion',
-      repo: 'public-perc-person_identity',
-      description: 'Links face identities with body tracks to maintain a consistent identity for each person.',
-    },
-    {
-      area: 'Grasping',
-      title: '6-DoF grasping workspace',
-      repo: 'public-core-grasp',
-      description: 'Combines object segmentation, point clouds, and ranked grasp generation.',
-    },
-    {
-      area: 'Navigation & mapping',
-      title: 'Semantic mapping',
-      repo: 'public-nav-semantic_map',
-      description: 'Aligns OpenUSD scenes with 2D SLAM maps for object lookup in map coordinates.',
-    },
-    {
-      area: 'Competition software',
-      title: 'BARN Challenge 2026',
-      repo: 'the_barn_challenge_robo',
-      description: 'Provides the simulation and evaluation setup for our autonomous navigation entry at ICRA.',
-    },
-    {
-      area: 'System tools',
-      title: 'Resource-aware node scheduler',
-      repo: 'public-core-node_scheduler',
-      description: 'Coordinates task-specific ROS 2 nodes across computers within GPU memory budgets.',
-    },
-    {
-      area: 'Manipulation',
-      title: 'Galaxea R1 manipulation',
-      repo: 'public-manip-R1',
-      description: 'Provides hand–eye calibration and connects MoveIt 2 pick planning to mock and hardware execution.',
-    },
-  ],
+    'Explore the software we develop at Robo@EEE. Browse our releases, inspect system architectures and ROS interfaces, and try the software in your own robotics projects.',
 }
 
 // Publications page, newest first (grouped by year on the page). `authors` in the paper's order, all shown alike.

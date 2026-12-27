@@ -186,10 +186,10 @@ export default function CompetitionEventPage({ event }: CompetitionEventPageProp
 
       {event.softwarePortal && (
         <section className="page-container section-pad">
-          <h2 className="display-heading text-h2">Software Release Portal</h2>
+          <h2 className="display-heading text-h2">Open-Source Software</h2>
           <p className="mt-[16px] max-w-[720px] leading-relaxed text-body">{softwarePortal.intro}</p>
-          <a href={softwarePortal.url} target="_blank" rel="noreferrer" className="btn btn--primary mt-[28px]">
-            Visit our Software Release Portal <span aria-hidden="true">↗</span>
+          <a href={softwarePortal.url} className="btn btn--primary mt-[28px]">
+            Explore Software Architecture <span aria-hidden="true">→</span>
           </a>
         </section>
       )}
