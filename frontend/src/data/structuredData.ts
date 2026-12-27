@@ -1,5 +1,5 @@
 import { competitionEvents, navLinks, publications, robocupDates, type NavLink } from './site'
-import { blogPosts } from './blogPosts'
+import { blogArticleLinks, blogPosts } from './blogPosts'
 import { githubOrgUrl, instagramUrl, linkedinCompanyUrl, teamEmail, youtubeEmbedUrl, youtubeId, youtubeUrl } from './links'
 import { pageSeo, siteName, siteUrl } from './seo'
 
@@ -37,7 +37,7 @@ const organization: Node = {
 const website: Node = { '@type': 'WebSite', '@id': websiteId, name: siteName, alternateName: 'Robo@EEE', url: `${siteUrl}/`, publisher: team, inLanguage: 'en' }
 
 const flatten = (links: NavLink[]): NavLink[] => links.flatMap((link) => [link, ...flatten(link.children ?? [])])
-const labels = new Map(flatten(navLinks).map((link) => [link.href, link.label]))
+const labels = new Map([...flatten(navLinks), ...blogArticleLinks].map((link) => [link.href, link.label]))
 
 // Home › Competitions › ICRA BARN 2026, from the address
 function breadcrumbs(path: string): Node {

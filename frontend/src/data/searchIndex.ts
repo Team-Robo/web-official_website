@@ -1,4 +1,4 @@
-import { blogPaths, blogPosts } from './blogPosts'
+import { blogArticleLinks, blogPaths } from './blogPosts'
 import {
   benchmarks,
   corePartners,
@@ -74,7 +74,7 @@ const pageDetails: Record<string, { description: string; keywords: string[] }> =
   },
   '/blog': {
     description: 'Articles on how we build and test robots',
-    keywords: ['blog', 'news', 'articles', 'posts', 'stories', ...blogPosts.map((post) => post.title)],
+    keywords: ['blog', 'news', 'articles', 'posts', 'stories'],
   },
 }
 
@@ -83,15 +83,14 @@ const normalize = (text: string) => text.toLowerCase().replace(/\s+/g, ' ').trim
 // word: "robocup" finds it, but "home" only finds the Home page.
 const wordsOf = (text: string) => normalize(text).split(/[^a-z0-9@]+/).filter(Boolean)
 
-// Every page linked from the header, dropdown pages included (e.g. each competition under Competitions).
-// A new page becomes searchable as soon as it's added to navLinks; App.tsx warns in development if a page isn't.
+// Search covers the header links, their dropdown pages, and each Blog article.
 const flatten = (links: NavLink[], parent?: NavLink): { link: NavLink; parent?: NavLink }[] =>
   links.flatMap((link) => [{ link, parent }, ...(link.children ? flatten(link.children, link) : [])])
 
 // Dropdown pages without their own entry in pageDetails: described by their section ("Competitions")
 const subPageDetails = (parent: NavLink) => ({ description: parent.label, keywords: [parent.label] })
 
-const index = flatten(navLinks).map(({ link, parent }) => {
+const index = flatten([...navLinks, ...blogArticleLinks]).map(({ link, parent }) => {
   const details = pageDetails[link.href] ?? (parent ? subPageDetails(parent) : { description: '', keywords: [] })
   return {
     page: { ...link, ...details },
@@ -110,7 +109,7 @@ export const searchablePaths = index.map((entry) => entry.page.href)
 
 // 1. If the query matches page names, only those pages are shown ("home" → Home, "i" → ICRA BARN 2026, 2025, 2024).
 // 2. Otherwise, with 3+ letters, pages whose content keywords match are shown ("jackal" → Technology),
-//    best first: a keyword is exactly the query → a keyword starts with it → the rest; ties keep header order.
+//    best first: a keyword is exactly the query → a keyword starts with it → the rest.
 export function searchPages(query: string): SearchPage[] {
   const q = normalize(query)
   const typed = wordsOf(q)

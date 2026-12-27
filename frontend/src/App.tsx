@@ -7,8 +7,7 @@ import { prefetchTeamMembers } from './data/teamMembers'
 import NotFoundPage from './pages/NotFoundPage'
 import { routes } from './routes'
 
-// Every page must be findable in the header search. During development, warn about any route that isn't
-// (fix: link it from navLinks in site.ts, as a header link or a dropdown item)
+// Warn about routes missing from the header search, which indexes navLinks and Blog articles.
 if (import.meta.env.DEV) {
   const missing = Object.keys(routes).filter((path) => !searchablePaths.includes(path))
   if (missing.length > 0) console.warn(`Pages missing from the header search: ${missing.join(', ')}`)

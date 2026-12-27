@@ -7,7 +7,7 @@ import barn2026TeamPhoto from '../assets/competitions/icra-barn-2026-team.webp'
 import robocupTeamPhoto from '../assets/competitions/robocup-home-team.webp'
 import inhouseRobotRender from '../assets/about/inhouse-robot.webp'
 import applePhoto from '../assets/home/r1-apple.webp'
-import { blogPaths, blogPosts } from './blogPosts'
+import { blogPaths } from './blogPosts'
 import {
   barnChallengeUrl,
   barnPaperUrl,
@@ -266,11 +266,7 @@ export const navLinks: NavLink[] = [
     ],
   },
   { label: 'Sponsors', href: '/sponsors' },
-  {
-    label: 'Blog',
-    href: '/blog',
-    children: blogPosts.map(({ href, topic }) => ({ href, label: topic })),
-  },
+  { label: 'Blog', href: '/blog' },
   { label: 'Join Us', href: '/join' },
 ]
 

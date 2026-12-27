@@ -44,7 +44,7 @@ To add a page:
 2. Add its title and description to `src/data/seo.ts` (the build fails without them).
 3. Link it from `navLinks` in `src/data/site.ts`, and add its keywords to `src/data/searchIndex.ts`.
 
-To add a Blog article, add its path and entry to `src/data/blogPosts.ts`, then add its search keywords to `src/data/searchIndex.ts`. The article data supplies the page, navigation link and SEO metadata.
+To add a Blog article, add its path and entry to `src/data/blogPosts.ts`. The article data supplies the page, its card on the Blog index, its search entry and its SEO metadata. Add extra search keywords in `src/data/searchIndex.ts`.
 
 > `vercel.json` serves `/team` from `team.html`, redirects old addresses and returns a real 404 for unknown ones. `yarn preview` doesn't apply those redirects.
 
@@ -215,9 +215,9 @@ Links used in several places live in `src/data/links.ts`: the team email, Instag
 
 Most page text lives in `src/data/site.ts`:
 
-- `navLinks` — header page links with dropdowns for competitions, technology resources and Blog articles. The parent stays highlighted on its child pages. `footerLinks` supplies the page links in the footer.
+- `navLinks` — header page links with dropdowns for Competitions and Technology. Blog links to the article index. `footerLinks` supplies the page links in the footer.
 - `competitionEvents` — the header's Competitions dropdown, upcoming competition first, then newest first: `name`, `href` (its page URL, a route is created automatically) and `comingSoon` (shows a placeholder page until the page is written)
-- Header search: page descriptions and extra keywords live in `src/data/searchIndex.ts`. Every page linked from the header is searchable, dropdown pages included (e.g. each competition), so new pages are found automatically once they're in `navLinks`; in development, the browser console warns about any page that isn't. If the query matches a page name, only page names are shown ("home" → Home, "i" → ICRA BARN 2026/2025/2024). Otherwise, with 3+ letters, content keywords are searched (robots, news titles, … are pulled from `site.ts` automatically; member names aren't, since they come from the backend). Matching is by word start, so "ace" doesn't match "placements"
+- Header search indexes the pages in `navLinks` and individual Blog titles. Page descriptions and extra keywords live in `src/data/searchIndex.ts`. It matches page names first, then keywords for queries of at least three letters. Matching uses word starts, so "ace" doesn't match "placements".
 - `contactLinks` — footer social icons (`icon`, `label` for the tooltip, `href`)
 - `data/home.ts` (a separate file) — the Home page's own text, the **member count** (`memberCount`, check every semester) and the repository counts
 - `barnHistory` — BARN Challenge results per year, newest first, shown as the achievement cards (`benchmarks`) on Home and Competitions

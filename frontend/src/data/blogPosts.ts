@@ -287,3 +287,5 @@ export const blogPosts: BlogPost[] = [
     },
   },
 ]
+
+export const blogArticleLinks = blogPosts.map(({ href, title }) => ({ href, label: title }))
