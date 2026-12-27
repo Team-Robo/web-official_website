@@ -10,7 +10,7 @@ const url = [/^https?:\/\//, '{PATH} must start with http:// or https://'];
 // Department heads get one document in 'leads' and one in their own department.
 const teamMemberSchema = new mongoose.Schema(
   {
-    year: { type: String, required: true, trim: true, match: [/^AY\d{2}\/\d{2}( Sem [12])?$/, 'year must look like AY26/27 or AY26/27 Sem 1'] },
+    year: { type: String, required: true, trim: true, match: [/^AY\d{2}\/\d{2}( (I|II))?$/, 'year must look like AY26/27, AY26/27 I or AY26/27 II'] },
     department: { type: String, required: true, enum: DEPARTMENTS },
     name: { type: String, required: true, trim: true },
     role: { type: String, required: true, trim: true },

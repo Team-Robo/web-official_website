@@ -6,7 +6,7 @@ import { getJson } from '../utils/api'
 // built from `year`.
 export type TeamMember = {
   _id: string
-  year: string // academic year, optionally with the semester, e.g. 'AY26/27 Sem 1'
+  year: string // academic year, optionally with the semester, e.g. 'AY26/27 II'
   department: string // `id` from teamDepartments in site.ts (advisors included)
   name: string
   role: string

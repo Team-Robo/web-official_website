@@ -1,5 +1,6 @@
 // The rosters per academic year:
-//   AY26/27 Sem 1  from "Members Information.pdf", updated from "robo information.pdf" (LinkedIn links, photos)
+//   AY26/27 II     updated roster for Sem 2
+//   AY26/27 I      from "Members Information.pdf", updated from "robo information.pdf" (LinkedIn links, photos)
 //   AY25/26        from "AY2526 Members Information.pdf"
 
 // Everyone once (across all years), with their links; someone in several years shares the entry and photo.
@@ -37,6 +38,7 @@ const people = {
   'Wei Yinghua': { github: '2407158068-pixel', linkedin: 'https://www.linkedin.com/in/wei-yinghua', photo: 'Wei Yinghua.png' },
   'Wong Jing En': { github: 'JingEn1016', linkedin: 'https://www.linkedin.com/in/wong-jing-en-73079b379', photo: 'Wong JIng En.jpeg' },
   'Pham Quang Minh': { github: 'barriertrustee', linkedin: 'https://www.linkedin.com/in/ph%E1%BA%A1m-quang-minh-5b8664211/', photo: 'Pham Quang Minh.jpg' },
+  'Vu Le Anh Duc': { github: 'vuleanhduc1604', linkedin: 'https://www.linkedin.com/in/harry-vu-a98493316/' },
   'Asst. Prof. Yoonchang Sung': {
     linkedin: 'https://www.linkedin.com/in/yoonchangsung',
     website: 'https://yoonchangsung.com/',
@@ -67,10 +69,65 @@ const people = {
 
 // Per year, [name, role] per department. The API shows each department's leaders (leads and co-leads) first, then members,
 // grouped by division (utils/memberOrder.util.js); otherwise the cards keep the order given here.
-// AY26/27 Sem 1: Leads = the team lead, deputy and every lead and co-lead, who also appear in their own department.
+// AY26/27 I & II: Leads = the team lead, deputy and every lead and co-lead, who also appear in their own department.
 // Earlier years have just three tabs: leads, members and advisors (the leads are not repeated under members).
 const rosters = {
-  'AY26/27 Sem 1': {
+  'AY26/27 II': {
+    leads: [
+      ['Ong Dun Yan', 'Team Lead, Software Lead'],
+      ['Hu Ming Jie', 'Deputy Lead'],
+      ['Aaron Ong Wei Ren', 'Hardware Electrical Co-Lead'],
+      ['Koh Jing Yang', 'Hardware Mechanical Co-Lead'],
+      ['Jeana Wong Wen Xiu', 'Business Development Lead'],
+      ['Rasyidan Naja Asardi', 'Software Perception Co-Lead'],
+      ['Nguyen Hong Son', 'Software SLAM & Navigation Co-Lead'],
+      ['Tan Jin Hern', 'Software Manipulation Co-Lead'],
+    ],
+    software: [
+      ['Ong Dun Yan', 'Software Lead'],
+      ['Rasyidan Naja Asardi', 'Software Perception Co-Lead'],
+      ['Nguyen Hong Son', 'Software SLAM & Navigation Co-Lead'],
+      ['Tan Jin Hern', 'Software Manipulation Co-Lead'],
+      ['Ting-Ju Chen', 'Software Member'],
+      ['Nguyen Dang Khiem', 'Software Member'],
+      ['Zhou Zihan', 'Software Member'],
+      ['Koh Jing Yang', 'Software Member'],
+      ['Yu Cheng Yee', 'Software Member'],
+      ['Wang Yuyuan', 'Software Member'],
+      ['Yinuo Qu', 'Software Member'],
+      ['Tang Pei Wen', 'Software Member'],
+      ['Wei Yinghua', 'Software Member'],
+      ['Wong Jing En', 'Software Member'],
+      ['Pham Quang Minh', 'Software Member'],
+      ['Vu Le Anh Duc', 'Software Member'],
+    ],
+    hardware: [
+      ['Aaron Ong Wei Ren', 'Hardware Electrical Co-Lead'],
+      ['Koh Jing Yang', 'Hardware Mechanical Co-Lead'],
+      ['Pham Hoang Quan', 'Hardware Electrical Member'],
+      ['Muhammad Hasnaat Islam', 'Hardware Electrical Member'],
+      ['Singh Nevan', 'Hardware Electrical Member'],
+      ['Sean Loh Juin En', 'Hardware Mechanical Member'],
+      ['Mak Wei Sheng', 'Hardware Mechanical Member'],
+      ['Ricky Darmawan', 'Hardware Mechanical Member'],
+      ['Ambrose Chan Wye Yang', 'Hardware Mechanical Member'],
+      ['Tan Wei Hang', 'Hardware Mechanical Member'],
+    ],
+    business: [
+      ['Jeana Wong Wen Xiu', 'Business Development Lead'],
+      ['Tan Wei Zhi Ignatius', 'Business Development Member'],
+      ['Bridget Wu Min Qi', 'Business Development Member'],
+    ],
+    finance: [['Jahnvi Santhosh Kumar', 'Financial Controller Member']],
+    branding: [],
+    advisors: [
+      ['Asst. Prof. Yoonchang Sung', 'Faculty Advisor'],
+      ['Asst. Prof. Ziwei Wang', 'Faculty Advisor'],
+      ['Frentzen Ziheng Seow', 'Student Advisor'],
+      ['Dhanoosh Pooranakumaran', 'Student Advisor'],
+    ],
+  },
+  'AY26/27 I': {
     leads: [
       ['Ong Dun Yan', 'Team Lead, Software Lead'],
       ['Hu Ming Jie', 'Deputy Lead'],

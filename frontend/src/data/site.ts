@@ -529,7 +529,8 @@ const earlierYearTabs = ['leads', 'members', 'advisors']
 export type AcademicYear = { name: string; departments: string[] }
 
 export const academicYears: AcademicYear[] = [
-  { name: 'AY26/27 Sem 1', departments: departmentTabs },
+  { name: 'AY26/27 II', departments: departmentTabs },
+  { name: 'AY26/27 I', departments: departmentTabs },
   { name: 'AY25/26', departments: earlierYearTabs },
   { name: 'AY24/25', departments: earlierYearTabs },
   { name: 'AY23/24', departments: earlierYearTabs },

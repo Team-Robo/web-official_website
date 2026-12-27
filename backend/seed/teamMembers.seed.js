@@ -26,8 +26,10 @@ const checkData = () => {
       for (const [name] of rows) if (!people[name]) problems.push(`${year} ${department}: "${name}" is not in people`);
     }
   }
-  for (const [name, { photo }] of Object.entries(people)) {
-    if (photo && !fs.existsSync(path.join(PHOTO_DIR, photo))) problems.push(`${name}: photo not found: ${photo}`);
+  if (fs.existsSync(PHOTO_DIR)) {
+    for (const [name, { photo }] of Object.entries(people)) {
+      if (photo && !fs.existsSync(path.join(PHOTO_DIR, photo))) problems.push(`${name}: photo not found: ${photo}`);
+    }
   }
   if (problems.length > 0) throw new Error(`Fix teamMembers.data.js first:\n  ${problems.join('\n  ')}`);
 };
@@ -62,7 +64,9 @@ const collectPhotos = async (names) => {
     }
     const file = people[name].photo;
     if (!file) continue;
-    const result = await uploadToCloudinary(fs.readFileSync(path.join(PHOTO_DIR, file)), PHOTO_FOLDER);
+    const filePath = path.join(PHOTO_DIR, file);
+    if (!fs.existsSync(filePath)) throw new Error(`${name}: photo not found in Photo/: ${file}`);
+    const result = await uploadToCloudinary(fs.readFileSync(filePath), PHOTO_FOLDER);
     photos[name] = { photo: result.secure_url, photoPublicId: result.public_id };
     uploaded.push(result.public_id);
     console.log(`  uploaded ${file}`);
@@ -108,9 +112,11 @@ const seed = async () => {
   for (const year of years) await seedYear(year);
   if (years.length === 0) console.log('Nothing to add.');
 
-  const usedFiles = new Set(Object.values(people).map((person) => person.photo));
-  const unusedFiles = fs.readdirSync(PHOTO_DIR).filter((file) => !usedFiles.has(file));
-  if (unusedFiles.length > 0) console.log(`Photos in the folder that belong to nobody in the rosters: ${unusedFiles.join(', ')}`);
+  if (fs.existsSync(PHOTO_DIR)) {
+    const usedFiles = new Set(Object.values(people).map((person) => person.photo));
+    const unusedFiles = fs.readdirSync(PHOTO_DIR).filter((file) => !usedFiles.has(file));
+    if (unusedFiles.length > 0) console.log(`Photos in the folder that belong to nobody in the rosters: ${unusedFiles.join(', ')}`);
+  }
 };
 
 seed()

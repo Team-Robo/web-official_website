@@ -55,7 +55,7 @@ function People({ team, people, yearHasMembers, year, shown }: PeopleProps) {
 
 export default function Members({ team }: { team: TeamMembers }) {
   const members = team.status === 'ready' ? team.members : []
-  // The listed academic years plus any others found in the data, newest first ('AY26/27 Sem 1' before 'AY25/26')
+  // The listed academic years plus any others found in the data, newest first ('AY26/27 II' before 'AY26/27 I' before 'AY25/26')
   const years = [...new Set([...academicYears.map((y) => y.name), ...members.map((member) => member.year)])].sort().reverse()
 
   const address = useAddress()

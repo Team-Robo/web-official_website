@@ -49,14 +49,14 @@ All under `/api`. `GET` requests are public. `POST`, `PATCH` and `DELETE` need t
 | Method | Path | Does |
 | --- | --- | --- |
 | GET | `/health` | Server and database status |
-| GET | `/team-members` | All members. Optional filters: `?year=AY26/27%20Sem%201&department=software` |
+| GET | `/team-members` | All members. Optional filters: `?year=AY26/27%20II&department=software` |
 | GET | `/team-members/:id` | One member |
 | POST | `/team-members` | Add a member (optionally with a photo) |
 | PATCH | `/team-members/:id` | Change some fields of a member, or replace their photo |
 | DELETE | `/team-members/:id/photo` | Remove a member's photo (back to the default avatar) |
 | DELETE | `/team-members/:id` | Remove a member and their photo |
 
-A member has `year`, the academic year and optionally the semester (e.g. `AY26/27 Sem 1`), `department`, `name`, `role` (several can be listed comma-separated, e.g. `Team Lead, Software Lead`; the first one decides the card's position), and optional `github`, `linkedin`, `website`, `researchGroup` (an advisor's research group website; all full `https://` links) and `photo`. `department` is one of `advisors`, `leads`, `software`, `hardware`, `business`, `finance`, `branding`, `members` (the Team page tabs; earlier years only use `leads`, `members` and `advisors`).
+A member has `year`, the academic year and optionally the semester (e.g. `AY26/27 I`, `AY26/27 II`), `department`, `name`, `role` (several can be listed comma-separated, e.g. `Team Lead, Software Lead`; the first one decides the card's position), and optional `github`, `linkedin`, `website`, `researchGroup` (an advisor's research group website; all full `https://` links) and `photo`. `department` is one of `advisors`, `leads`, `software`, `hardware`, `business`, `finance`, `branding`, `members` (the Team page tabs; earlier years only use `leads`, `members` and `advisors`).
 
 Someone in several departments has one member per department, e.g. every lead and co-lead has one in `leads` and one in their own department. The list endpoint returns members in the order the cards appear in (`utils/memberOrder.util.js`): newest year first, then in each department the Team Lead and Deputy Lead, then the leaders (leads and co-leads), then everyone else. In `leads`, the leaders follow the order of the department tabs (Software, Hardware, Business Development, …); a Leads card counts as the department where the same person has the same role. Within each of those, members are grouped by division, which is read from the role: "Software Perception Co-Lead" and "Software Perception Member" are both in "Software Perception". A division's lead comes right before its co-lead (Hardware Lead, then Hardware Co-Lead), and members follow the same division order as their leaders. Anything still tied keeps the order it was added.
 
@@ -66,7 +66,7 @@ Example: add a member
 curl -X POST http://localhost:5000/api/team-members \
   -H "Content-Type: application/json" \
   -H "x-api-key: <ADMIN_API_KEY>" \
-  -d '{"year":"AY26/27 Sem 1","department":"software","name":"Jessica Carter","role":"Perception Developer"}'
+  -d '{"year":"AY26/27 II","department":"software","name":"Jessica Carter","role":"Perception Developer"}'
 ```
 
 ### Member photos
@@ -76,7 +76,7 @@ Photos are stored on Cloudinary (folder `robo-eee/team`). MongoDB only keeps the
 ```bash
 curl -X POST http://localhost:5000/api/team-members \
   -H "x-api-key: <ADMIN_API_KEY>" \
-  -F "year=AY26/27 Sem 1" -F "department=software" -F "name=Jessica Carter" -F "role=Perception Developer" \
+  -F "year=AY26/27 II" -F "department=software" -F "name=Jessica Carter" -F "role=Perception Developer" \
   -F "photo=@jessica.jpg"
 ```
 
@@ -84,7 +84,7 @@ curl -X POST http://localhost:5000/api/team-members \
 
 ### Seeding the roster
 
-`seed/teamMembers.data.js` holds a roster per academic year (AY26/27 Sem 1, AY25/26): everyone once with their links and photo file, then for each year each department's list of `[name, role]` in card order. Earlier years only use the `leads`, `members` and `advisors` departments. Photos are read from the `Photo` folder next to `backend/`.
+`seed/teamMembers.data.js` holds a roster per academic year (AY26/27 II, AY26/27 I, AY25/26): everyone once with their links and photo file, then for each year each department's list of `[name, role]` in card order. Earlier years only use the `leads`, `members` and `advisors` departments. Photos are read from the `Photo` folder next to `backend/`.
 
 ```bash
 yarn seed                      # adds every year that has no members yet; years already in the database are skipped
