@@ -18,7 +18,7 @@ export const pageSeo: Record<string, PageSeo> = {
   '/about': {
     title: 'About Team Robo@EEE, NTU’s Student Robotics Team',
     description:
-      'Team Robo@EEE is a student robotics team at NTU’s School of Electrical and Electronic Engineering in Singapore. We competed as MLDA Robo until 2026.',
+      'Team Robo@EEE is a student robotics team at NTU’s School of Electrical and Electronic Engineering in Singapore.',
   },
   '/competitions': {
     title: 'RoboCup@Home and ICRA BARN Challenge | Team Robo@EEE',

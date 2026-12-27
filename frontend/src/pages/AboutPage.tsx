@@ -8,7 +8,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="About Us"
-        description="Team Robo@EEE, or Robo@EEE, is a student robotics team at the School of Electrical and Electronic Engineering, Nanyang Technological University (NTU), Singapore. We competed as MLDA Robo until June 2026."
+        description="Team Robo@EEE is a student robotics team at the School of Electrical and Electronic Engineering, Nanyang Technological University (NTU), Singapore."
         image={{ src: teamPhoto, alt: 'Team Robo members posing together in the lab' }}
       />
       <Origin />
